@@ -48,7 +48,7 @@ SH = [
     ('sala', round(tDOS + (ps(3) - tDOS) / 3, 3), None, None, 0, 0, None),
     ('cocina', round(tDOS + 2 * (ps(3) - tDOS) / 3, 3), 'r-cocina', '50% 50%', 1.0, 1.06, None),
 ] + [(f'eq{i}', round(EQ0 + i * eqd, 3), n, '50% 50%', 1.08, 1.0, None) for i, n in enumerate(eqn)] + [
-    ('promo', PROMO0, 'roofeq', '50% 50%', 1.0, 1.06, None),
+    ('prm', PROMO0, 'roofeq', '50% 50%', 1.0, 1.06, None),
     ('renta', ps(4), None, None, 0, 0, ('IDEAL PARA RENTAS', 'Y PLUSVALÍA')),
     ('plus', cw('crecer', 4), None, None, 0, 0, None),
     ('brindis', ps(5), None, None, 0, 0, None),
@@ -61,8 +61,8 @@ for i, sh in enumerate(SH):
     sid, a, img, org, s0, s1, hl = sh
     SC.append((sid, round(a, 3), round(SH[i + 1][1], 3), img, org, s0, s1, hl))
 SA = {x[0]: x[1] for x in SC}; SB = {x[0]: x[2] for x in SC}
-NOCAP = {'promo', 'plus', 'brindis'}
-CAPTOP = {'doc': 1040, 'fach': 1040, 'aereo': 1040, 'fachv': 1040}
+NOCAP = {'doc', 'fach', 'prm', 'plus', 'brindis'}
+CAPTOP = {'aereo': 680, 'fachv': 680}  # P0 sin subtítulos (el bloque ya dice lo mismo); P1 entre el título y los montos
 CAP_TOP = 1120
 HL2 = {'roofc': round(at('roof', 2) - 0.05, 3), 'renta': round(at('crecer', 4) - 0.3, 3)}
 ILU_OFF = [(SA['plus'], SB['plus'])]  # la gráfica no es render: sin «Imagen ilustrativa»
@@ -93,14 +93,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
 #ilu{position:absolute;right:90px;top:290px;padding:4px 14px;border-radius:999px;background:rgba(7,29,41,.6);font-family:"PPText";font-size:22px;color:rgba(255,255,255,.92)}
 #flash{position:absolute;inset:0;background:#FFF6E2;opacity:0;z-index:9;pointer-events:none}
 /* bloque de inversión: visible desde el cuadro 0 */
-#inv{position:absolute;left:90px;right:90px;top:350px}
+#inv{position:absolute;left:90px;right:90px;top:300px}
+#inv2{position:absolute;left:90px;right:90px;top:905px}
 #inv .eb{font-family:"PPBold";font-size:30px;letter-spacing:.24em;color:#FFD086;text-shadow:0 3px 10px rgba(0,0,0,.7)}
-#inv .tt{font-family:"PPCondensed";font-size:84px;line-height:1.04;margin-top:8px;text-shadow:0 4px 14px rgba(0,0,0,.7);white-space:nowrap}#inv .tt span{color:#FFD086}
-#inv .pr{display:inline-block;margin-top:16px;padding:4px 26px 8px;border-radius:18px;background:#FFD086;color:#071D29;font-family:"PPCondensed";font-size:64px;line-height:1.1;white-space:nowrap}
-#inv .pr small{font-size:36px;margin-right:12px;letter-spacing:.06em}
-#amt{margin-top:18px;border-radius:26px;background:rgba(7,29,41,.84);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#inv .tt{font-family:"PPCondensed";font-size:80px;line-height:1.04;margin-top:8px;text-shadow:0 4px 14px rgba(0,0,0,.7);white-space:nowrap}#inv .tt span{color:#FFD086}
+#inv2 .pr{display:inline-block;padding:4px 26px 8px;border-radius:18px;background:#FFD086;color:#071D29;font-family:"PPCondensed";font-size:64px;line-height:1.1;white-space:nowrap}
+#inv2 .pr small{font-size:36px;margin-right:12px;letter-spacing:.06em}
+#amt{margin-top:14px;border-radius:26px;background:rgba(7,29,41,.84);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 #amt .r{font-family:"PPBold";font-size:44px;line-height:1.3;white-space:nowrap}#amt .r b{font-family:"PPCondensed";font-weight:400;font-size:58px;color:#FFD086;margin-right:10px}
-#chip{position:absolute;left:90px;top:925px;height:70px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 28px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+#chip{position:absolute;left:90px;top:810px;height:70px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 28px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 #legal{position:absolute;left:90px;right:90px;top:1172px;font-family:"PPText";font-size:25px;line-height:1.3;color:rgba(255,255,255,.95);text-shadow:0 2px 6px rgba(0,0,0,.9)}
 /* equipamiento */
 #eqhl{position:absolute;left:90px;top:380px;font-family:"PPCondensed";font-size:96px;line-height:1.05;text-shadow:0 4px 14px rgba(0,0,0,.7)}#eqhl span{color:#FFD086}
@@ -132,7 +133,7 @@ for sid, a, b, img, org, s0, s1, hl in SC:
     A(f'<div id="{sid}" class="clip bg" data-start="{a}" data-duration="{round(b - a, 3)}" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow>{pic}</div></div>' + ('' if sid == 'plus' else '<div class="shade"></div>'))
     if hl:
         A(f'<div class="hl" id="{sid}-hl"><div class="l1">{hl[0]}</div><div class="l2">{hl[1]}</div><div class="rule"></div></div>')
-    if sid == 'promo':
+    if sid == 'prm':
         A('<div id="promo"><div id="rays" data-layout-allow-overflow></div><div class="a" id="pa">AHORRA HASTA</div><div id="pn"><span id="pnv">$0</span></div>'
           + ''.join(f'<div class="pt" id="pt{i}"></div>' for i in range(24))
           + '<div class="c" id="pcx">EN EQUIPAMIENTO INCLUIDO</div><div class="d" id="pd"><span>Al apartar tu casa este mes</span></div></div>'
@@ -145,8 +146,8 @@ for sid, a, b, img, org, s0, s1, hl in SC:
     A('</div>')
 # bloque de inversión (montos en los primeros 3 s) hasta el final del párrafo de pagos
 A(f'''<div id="invw" class="clip" data-start="0" data-duration="{ps(2)}" data-track-index="3"><div id="inv"><div class="eb">DOCTOR O MÉDICO</div>
-<div class="tt">INVIERTE EN UNA CASA<br><span>CON VISTA AL MAR</span></div><div class="pr" id="ipr"><small>DESDE</small>$3.9 MDP</div>
-<div id="amt"><div class="r" id="ia1"><b>$400 mil</b>de inicial</div><div class="r" id="ia2"><b>20</b>mensualidades de <b style="margin-left:10px">$20 mil*</b></div></div></div>
+<div class="tt">INVIERTE EN UNA CASA<br><span>CON VISTA AL MAR</span></div></div>
+<div id="inv2"><div class="pr" id="ipr"><small>DESDE</small>$3.9 MDP</div><div id="amt"><div class="r" id="ia1"><b>$400 mil</b>de inicial</div><div class="r" id="ia2"><b>20</b>mensualidades de <b style="margin-left:10px">$20 mil*</b></div></div></div>
 <div id="chip">PREVENTA · EL RESTO AL RECIBIRLA EN 2028</div>
 <div id="legal">*Montos redondeados: 10% inicial $398,278 y 20 mensualidades de $19,914, sobre precio desde $3,982,780 MXN. Lista sujeta a cambio.</div></div>''')
 A(f'<div id="eqw" class="clip" data-start="{EQ0}" data-duration="{round(PROMO0 - EQ0, 3)}" data-track-index="3"><div id="eqhl">EQUIPAMIENTO<br><span>INCLUIDO</span></div></div>')
@@ -218,7 +219,7 @@ for i in range(24):
 A('const PTS=' + json.dumps(pts) + ';')
 TC = round(at('toca', 5) - 0.05, 2)
 A(f'''// montos: visibles desde el cuadro 0; cada uno late cuando la voz lo dice
-tl.fromTo("#inv",{{y:24}},{{y:0,duration:0.4,ease:"power3.out"}},0);
+tl.fromTo(["#inv","#inv2"],{{y:24}},{{y:0,duration:0.4,ease:"power3.out"}},0);
 bump("#ipr",{round(T39 - 0.04, 2)});bump("#ia1",{round(T400 - 0.04, 2)});tl.fromTo("#ia2",{{scale:1}},{{scale:1.06,duration:0.14,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false}},{round(T20 - 0.04, 2)});
 tl.set("#chip",{{opacity:0}},0);pop("#chip",{round(TRES - 0.05, 2)},{{transformOrigin:"0 50%"}});
 // equipamiento: cortes rápidos con el titular fijo
@@ -226,7 +227,7 @@ tl.fromTo("#eqhl",{{opacity:0.001,x:-40}},{{opacity:1,x:0,duration:0.2,ease:"pow
 // tarjeta $450,000: el contador aterriza al terminar «cuatrocientos cincuenta mil»
 const P0={PROMO0},P1={round(T450E - 0.05, 2)};
 tl.fromTo("#promo",{{opacity:0.001,scale:0.8}},{{opacity:1,scale:1,duration:0.25,ease:"back.out(2)"}},P0);
-tl.fromTo("#rays",{{rotation:0}},{{rotation:60,duration:{round(SB['promo'] - PROMO0, 2)},ease:"none"}},P0);
+tl.fromTo("#rays",{{rotation:0}},{{rotation:60,duration:{round(SB['prm'] - PROMO0, 2)},ease:"none"}},P0);
 const pv={{v:0}};tl.fromTo(pv,{{v:0}},{{v:450000,duration:Math.max(0.3,P1-P0-0.1),ease:"power2.in",onUpdate:()=>{{document.getElementById("pnv").textContent="$"+Math.round(pv.v).toLocaleString("en-US");}}}},P0+0.05);
 tl.set("#pnv",{{textContent:"$450,000"}},P1);tl.fromTo("#pn",{{scale:1.4}},{{scale:1,duration:0.4,ease:"elastic.out(1,0.45)",immediateRender:false}},P1);
 fl(P1,0.6);shake("#promo",P1);

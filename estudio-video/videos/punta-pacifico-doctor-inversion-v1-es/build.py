@@ -42,7 +42,7 @@ SH = [
     ('fach', cw('casa', 0), 'd-fachada', '50% 60%', 1.0, 1.06, None),
     ('aereo', ps(1), None, None, 0, 0, None),
     ('fachv', cw('el', 1), None, None, 0, 0, None),
-    ('roofp', ps(2), None, None, 0, 0, ('EL SAUZAL,', 'ENSENADA')),
+    ('roofp', ps(2), 'k05', '50% 60%', 1.0, 1.08, ('EL SAUZAL,', 'ENSENADA')),
     ('roofc', cw('casa', 2), None, None, 0, 0, ('CASA DE 1 NIVEL', 'ROOF GARDEN PRIVADO')),
     ('rec', tDOS, None, None, 0, 0, ('2 O 3', 'RECÁMARAS')),
     ('sala', round(tDOS + (ps(3) - tDOS) / 3, 3), None, None, 0, 0, None),
@@ -100,7 +100,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
 #inv .pr small{font-size:36px;margin-right:12px;letter-spacing:.06em}
 #amt{margin-top:18px;border-radius:26px;background:rgba(7,29,41,.84);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 #amt .r{font-family:"PPBold";font-size:44px;line-height:1.3;white-space:nowrap}#amt .r b{font-family:"PPCondensed";font-weight:400;font-size:58px;color:#FFD086;margin-right:10px}
-#chip{position:absolute;left:90px;top:1000px;height:70px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 28px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+#chip{position:absolute;left:90px;top:925px;height:70px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 28px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 #legal{position:absolute;left:90px;right:90px;top:1172px;font-family:"PPText";font-size:25px;line-height:1.3;color:rgba(255,255,255,.95);text-shadow:0 2px 6px rgba(0,0,0,.9)}
 /* equipamiento */
 #eqhl{position:absolute;left:90px;top:380px;font-family:"PPCondensed";font-size:96px;line-height:1.05;text-shadow:0 4px 14px rgba(0,0,0,.7)}#eqhl span{color:#FFD086}

@@ -7,22 +7,17 @@
  "aereo": [
   "aereo-marina.mp4",
   0.0,
-  1.0
+  0.567
  ],
  "fachv": [
   "fachada.mp4",
   0.0,
-  1.0
- ],
- "roofp": [
-  "ai-roofpareja-cut.mp4",
-  0.0,
-  1.0
+  0.706
  ],
  "roofc": [
   "ai-roofcena-cut.mp4",
   0.0,
-  1.0
+  0.716
  ],
  "rec": [
   "ai-recamara-cut.mp4",
@@ -37,7 +32,7 @@
  "renta": [
   "ai-renta-cut.mp4",
   0.0,
-  1.0
+  0.663
  ],
  "plus": [
   "mg3.mp4",

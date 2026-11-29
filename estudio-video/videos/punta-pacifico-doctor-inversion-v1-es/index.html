@@ -31,7 +31,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
 #inv .pr small{font-size:36px;margin-right:12px;letter-spacing:.06em}
 #amt{margin-top:18px;border-radius:26px;background:rgba(7,29,41,.84);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 #amt .r{font-family:"PPBold";font-size:44px;line-height:1.3;white-space:nowrap}#amt .r b{font-family:"PPCondensed";font-weight:400;font-size:58px;color:#FFD086;margin-right:10px}
-#chip{position:absolute;left:90px;top:1000px;height:70px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 28px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+#chip{position:absolute;left:90px;top:925px;height:70px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 28px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 #legal{position:absolute;left:90px;right:90px;top:1172px;font-family:"PPText";font-size:25px;line-height:1.3;color:rgba(255,255,255,.95);text-shadow:0 2px 6px rgba(0,0,0,.9)}
 /* equipamiento */
 #eqhl{position:absolute;left:90px;top:380px;font-family:"PPCondensed";font-size:96px;line-height:1.05;text-shadow:0 4px 14px rgba(0,0,0,.7)}#eqhl span{color:#FFD086}
@@ -67,8 +67,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
 <video id="fachv-v" class="clip vbg" src="assets/vid/fachv.mp4" data-start="10.247" data-duration="3.036" data-track-index="1" muted playsinline></video>
 <div id="fachv" class="clip bg" data-start="10.247" data-duration="3.036" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
 </div>
-<video id="roofp-v" class="clip vbg" src="assets/vid/roofp.mp4" data-start="13.283" data-duration="2.868" data-track-index="1" muted playsinline></video>
-<div id="roofp" class="clip bg" data-start="13.283" data-duration="2.868" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="roofp" class="clip bg" data-start="13.283" data-duration="2.868" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow><img src="assets/img/k05.jpg" alt="" /></div></div><div class="shade"></div>
 <div class="hl" id="roofp-hl"><div class="l1">EL SAUZAL,</div><div class="l2">ENSENADA</div><div class="rule"></div></div>
 </div>
 <video id="roofc-v" class="clip vbg" src="assets/vid/roofc.mp4" data-start="16.151" data-duration="2.342" data-track-index="1" muted playsinline></video>
@@ -166,6 +165,7 @@ const fl=(t,o)=>tl.fromTo("#flash",{opacity:o||0.55},{opacity:0,duration:0.25,ea
 const shake=(s,t)=>tl.fromTo(s,{x:0,y:0},{keyframes:[{x:-14,y:9},{x:12,y:-10},{x:-8,y:6},{x:6,y:-3},{x:0,y:0}],duration:0.32,ease:"none",immediateRender:false},t);
 tl.set("#flash",{opacity:0},0);
 tl.fromTo("#fach .kb",{scale:1.0,transformOrigin:"50% 60%"},{scale:1.06,duration:3.73,ease:"none"},2.402);
+tl.fromTo("#roofp .kb",{scale:1.0,transformOrigin:"50% 60%"},{scale:1.08,duration:2.868,ease:"none"},13.283);
 tl.fromTo("#roofp-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},13.283);tl.fromTo("#roofp-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},13.363);tl.fromTo("#roofp-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},13.433);
 tl.fromTo("#roofc-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},16.151);tl.fromTo("#roofc-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},17.142);tl.fromTo("#roofc-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},17.212);
 tl.fromTo("#rec-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},18.493);tl.fromTo("#rec-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},18.573);tl.fromTo("#rec-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},18.643);

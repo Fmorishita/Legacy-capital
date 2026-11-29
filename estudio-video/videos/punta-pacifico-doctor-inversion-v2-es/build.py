@@ -241,7 +241,7 @@ tl.fromTo("#amt",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.25,ease:"power3.o
 ["#ia2","#ia3"].forEach(x=>tl.set(x,{{opacity:0}},0));pop("#ia1",{round(T400 - 0.05, 2)},{{transformOrigin:"0 50%"}});pop("#ia2",{round(T20 - 0.05, 2)},{{transformOrigin:"0 50%"}});pop("#ia3",{round(T3 - 0.05, 2)},{{transformOrigin:"0 50%"}});
 tl.fromTo("#unit",{{opacity:0}},{{opacity:1,duration:0.2}},{round(at('cicese,', 2) - 0.25, 2)});
 pop("#u0",{round(at('cicese,', 2) - 0.05, 2)});pop("#u1",{round(at('uabc', 2) - 0.05, 2)});pop("#u2",{round(at('cetys', 2) - 0.05, 2)});
-{"".join(f'pop("#eq{i}-w",{round(SA[f"eq{i}"] + 0.05, 2)},{{{{transformOrigin:"0 50%"}}}});' for i in range(4))}
+{"".join(f'pop("#eq{i}-w",{round(SA[f"eq{i}"] + 0.05, 2)},{{transformOrigin:"0 50%"}});' for i in range(4))}
 // equipamiento: cortes rápidos con el titular fijo
 // tarjeta $450,000: el contador aterriza al terminar «cuatrocientos cincuenta mil»
 const P0={PROMO0},P1={round(T450E - 0.05, 2)};

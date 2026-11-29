@@ -36,18 +36,18 @@ EQ0 = cw('cocina', 4); PROMO0 = cw('ahorras', 4)
 CTA = round(VOZ_FIN + 0.35, 2); ASR = 5.12
 DUR = round(CTA + 5.9, 2)
 SH = [
-    ('pareja', 0, 'doctores', '50% 30%', 1.0, 1.07, None),
+    ('pareja', 0, 'doctores', '50% 30%', 1.0, 1.12, None),
     ('aereo', ps(1), None, None, 0, 0, None),
     ('fachv', cw('$3', 1), None, None, 0, 0, None),
     ('roofp', ps(2), 'k05', '50% 60%', 1.0, 1.08, ('EL SAUZAL,', 'ENSENADA')),
     ('roofc', cw('casas', 2), None, None, 0, 0, ('CASAS DE 1 NIVEL', 'CON ROOFTOP')),
     ('rec', cw('dos', 2), None, None, 0, 0, ('2 O 3', 'RECÁMARAS')),
-    ('sala', round(cw('dos', 2) + 1.1, 3), None, None, 0, 0, None),
-    ('cocina', round(cw('dos', 2) + 2.1, 3), 'r-cocina', '50% 50%', 1.0, 1.06, None),
+    ('sala', round(cw('dos', 2) + 0.85, 3), None, None, 0, 0, None),
+    ('cocina', round(cw('dos', 2) + 1.7, 3), 'r-cocina', '50% 50%', 1.0, 1.06, None),
     ('renta', ps(3), None, None, 0, 0, ('GENERA FLUJO', 'CON RENTAS')),
     ('alberca', cw('disfrutarla', 3), None, None, 0, 0, ('DISFRÚTALA', 'EN TUS DÍAS LIBRES')),
     ('asador', cw('libres', 3), None, None, 0, 0, None),
-    ('plus', cw('crecer', 3), None, None, 0, 0, None),
+    ('plus', cw('patrimonio', 3), None, None, 0, 0, None),
     ('cena', ps(4), None, None, 0, 0, ('RESERVA ESTE MES', 'EQUIPAMIENTO INCLUIDO')),
     ('eq0', EQ0, 'eq-cocina', '50% 50%', 1.08, 1.0, None),
     ('eq1', cw('minisplits', 4), 'eq-minisplit', '50% 50%', 1.08, 1.0, None),
@@ -159,7 +159,7 @@ A(f'<div id="top" class="clip" data-start="0" data-duration="{DUR}" data-track-i
 A(f'<div id="captions" class="clip" data-start="0" data-duration="{DUR}" data-track-index="5"></div>')
 A(f'<div id="fx" class="clip" data-start="0" data-duration="{DUR}" data-track-index="7"><div id="flash"></div></div>')
 A(f'<audio id="voz" src="assets/voz.wav" data-start="0" data-duration="{round(VOZ_FIN + 0.3, 2)}" data-track-index="8" data-volume="1"></audio>')
-A(f'<audio id="asesor" src="assets/asesor-cierre.wav" data-start="{CTA}" data-duration="{ASR}" data-track-index="8" data-volume="1"></audio>')
+A(f'<audio id="asesor" src="assets/asesor-cierre.wav" data-start="{CTA}" data-duration="{ASR}" data-track-index="8" data-volume="0.86"></audio>')
 MV = 0.064  # pista del Doctor v15 (−12.1 LUFS) al mismo nivel relativo que California v13; un poco más arriba al inicio
 A(f'''<audio id="musica" src="assets/musica.mp3" data-start="0" data-duration="{DUR}" data-track-index="9" data-volume="1" data-automation='{{"version":1,"lanes":[{{"target":"volume","points":[{{"t":0,"v":{round(MV * 1.35, 3)}}},{{"t":2.5,"v":{round(MV * 1.35, 3)}}},{{"t":4,"v":{MV}}},{{"t":{round(VOZ_FIN, 2)},"v":{MV}}},{{"t":{round(DUR - 0.6, 2)},"v":{round(MV * 1.5, 3)}}},{{"t":{DUR},"v":0}}]}}]}}'></audio>''')
 SFX = {'sw': ('fast-small-sweep-166', 0.8), 'st': ('short-transition-sweep-175', 0.65), 'who': ('cinematic-whoosh-fast-1492', 1.38),

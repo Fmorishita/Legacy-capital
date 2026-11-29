@@ -94,7 +94,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
 #flash{position:absolute;inset:0;background:#FFF6E2;opacity:0;z-index:9;pointer-events:none}
 /* bloque de inversión: visible desde el cuadro 0 */
 #inv{position:absolute;left:90px;right:90px;top:300px}
-#inv2{position:absolute;left:90px;right:90px;top:905px}
+#inv2{position:absolute;left:90px;right:90px;top:872px}
 #inv .eb{font-family:"PPBold";font-size:30px;letter-spacing:.24em;color:#FFD086;text-shadow:0 3px 10px rgba(0,0,0,.7)}
 #inv .tt{font-family:"PPCondensed";font-size:80px;line-height:1.04;margin-top:8px;text-shadow:0 4px 14px rgba(0,0,0,.7);white-space:nowrap}#inv .tt span{color:#FFD086}
 #inv2 .pr{display:inline-block;padding:4px 26px 8px;border-radius:18px;background:#FFD086;color:#071D29;font-family:"PPCondensed";font-size:64px;line-height:1.1;white-space:nowrap}
@@ -102,13 +102,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
 #amt{margin-top:14px;border-radius:26px;background:rgba(7,29,41,.84);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 #amt .r{font-family:"PPBold";font-size:44px;line-height:1.3;white-space:nowrap}#amt .r b{font-family:"PPCondensed";font-weight:400;font-size:58px;color:#FFD086;margin-right:10px}
 #chip{position:absolute;left:90px;top:810px;height:70px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 28px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
-#legal{position:absolute;left:90px;right:90px;top:1172px;font-family:"PPText";font-size:25px;line-height:1.3;color:rgba(255,255,255,.95);text-shadow:0 2px 6px rgba(0,0,0,.9)}
+#legal{position:absolute;left:90px;right:90px;top:1180px;font-family:"PPText";font-size:25px;line-height:1.3;color:rgba(255,255,255,.95);text-shadow:0 2px 6px rgba(0,0,0,.9)}
 /* equipamiento */
 #eqhl{position:absolute;left:90px;top:380px;font-family:"PPCondensed";font-size:96px;line-height:1.05;text-shadow:0 4px 14px rgba(0,0,0,.7)}#eqhl span{color:#FFD086}
 #promo{position:absolute;left:90px;right:90px;top:560px;height:470px;border-radius:40px;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(23,63,102,.96) 0%,rgba(7,29,41,.96) 80%);border:4px solid #FFD086;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 #rays{position:absolute;left:-550px;top:-760px;width:2000px;height:2000px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,208,134,.15) 0deg 7deg,rgba(255,208,134,0) 7deg 20deg)}
 #promo .a{position:absolute;left:0;right:0;top:22px;text-align:center;font-family:"PPCondensed";font-size:58px;letter-spacing:.08em;color:#FFD086}
-#pn{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:"PPCondensed";font-size:150px;line-height:1;text-shadow:0 0 30px rgba(255,208,134,.85),0 0 80px rgba(255,208,134,.4);white-space:nowrap}
+#pn{position:absolute;left:0;right:0;top:122px;text-align:center;font-family:"PPCondensed";font-size:150px;line-height:1;text-shadow:0 0 30px rgba(255,208,134,.85),0 0 80px rgba(255,208,134,.4);white-space:nowrap}
 #promo .c{position:absolute;left:0;right:0;top:290px;text-align:center;font-family:"PPBold";font-size:40px}
 #promo .d{position:absolute;left:0;right:0;top:356px;text-align:center}#promo .d span{display:inline-block;background:#FFD086;color:#071D29;border-radius:999px;padding:6px 30px;font-family:"PPBold";font-size:32px}
 #mxn{position:absolute;left:90px;right:90px;top:1060px;text-align:center;font-family:"PPText";font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.9)}
@@ -210,6 +210,7 @@ for sid, a, b, img, org, s0, s1, hl in SC:
         A(f'tl.fromTo("#{sid}-hl .l1",{{opacity:0.001,y:30}},{{opacity:1,y:0,duration:0.18,ease:"power3.out"}},{a});tl.fromTo("#{sid}-hl .l2",{{opacity:0.001,x:-50}},{{opacity:1,x:0,duration:0.2,ease:"power3.out"}},{HL2.get(sid, round(a + 0.08, 3))});tl.fromTo("#{sid}-hl .rule",{{scaleX:0,transformOrigin:"0 50%"}},{{scaleX:1,duration:0.22}},{round(HL2.get(sid, a + 0.08) + 0.07, 3)});')
 for t in FLASH:
     A(f'fl({t});')
+A(f'tl.set("#brand",{{opacity:0}},0);tl.to("#brand",{{opacity:1,duration:0.2}},{ps(2)});')  # el logo de arriba entra cuando se va el bloque de montos
 for a, b in ILU_OFF:
     A(f'tl.to("#ilu",{{opacity:0,duration:0.1}},{a});tl.to("#ilu",{{opacity:1,duration:0.1}},{b});')
 random.seed(7); pts = []

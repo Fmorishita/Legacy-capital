@@ -183,7 +183,8 @@ for sid, a, b, *_ in SC:
     for w in words:
         if not (a - 0.06 <= w[1] < b - 0.06):
             continue
-        if cur and (len(cur) >= 5 or len(' '.join(x[0] for x in cur)) + len(w[0]) > 24 or (cur[-1][0][-1] in '.:;?' and len(cur) >= 2) or (cur[-1][0][-1] == ',' and len(cur) >= 3)):
+        glue = norm(w[0]) == 'mil' and cur and cur[-1][0].startswith('$')  # «$20 mil» nunca se parte
+        if cur and not glue and (len(cur) >= 5 or len(' '.join(x[0] for x in cur)) + len(w[0]) > 24 or (w[0].startswith('$') and len(cur) >= 3) or (cur[-1][0][-1] in '.:;?' and len(cur) >= 2) or (cur[-1][0][-1] == ',' and len(cur) >= 3)):
             groups.append((cur, b, sid)); cur = []
         cur.append(w)
     if cur:

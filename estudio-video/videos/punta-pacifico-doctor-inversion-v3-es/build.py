@@ -44,7 +44,7 @@ SH = [
     ('entrega', cw('$3', 1), None, None, 0, 0, None),
     ('mapa', ps(2), None, None, 0, 0, None),
     ('roof', cw('casas', 2), None, None, 0, 0, ('CASAS DE 1 NIVEL', 'CON ROOFTOP')),
-    ('rec2', cw('dos', 2), None, None, 0, 0, ('2 O 3', 'RECÁMARAS')),
+    ('rec2', cw('dos', 2), None, None, 0, 0, ('DOS O TRES', 'RECÁMARAS')),
     ('rec3', round(TREC - 0.15, 3), None, None, 0, 0, None),
     ('sala', round(TREC + 0.65, 3), None, None, 0, 0, None),
     ('renta', ps(3), None, None, 0, 0, ('GENERA FLUJO', 'CON RENTAS')),
@@ -103,7 +103,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
 #inv .tt{font-family:"PPCondensed";font-size:80px;line-height:1.04;margin-top:8px;text-shadow:0 4px 14px rgba(0,0,0,.8);white-space:nowrap}#inv .tt span{color:#FFD086}
 #ipr{position:absolute;left:90px;top:360px;padding:4px 26px 8px;border-radius:18px;background:#FFD086;color:#071D29;font-family:"PPCondensed";font-size:60px;line-height:1.1;white-space:nowrap}#ipr small{font-size:34px;margin:0 10px;letter-spacing:.06em}
 /* montos: cada renglón entra con su palabra */
-#amt{position:absolute;left:90px;right:90px;top:940px;border-radius:26px;background:rgba(7,29,41,.86);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#amt{position:absolute;left:90px;right:90px;top:1000px;border-radius:26px;background:rgba(7,29,41,.86);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 #amt .r{font-family:"PPBold";font-size:42px;line-height:1.32;white-space:nowrap}#amt .r b{font-family:"PPCondensed";font-weight:400;font-size:58px;color:#FFD086;margin-right:12px}
 /* ubicación */
 .uni{position:absolute;top:640px;height:66px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 24px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}

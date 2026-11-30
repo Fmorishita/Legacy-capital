@@ -2,17 +2,17 @@
  "pareja": [
   "doctores-dreamina.mp4",
   0.0,
-  1.0
+  0.979
  ],
  "dron": [
   "s02_aerea.mp4",
   0.0,
-  1.0
+  0.903
  ],
  "firma": [
   "s13_fran_reserva.mp4",
   0.0,
-  1.0
+  0.892
  ],
  "entrega": [
   "s04_fran_fachada.mp4",
@@ -21,8 +21,8 @@
  ],
  "mapa": [
   "mg2.mp4",
-  0.0,
-  1.0
+  1.8,
+  0.972
  ],
  "roof": [
   "s06_fran_roof.mp4",
@@ -47,7 +47,7 @@
  "renta": [
   "ai-renta-cut.mp4",
   0.0,
-  1.0
+  0.681
  ],
  "alberca": [
   "s15_alberca.mp4",
@@ -62,12 +62,12 @@
  "plus": [
   "mg3.mp4",
   1.6,
-  1.0
+  0.968
  ],
  "aparta": [
   "ai-aparta-cut.mp4",
   0.0,
-  1.0
+  0.596
  ],
  "eq0": [
   "ai-cocina-cut.mp4",
@@ -92,11 +92,11 @@
  "prm": [
   "ai-roofcena-cut.mp4",
   0.0,
-  1.0
+  0.602
  ],
  "brindis": [
   "avatar-brindis.mp4",
   0.0,
-  1.0
+  0.989
  ]
 }

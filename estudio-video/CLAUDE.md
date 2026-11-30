@@ -39,7 +39,7 @@ videos/<slug>-<formato>-<idioma>/      un proyecto HyperFrames por video (lo cre
 
 - Del desarrollo solo se usan renders/fotos oficiales del desarrollador (con permiso de uso por escrito, indicado en el brief) y fotos o video reales. No se pone la leyenda "Imagen ilustrativa" en ningún video (decisión de Fran, 15 nov 2026; queda como pendiente de validación legal).
 - Sin leyendas en pantalla de «Imagen ilustrativa» ni de «montos redondeados» (Fran, 29 nov 2026), aunque otra sesión o un brief las pida. Las tarjetas de montos (enganche, mensualidades, etc.) solo aparecen cuando la voz las menciona.
-- Cada toma lleva sonido: voz, música y efectos; ninguna toma queda solo con imagen (Fran, 29 nov 2026).
+- Cada toma lleva voz y música (ninguna queda solo con imagen). Efectos de sonido solo en las animaciones y transiciones gráficas; nada de ambientes como gaviotas u olas (Fran, 30 nov 2026; reemplaza la regla del 29 nov).
 - Excepción (decisión de Fran, 16 nov 2026; pendiente de validación legal): las fotos ya aprobadas de un video se pueden animar con IA de imagen a video (Seedance 2.5 en Higgsfield) para dar movimiento a personas y cámara, sin cambiar la arquitectura, acabados ni vistas.
 - La IA (HeyGen, Kokoro, LTX, Higgsfield, Kling, Veo o cualquier otra) NO genera, completa ni "mejora" imágenes que representen el desarrollo, sus acabados, vistas, amenidades, entorno o ubicación. Solo se permite para fondos abstractos, texturas, iconos y b-roll genérico que no se pueda confundir con el desarrollo. Ante la duda, pregúntame.
 - Corrección de color de renders y fotos: solo ligera (exposición, balance). Nunca cambies acabados, colores de materiales, cielo, vista o vegetación.

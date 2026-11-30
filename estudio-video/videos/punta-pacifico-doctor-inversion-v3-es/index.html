@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<title>Doctor, invierte v2 — Legacy Capital</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"PPCondensed";src:url("assets/fonts/OpenSans_Condensed_Bold.ttf") format("truetype");}
+@font-face{font-family:"PPText";src:url("assets/fonts/OpenSans_Semibold.ttf") format("truetype");}
+@font-face{font-family:"PPBold";src:url("assets/fonts/OpenSans_ExtraBold.ttf") format("truetype");}
+@font-face{font-family:"Cinzel";font-weight:700;src:url("assets/fonts/cinzel-latin-700-normal.woff2") format("woff2");}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#071D29}
+#root{position:relative;width:100%;height:100%;overflow:hidden;font-family:"PPText",sans-serif;color:#fff}
+.clip{position:absolute;inset:0}
+.vbg{width:1080px;height:1920px;object-fit:cover}
+.bg{overflow:hidden}.bg .pz,.bg .kb{position:absolute;inset:0}.bg img{width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,41,.62) 0%,rgba(7,29,41,.3) 22%,rgba(7,29,41,0) 36%,rgba(7,29,41,0) 50%,rgba(7,29,41,.42) 68%,rgba(7,29,41,.5) 100%)}
+.hl{position:absolute;left:90px;top:380px;font-family:"PPCondensed",sans-serif;font-size:90px;line-height:1.1;letter-spacing:.01em;text-shadow:0 3px 12px rgba(0,0,0,.6);white-space:nowrap}
+.hl .l2{color:#FFD086}.hl .rule{width:150px;height:8px;background:#FFD086;margin-top:14px;border-radius:4px}
+.cap{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 22px 10px;border-radius:22px;background:rgba(7,29,41,.62);text-align:center;font-family:"PPBold",sans-serif;font-size:66px;line-height:1.15;text-shadow:0 3px 8px rgba(0,0,0,.65)}
+.cap .w{color:#fff;display:inline-block;margin:0 10px}
+#captions{z-index:7}#top{z-index:8;pointer-events:none}
+#brand{position:absolute;left:90px;top:282px;display:flex;align-items:center;gap:10px}#brand img{width:44px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+#brand span{font-family:"Cinzel",serif;font-weight:700;font-size:24px;letter-spacing:.16em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.9)}
+#flash{position:absolute;inset:0;background:#FFF6E2;opacity:0;z-index:9;pointer-events:none}
+/* apertura: título sobre los torsos (las caras quedan libres) y precio con «desde» */
+#inv{position:absolute;left:90px;right:90px;top:930px}
+#inv .eb{font-family:"PPBold";font-size:30px;letter-spacing:.24em;color:#FFD086;text-shadow:0 3px 10px rgba(0,0,0,.8)}
+#inv .tt{font-family:"PPCondensed";font-size:80px;line-height:1.04;margin-top:8px;text-shadow:0 4px 14px rgba(0,0,0,.8);white-space:nowrap}#inv .tt span{color:#FFD086}
+#ipr{position:absolute;left:90px;top:360px;padding:4px 26px 8px;border-radius:18px;background:#FFD086;color:#071D29;font-family:"PPCondensed";font-size:60px;line-height:1.1;white-space:nowrap}#ipr small{font-size:34px;margin:0 10px;letter-spacing:.06em}
+/* montos: cada renglón entra con su palabra */
+#amt{position:absolute;left:90px;right:90px;top:940px;border-radius:26px;background:rgba(7,29,41,.86);border:3px solid #FFD086;padding:14px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#amt .r{font-family:"PPBold";font-size:42px;line-height:1.32;white-space:nowrap}#amt .r b{font-family:"PPCondensed";font-weight:400;font-size:58px;color:#FFD086;margin-right:12px}
+/* ubicación */
+.uni{position:absolute;top:640px;height:66px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:32px;display:flex;align-items:center;padding:0 24px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+#unit{position:absolute;left:90px;top:590px;font-family:"PPBold";font-size:30px;letter-spacing:.06em;text-shadow:0 3px 10px rgba(0,0,0,.85)}
+/* equipamiento */
+#eqw2{position:absolute;left:90px;top:620px;height:74px;border-radius:999px;background:#FFD086;color:#071D29;font-family:"PPBold";font-size:40px;display:flex;align-items:center;padding:0 30px;white-space:nowrap}
+#eqhl{position:absolute;left:90px;top:380px;font-family:"PPCondensed";font-size:96px;line-height:1.05;text-shadow:0 4px 14px rgba(0,0,0,.7)}#eqhl span{color:#FFD086}
+#promo{position:absolute;left:90px;right:90px;top:560px;height:470px;border-radius:40px;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(23,63,102,.96) 0%,rgba(7,29,41,.96) 80%);border:4px solid #FFD086;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+#rays{position:absolute;left:-550px;top:-760px;width:2000px;height:2000px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,208,134,.15) 0deg 7deg,rgba(255,208,134,0) 7deg 20deg)}
+#promo .a{position:absolute;left:0;right:0;top:22px;text-align:center;font-family:"PPCondensed";font-size:58px;letter-spacing:.08em;color:#FFD086}
+#pn{position:absolute;left:0;right:0;top:122px;text-align:center;font-family:"PPCondensed";font-size:150px;line-height:1;text-shadow:0 0 30px rgba(255,208,134,.85),0 0 80px rgba(255,208,134,.4);white-space:nowrap}
+#promo .c{position:absolute;left:0;right:0;top:290px;text-align:center;font-family:"PPBold";font-size:40px}
+#promo .d{position:absolute;left:0;right:0;top:356px;text-align:center}#promo .d span{display:inline-block;background:#FFD086;color:#071D29;border-radius:999px;padding:6px 30px;font-family:"PPBold";font-size:32px}
+#mxnx{position:absolute;left:90px;right:90px;top:1060px;text-align:center;font-family:"PPText";font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.pt{position:absolute;left:432px;top:180px;width:16px;height:16px;border-radius:50%;background:#FFD086;opacity:0}
+/* plusvalía */
+#esc{position:absolute;left:90px;right:90px;top:1190px;text-align:center;font-family:"PPBold";font-size:28px;color:#0E2A4A}
+/* CTA */
+#ctab{position:absolute;left:90px;right:90px;top:930px;height:300px;border-radius:30px;background:rgba(7,29,41,.78)}
+#cta-t{position:absolute;left:0;right:0;top:952px;text-align:center;font-family:"PPCondensed";font-size:80px;line-height:1.05}#cta-t span{color:#FFD086}
+#cta{position:absolute;left:130px;right:130px;top:1052px;height:104px;border-radius:999px;background:#1E9E4F;color:#fff;font-family:"PPBold";font-size:46px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#arw{position:absolute;left:0;right:0;top:1164px;text-align:center;font-family:"PPBold";font-size:70px;line-height:1;color:#FFD086;text-shadow:0 3px 10px rgba(0,0,0,.8)}
+#endc{position:absolute;inset:0;background:rgba(7,29,41,.72);opacity:0}
+#crest{position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0}#crest img{width:210px;filter:drop-shadow(0 6px 20px rgba(0,0,0,.6))}
+#crest span{font-family:"Cinzel",serif;font-weight:700;font-size:50px;letter-spacing:.16em}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="45.2" data-width="1080" data-height="1920">
+
+<video id="pareja-v" class="clip vbg" src="assets/vid/pareja.mp4" data-start="0" data-duration="3.95" data-track-index="1" muted playsinline></video>
+<div id="pareja" class="clip bg" data-start="0" data-duration="3.95" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="inv"><div class="eb">DOCTOR O MÉDICO</div><div class="tt">INVIERTE EN UNA CASA<br><span>CON VISTA AL MAR</span></div></div>
+</div>
+<video id="dron-v" class="clip vbg" src="assets/vid/dron.mp4" data-start="3.95" data-duration="4.269" data-track-index="1" muted playsinline></video>
+<div id="dron" class="clip bg" data-start="3.95" data-duration="4.269" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="ipr"><small>DESDE</small>$3.9<small>A</small>$4.8 MDP</div>
+</div>
+<video id="firma-v" class="clip vbg" src="assets/vid/firma.mp4" data-start="8.219" data-duration="4.323" data-track-index="1" muted playsinline></video>
+<div id="firma" class="clip bg" data-start="8.219" data-duration="4.323" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+</div>
+<video id="entrega-v" class="clip vbg" src="assets/vid/entrega.mp4" data-start="12.542" data-duration="2.997" data-track-index="1" muted playsinline></video>
+<div id="entrega" class="clip bg" data-start="12.542" data-duration="2.997" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+</div>
+<video id="mapa-v" class="clip vbg" src="assets/vid/mapa.mp4" data-start="15.539" data-duration="4.944" data-track-index="1" muted playsinline></video>
+<div id="mapa" class="clip bg" data-start="15.539" data-duration="4.944" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+</div>
+<video id="roof-v" class="clip vbg" src="assets/vid/roof.mp4" data-start="20.483" data-duration="1.621" data-track-index="1" muted playsinline></video>
+<div id="roof" class="clip bg" data-start="20.483" data-duration="1.621" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div class="hl" id="roof-hl"><div class="l1">CASAS DE 1 NIVEL</div><div class="l2">CON ROOFTOP</div><div class="rule"></div></div>
+</div>
+<video id="rec2-v" class="clip vbg" src="assets/vid/rec2.mp4" data-start="22.104" data-duration="1.11" data-track-index="1" muted playsinline></video>
+<div id="rec2" class="clip bg" data-start="22.104" data-duration="1.11" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div class="hl" id="rec2-hl"><div class="l1">2 O 3</div><div class="l2">RECÁMARAS</div><div class="rule"></div></div>
+</div>
+<video id="rec3-v" class="clip vbg" src="assets/vid/rec3.mp4" data-start="23.214" data-duration="0.8" data-track-index="1" muted playsinline></video>
+<div id="rec3" class="clip bg" data-start="23.214" data-duration="0.8" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+</div>
+<video id="sala-v" class="clip vbg" src="assets/vid/sala.mp4" data-start="24.014" data-duration="0.728" data-track-index="1" muted playsinline></video>
+<div id="sala" class="clip bg" data-start="24.014" data-duration="0.728" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+</div>
+<video id="renta-v" class="clip vbg" src="assets/vid/renta.mp4" data-start="24.742" data-duration="2.322" data-track-index="1" muted playsinline></video>
+<div id="renta" class="clip bg" data-start="24.742" data-duration="2.322" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div class="hl" id="renta-hl"><div class="l1">GENERA FLUJO</div><div class="l2">CON RENTAS</div><div class="rule"></div></div>
+</div>
+<video id="alberca-v" class="clip vbg" src="assets/vid/alberca.mp4" data-start="27.064" data-duration="1.021" data-track-index="1" muted playsinline></video>
+<div id="alberca" class="clip bg" data-start="27.064" data-duration="1.021" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div class="hl" id="alberca-hl"><div class="l1">DISFRÚTALA</div><div class="l2">EN TUS DÍAS LIBRES</div><div class="rule"></div></div>
+</div>
+<video id="asador-v" class="clip vbg" src="assets/vid/asador.mp4" data-start="28.085" data-duration="0.9" data-track-index="1" muted playsinline></video>
+<div id="asador" class="clip bg" data-start="28.085" data-duration="0.9" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+</div>
+<video id="plus-v" class="clip vbg" src="assets/vid/plus.mp4" data-start="28.985" data-duration="1.657" data-track-index="1" muted playsinline></video>
+<div id="plus" class="clip bg" data-start="28.985" data-duration="1.657" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div>
+<div id="esc">Escenario ilustrativo, no garantizado</div>
+</div>
+<video id="aparta-v" class="clip vbg" src="assets/vid/aparta.mp4" data-start="30.642" data-duration="2.843" data-track-index="1" muted playsinline></video>
+<div id="aparta" class="clip bg" data-start="30.642" data-duration="2.843" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div class="hl" id="aparta-hl"><div class="l1">RESERVA ESTE MES</div><div class="l2">EQUIPAMIENTO INCLUIDO</div><div class="rule"></div></div>
+</div>
+<video id="eq0-v" class="clip vbg" src="assets/vid/eq0.mp4" data-start="33.485" data-duration="0.6" data-track-index="1" muted playsinline></video>
+<div id="eq0" class="clip bg" data-start="33.485" data-duration="0.6" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="eq0-w" class="eqtag" style="position:absolute;left:90px;top:620px;height:74px;border-radius:999px;background:#FFD086;color:#071D29;font-family:PPBold;font-size:40px;display:flex;align-items:center;padding:0 30px;white-space:nowrap">✓ COCINA</div>
+</div>
+<video id="eq1-v" class="clip vbg" src="assets/vid/eq1.mp4" data-start="34.085" data-duration="0.741" data-track-index="1" muted playsinline></video>
+<div id="eq1" class="clip bg" data-start="34.085" data-duration="0.741" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="eq1-w" class="eqtag" style="position:absolute;left:90px;top:620px;height:74px;border-radius:999px;background:#FFD086;color:#071D29;font-family:PPBold;font-size:40px;display:flex;align-items:center;padding:0 30px;white-space:nowrap">✓ MINISPLITS</div>
+</div>
+<video id="eq2-v" class="clip vbg" src="assets/vid/eq2.mp4" data-start="34.826" data-duration="0.64" data-track-index="1" muted playsinline></video>
+<div id="eq2" class="clip bg" data-start="34.826" data-duration="0.64" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="eq2-w" class="eqtag" style="position:absolute;left:90px;top:620px;height:74px;border-radius:999px;background:#FFD086;color:#071D29;font-family:PPBold;font-size:40px;display:flex;align-items:center;padding:0 30px;white-space:nowrap">✓ CLÓSETS</div>
+</div>
+<video id="eq3-v" class="clip vbg" src="assets/vid/eq3.mp4" data-start="35.466" data-duration="1.02" data-track-index="1" muted playsinline></video>
+<div id="eq3" class="clip bg" data-start="35.466" data-duration="1.02" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="eq3-w" class="eqtag" style="position:absolute;left:90px;top:620px;height:74px;border-radius:999px;background:#FFD086;color:#071D29;font-family:PPBold;font-size:40px;display:flex;align-items:center;padding:0 30px;white-space:nowrap">✓ ROOF CON PÉRGOLA</div>
+</div>
+<video id="prm-v" class="clip vbg" src="assets/vid/prm.mp4" data-start="36.486" data-duration="2.814" data-track-index="1" muted playsinline></video>
+<div id="prm" class="clip bg" data-start="36.486" data-duration="2.814" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="promo"><div id="rays" data-layout-allow-overflow></div><div class="a" id="pa">AHORRA HASTA</div><div id="pn"><span id="pnv">$0</span></div><div class="pt" id="pt0"></div><div class="pt" id="pt1"></div><div class="pt" id="pt2"></div><div class="pt" id="pt3"></div><div class="pt" id="pt4"></div><div class="pt" id="pt5"></div><div class="pt" id="pt6"></div><div class="pt" id="pt7"></div><div class="pt" id="pt8"></div><div class="pt" id="pt9"></div><div class="pt" id="pt10"></div><div class="pt" id="pt11"></div><div class="pt" id="pt12"></div><div class="pt" id="pt13"></div><div class="pt" id="pt14"></div><div class="pt" id="pt15"></div><div class="pt" id="pt16"></div><div class="pt" id="pt17"></div><div class="pt" id="pt18"></div><div class="pt" id="pt19"></div><div class="pt" id="pt20"></div><div class="pt" id="pt21"></div><div class="pt" id="pt22"></div><div class="pt" id="pt23"></div><div class="c" id="pcx">EN EQUIPAMIENTO INCLUIDO</div><div class="d" id="pd"><span>Si reservas este mes</span></div></div>
+</div>
+<video id="brindis-v" class="clip vbg" src="assets/vid/brindis.mp4" data-start="39.3" data-duration="5.9" data-track-index="1" muted playsinline></video>
+<div id="brindis" class="clip bg" data-start="39.3" data-duration="5.9" data-track-index="0"><div class="pz"><div class="kb" data-layout-allow-overflow></div></div><div class="shade"></div>
+<div id="ctab"></div><div id="cta-t">MÁS <span>INFORMACIÓN</span></div><div id="cta">WhatsApp +52 646 256 3006</div><div id="arw">↓</div><div id="endc"></div><div id="crest"><img src="assets/crest.png" alt="" /><span>LEGACY CAPITAL</span></div>
+</div>
+<div id="amtw" class="clip" data-start="8.219" data-duration="7.32" data-track-index="3"><div id="amt">
+<div class="r" id="ia1"><b>$400,000</b>de enganche</div><div class="r" id="ia2"><b>$20 mil</b>mensualidades</div><div class="r" id="ia3"><b>$3 MDP</b>contra entrega · dic 2028</div></div></div>
+<div id="top" class="clip" data-start="0" data-duration="45.2" data-track-index="4"><div id="brand"><img src="assets/crest.png" alt="" /><span>LEGACY CAPITAL</span></div></div>
+<div id="captions" class="clip" data-start="0" data-duration="45.2" data-track-index="5"></div>
+<div id="fx" class="clip" data-start="0" data-duration="45.2" data-track-index="7"><div id="flash"></div></div>
+<audio id="voz" src="assets/voz.wav" data-start="0" data-duration="39.25" data-track-index="8" data-volume="1"></audio>
+<audio id="asesor" src="assets/asesor-cierre.wav" data-start="39.3" data-duration="5.12" data-track-index="8" data-volume="0.86"></audio>
+<audio id="musica" src="assets/musica.mp3" data-start="0" data-duration="45.2" data-track-index="9" data-volume="1" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.086},{"t":2.5,"v":0.086},{"t":4,"v":0.064},{"t":38.95,"v":0.064},{"t":44.6,"v":0.096},{"t":45.2,"v":0}]}]}'></audio>
+<audio id="sfx0" src="assets/sfx/cinematic-whoosh-fast-1492.mp3" data-start="15.419" data-duration="1.38" data-track-index="10" data-volume="0.18"></audio>
+<audio id="sfx1" src="assets/sfx/cinematic-whoosh-fast-1492.mp3" data-start="28.865" data-duration="1.38" data-track-index="11" data-volume="0.18"></audio>
+<audio id="sfx2" src="assets/sfx/cinematic-whoosh-fast-1492.mp3" data-start="39.18" data-duration="1.38" data-track-index="12" data-volume="0.18"></audio>
+<audio id="sfx3" src="assets/sfx/syn-coin.mp3" data-start="5.181" data-duration="0.73" data-track-index="13" data-volume="0.3"></audio>
+<audio id="sfx4" src="assets/sfx/syn-pop.mp3" data-start="8.921" data-duration="0.2" data-track-index="14" data-volume="0.35"></audio>
+<audio id="sfx5" src="assets/sfx/syn-pop.mp3" data-start="10.802" data-duration="0.2" data-track-index="15" data-volume="0.35"></audio>
+<audio id="sfx6" src="assets/sfx/syn-chaching.mp3" data-start="12.652" data-duration="1.14" data-track-index="16" data-volume="0.28"></audio>
+<audio id="sfx7" src="assets/sfx/syn-pop.mp3" data-start="33.535" data-duration="0.2" data-track-index="17" data-volume="0.3"></audio>
+<audio id="sfx8" src="assets/sfx/syn-pop.mp3" data-start="34.135" data-duration="0.2" data-track-index="18" data-volume="0.3"></audio>
+<audio id="sfx9" src="assets/sfx/syn-pop.mp3" data-start="34.876" data-duration="0.2" data-track-index="19" data-volume="0.3"></audio>
+<audio id="sfx10" src="assets/sfx/syn-pop.mp3" data-start="35.516" data-duration="0.2" data-track-index="20" data-volume="0.3"></audio>
+<audio id="sfx11" src="assets/sfx/syn-riser.mp3" data-start="37.466" data-duration="1.04" data-track-index="21" data-volume="0.35"></audio>
+<audio id="sfx12" src="assets/sfx/syn-boom.mp3" data-start="38.466" data-duration="0.94" data-track-index="22" data-volume="0.5"></audio>
+<audio id="sfx13" src="assets/sfx/syn-chaching.mp3" data-start="38.486" data-duration="1.14" data-track-index="23" data-volume="0.35"></audio>
+<audio id="sfx14" src="assets/sfx/syn-pop.mp3" data-start="40.07" data-duration="0.2" data-track-index="10" data-volume="0.35"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+const CAPS=[{"top": 1120, "s": 3.95, "end": 5.521000000000001, "w": [["en", 4.241, 4.321], ["Ensenada,", 4.361, 4.841], ["desde", 4.941, 5.121]]}, {"top": 1120, "s": 3.95, "end": 7.981000000000001, "w": [["$3.9", 5.181, 5.801], ["hasta", 6.061, 6.241], ["$4.8", 6.301, 7.201], ["millones", 7.241, 7.581]]}, {"top": 1120, "s": 3.95, "end": 8.219, "w": [["de", 7.601, 7.661], ["pesos.", 7.701, 8.001]]}, {"top": 1120, "s": 20.483, "end": 21.782999999999998, "w": [["casas", 20.543, 20.843], ["de", 20.843, 20.903], ["un", 20.943, 20.983], ["nivel", 21.023, 21.223], ["con", 21.263, 21.383]]}, {"top": 1120, "s": 20.483, "end": 22.104, "w": [["rooftop,", 21.443, 21.743], ["de", 22.024, 22.084]]}, {"top": 1120, "s": 22.104, "end": 23.214, "w": [["dos", 22.164, 22.384], ["o", 22.524, 22.554], ["tres", 22.624, 22.824], ["recámaras.", 22.884, 23.364]]}, {"top": 1120, "s": 24.742, "end": 26.724, "w": [["Ideal", 25.164, 25.464], ["para", 25.504, 25.644], ["generar", 25.684, 25.984], ["flujo", 26.044, 26.324]]}, {"top": 1120, "s": 24.742, "end": 27.064, "w": [["con", 26.384, 26.504], ["rentas,", 26.604, 26.904]]}, {"top": 1120, "s": 27.064, "end": 28.085, "w": [["disfrutarla", 27.124, 27.604], ["en", 27.644, 27.684], ["tus", 27.724, 27.844], ["días", 27.864, 28.085]]}, {"top": 1120, "s": 28.085, "end": 28.985, "w": [["libres", 28.145, 28.465], ["y", 28.485, 28.515], ["crecer", 28.545, 28.845], ["tu", 28.905, 28.985]]}, {"top": 1120, "s": 30.642, "end": 32.225, "w": [["Si", 30.965, 31.025], ["reservas", 31.105, 31.445], ["este", 31.485, 31.625], ["mes,", 31.665, 31.825]]}, {"top": 1120, "s": 30.642, "end": 33.225, "w": [["viene", 31.905, 32.105], ["con", 32.165, 32.285], ["equipamiento", 32.325, 32.825]]}, {"top": 1120, "s": 30.642, "end": 33.485, "w": [["incluido:", 32.845, 33.265]]}, {"top": 1120, "s": 33.485, "end": 34.085, "w": [["cocina,", 33.545, 33.945]]}, {"top": 1120, "s": 34.085, "end": 34.826, "w": [["minisplits,", 34.145, 34.746]]}, {"top": 1120, "s": 34.826, "end": 35.466, "w": [["clósets", 34.886, 35.306], ["y", 35.386, 35.416]]}, {"top": 1120, "s": 35.466, "end": 36.486, "w": [["roof", 35.526, 35.666], ["con", 35.726, 35.846], ["pérgola:", 35.886, 36.226]]}];
+const host=document.getElementById("captions");
+CAPS.forEach((g,gi)=>{const line=document.createElement("div");line.className="cap";line.id="cap-"+gi;line.style.top=g.top+"px";line.style.opacity="0";
+g.w.forEach(([t],wi)=>{const s=document.createElement("span");s.className="w";s.id="cap-"+gi+"-"+wi;s.textContent=t;line.appendChild(s);});
+host.appendChild(line);const st=Math.max(g.s,g.w[0][1]-0.05);tl.set(line,{opacity:1},st);tl.fromTo(line,{scale:0.85},{scale:1,duration:0.12,ease:"back.out(3)"},st);
+g.w.forEach(([,t,e],wi)=>{const id="#cap-"+gi+"-"+wi;tl.to(id,{color:"#FFD086",scale:1.05,duration:0.07,ease:"power2.out"},Math.max(0,t-0.04));const nx=g.w[wi+1];if(nx)tl.to(id,{color:"#ffffff",scale:1,duration:0.07,ease:"none"},nx[1]-0.04);});
+const next=CAPS[gi+1];const end=next?Math.min(g.end,next.w[0][1]-0.05):g.end;tl.set(line,{opacity:0},end);});
+const pop=(s,t,o)=>tl.fromTo(s,{opacity:0,scale:0.4},Object.assign({opacity:1,scale:1,duration:0.24,ease:"back.out(2.6)"},o||{}),t);
+const bump=(s,t)=>tl.fromTo(s,{scale:1},{scale:1.08,duration:0.14,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},t);
+const fl=(t,o)=>tl.fromTo("#flash",{opacity:o||0.55},{opacity:0,duration:0.25,ease:"power2.out",immediateRender:false},t);
+const shake=(s,t)=>tl.fromTo(s,{x:0,y:0},{keyframes:[{x:-14,y:9},{x:12,y:-10},{x:-8,y:6},{x:6,y:-3},{x:0,y:0}],duration:0.32,ease:"none",immediateRender:false},t);
+tl.set("#flash",{opacity:0},0);
+tl.fromTo("#roof-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},20.483);tl.fromTo("#roof-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},20.563);tl.fromTo("#roof-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},20.633);
+tl.fromTo("#rec2-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},22.104);tl.fromTo("#rec2-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},22.184);tl.fromTo("#rec2-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},22.254);
+tl.fromTo("#renta-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},24.742);tl.fromTo("#renta-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},26.554);tl.fromTo("#renta-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},26.624);
+tl.fromTo("#alberca-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},27.064);tl.fromTo("#alberca-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},27.814);tl.fromTo("#alberca-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},27.884);
+tl.fromTo("#aparta-hl .l1",{opacity:0.001,y:30},{opacity:1,y:0,duration:0.18,ease:"power3.out"},30.642);tl.fromTo("#aparta-hl .l2",{opacity:0.001,x:-50},{opacity:1,x:0,duration:0.2,ease:"power3.out"},32.275);tl.fromTo("#aparta-hl .rule",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:0.22},32.345);
+fl(15.539);
+fl(28.985);
+fl(39.3);
+const PTS=[[333, -8, 1.25], [411, 51, 0.97], [373, 121, 0.64], [226, 154, 0.69], [247, 290, 0.72], [137, 291, 1.55], [-6, 271, 1.58], [-83, 337, 0.89], [-142, 205, 0.91], [-255, 157, 1.18], [-336, 127, 1.15], [-294, 75, 0.81], [-394, -10, 0.91], [-384, -77, 0.9], [-379, -175, 0.84], [-289, -209, 1.48], [-167, -226, 1.58], [-130, -259, 1.36], [-28, -285, 0.64], [136, -314, 1.17], [208, -213, 1.3], [308, -208, 1.06], [456, -156, 1.07], [305, -50, 1.3]];
+// apertura y montos: cada uno entra con su palabra
+tl.fromTo("#inv",{y:24},{y:0,duration:0.4,ease:"power3.out"},0);tl.set("#ipr",{opacity:0},0);pop("#ipr",5.13,{transformOrigin:"0 50%"});bump("#ipr",6.26);
+tl.fromTo("#amt",{opacity:0,y:30},{opacity:1,y:0,duration:0.25,ease:"power3.out"},8.84);
+["#ia2","#ia3"].forEach(x=>tl.set(x,{opacity:0},0));pop("#ia1",8.87,{transformOrigin:"0 50%"});pop("#ia2",10.75,{transformOrigin:"0 50%"});pop("#ia3",12.55,{transformOrigin:"0 50%"});
+pop("#eq0-w",33.53,{transformOrigin:"0 50%"});pop("#eq1-w",34.13,{transformOrigin:"0 50%"});pop("#eq2-w",34.88,{transformOrigin:"0 50%"});pop("#eq3-w",35.52,{transformOrigin:"0 50%"});
+// equipamiento: cortes rápidos con el titular fijo
+// tarjeta $450,000: el contador aterriza al terminar «cuatrocientos cincuenta mil»
+const P0=36.486,P1=38.42;
+tl.fromTo("#promo",{opacity:0.001,scale:0.8},{opacity:1,scale:1,duration:0.25,ease:"back.out(2)"},P0);
+tl.fromTo("#rays",{rotation:0},{rotation:60,duration:2.81,ease:"none"},P0);
+const pv={v:0};tl.fromTo(pv,{v:0},{v:450000,duration:Math.max(0.3,P1-P0-0.1),ease:"power2.in",onUpdate:()=>{document.getElementById("pnv").textContent="$"+Math.round(pv.v).toLocaleString("en-US");}},P0+0.05);
+tl.set("#pnv",{textContent:"$450,000"},P1);tl.fromTo("#pn",{scale:1.4},{scale:1,duration:0.4,ease:"elastic.out(1,0.45)",immediateRender:false},P1);
+fl(P1,0.6);shake("#promo",P1);
+PTS.forEach(([x,y,s],i)=>tl.fromTo("#pt"+i,{x:0,y:0,scale:s,opacity:1},{x:x,y:y,scale:0,opacity:0,duration:0.9,ease:"power3.out",immediateRender:false},P1));
+tl.set(".pt",{opacity:0},0);
+// cierre: botón con «toca», late con «botón»; escudo al final
+tl.fromTo("#ctab",{opacity:0},{opacity:1,duration:0.2},39.5);tl.fromTo("#cta-t",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.25,ease:"power3.out"},39.5);
+pop("#cta",39.58);pop("#arw",39.75);bump("#cta",40.03);
+tl.fromTo("#arw",{y:-6},{y:14,duration:0.36,yoyo:true,repeat:9,ease:"power1.inOut",immediateRender:false},40.37);
+tl.to("#endc",{opacity:1,duration:0.3},44.32);tl.fromTo("#crest",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},44.37);
+tl.to({},{duration:45.2},0);window.__timelines["main"]=tl;
+</script></body></html>

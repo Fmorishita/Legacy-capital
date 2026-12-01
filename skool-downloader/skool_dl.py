@@ -171,10 +171,25 @@ def fuentes_de_leccion(page, leccion, m3u8_capturados):
     return res
 
 
+def ruta_ffmpeg():
+    """ffmpeg del sistema, o el que trae el paquete pip imageio-ffmpeg."""
+    if shutil.which("ffmpeg"):
+        return None  # yt-dlp lo encuentra solo
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
+FFMPEG = None
+
+
 def descargar(url, destino: Path) -> bool:
     destino.parent.mkdir(parents=True, exist_ok=True)
+    extra = ["--ffmpeg-location", FFMPEG] if FFMPEG else []
     cmd = [
-        sys.executable, "-m", "yt_dlp",
+        sys.executable, "-m", "yt_dlp", *extra,
         "--referer", "https://www.skool.com/",
         "--add-header", "Origin:https://www.skool.com",
         "-f", "bv*+ba/b",
@@ -196,10 +211,14 @@ def main():
     ap.add_argument("--curso", help="solo cursos cuyo titulo contenga este texto")
     ap.add_argument("--listar", action="store_true", help="solo listar, no descargar")
     ap.add_argument("--oculto", action="store_true", help="navegador oculto (despues del primer login)")
+    ap.add_argument("--chrome", action="store_true",
+                    help="usar tu Google Chrome instalado en vez del Chromium de Playwright")
     args = ap.parse_args()
 
-    if not args.listar and not shutil.which("ffmpeg"):
-        print("AVISO: no encontre ffmpeg. Instalalo para unir audio+video (ver LEEME).")
+    global FFMPEG
+    FFMPEG = ruta_ffmpeg()
+    if not args.listar and not shutil.which("ffmpeg") and not FFMPEG:
+        print("AVISO: no encontre ffmpeg. Ejecuta:  pip install imageio-ffmpeg")
 
     grupo = urlparse(args.url).path.strip("/").split("/")[0]
     url_classroom = f"{BASE}/{grupo}/classroom"
@@ -208,7 +227,8 @@ def main():
 
     with sync_playwright() as p:
         ctx = p.chromium.launch_persistent_context(
-            str(PERFIL), headless=args.oculto, channel=None, viewport={"width": 1280, "height": 800}
+            str(PERFIL), headless=args.oculto, channel="chrome" if args.chrome else None,
+            viewport={"width": 1280, "height": 800}
         )
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
 

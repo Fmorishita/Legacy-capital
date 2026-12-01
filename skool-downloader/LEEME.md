@@ -17,6 +17,19 @@ Soporta videos nativos de Skool (Mux), YouTube, Vimeo, Loom y Wistia.
    python -m playwright install chromium
    ```
 
+### Mac con procesador Intel (sin Homebrew)
+1. Instala Python desde https://www.python.org/downloads/macos/ (el instalador "macOS 64-bit universal2").
+2. En la Terminal:
+   ```
+   cd ~/Downloads/skool-downloader
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install playwright yt-dlp imageio-ffmpeg
+   python -m playwright install chromium
+   ```
+   `imageio-ffmpeg` trae ffmpeg incluido, así que no hace falta instalarlo aparte.
+3. Si el navegador no abre, agrega `--chrome` al comando para usar tu Google Chrome instalado.
+
 ## 2. Usar
 
 Primero, ver qué va a descargar (no baja nada):

@@ -16,6 +16,10 @@ const OPPORTUNITY_LINKS: [string, string][] = [
   ["/en/valle", "/en/opportunities/valle-de-guadalupe-lot"],
   ["/vistamar", "/oportunidades/terrenos-vista-al-mar"],
   ["/en/vistamar", "/en/opportunities/ocean-view-lots"],
+  // Índice de todas las oportunidades
+  ["/indice-propiedades", "/oportunidades"],
+  ["/%C3%ADndice-propiedades", "/oportunidades"],
+  ["/en/properties-index", "/en/opportunities"],
   // Casas y departamentos con entrega inmediata (página del sitio, también en el índice)
   ["/estrena", "/entrega-inmediata"],
   ["/en/estrena", "/en/move-in-ready"],

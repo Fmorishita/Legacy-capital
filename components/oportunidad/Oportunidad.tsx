@@ -46,6 +46,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Reveal, HorizonLine } from "@/components/ui/Reveal";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { Em } from "@/components/showcase/primitives";
+import { OtherOpportunities } from "./Indice";
 import { Enter, Facts, Gallery, LandBar, MobileBar, OppProvider, VisitButton, WaButton } from "./client";
 
 const ICONS: Record<IconKey, Icon> = {
@@ -644,6 +645,7 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
             </Reveal>
           </div>
         </section>
+        <OtherOpportunities lang={lang} exclude={d.slug} />
       </main>
 
       <footer className="on-dark bg-navy-950 pb-28 pt-14 text-cream-100 lg:pb-14">

@@ -59,6 +59,8 @@ Plataforma privada del Curso de Ventas Inmobiliarias: 14 módulos (0 a 13) más 
 
 ## Oportunidades fuera del portafolio (solo con link)
 
+Índice: `legacycapitalmx.com/indice-propiedades` (también `/índice-propiedades`; EN `/en/properties-index`). Orden de las tarjetas en `ORDER` de `components/oportunidad/Indice.tsx`; al final de cada landing aparecen las demás (`OtherOpportunities`).
+
 Landings para propiedades de otro presupuesto, que no se enlazan desde la portada, el menú ni el sitemap. Llevan `noindex, nofollow` (metadata y cabecera `X-Robots-Tag` en `next.config.ts`) y no se listan en `robots.txt` para no revelar la ruta: solo las ve quien tiene el link.
 
 | Propiedad | Link corto | Página (ES / EN) |

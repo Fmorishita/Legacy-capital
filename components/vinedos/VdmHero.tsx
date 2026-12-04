@@ -86,7 +86,7 @@ export function VdmHero({ t, lang, privacyHref }: Props) {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg to-transparent lg:hidden" />
       </div>
 
-      <div className="container-x grid items-end gap-10 pb-12 pt-36 lg:min-h-[100dvh] lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:pb-20 lg:pt-40">
+      <div className="container-x grid grid-cols-[minmax(0,1fr)] items-end gap-10 pb-12 pt-36 lg:min-h-[100dvh] lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:pb-20 lg:pt-40">
         <div className="flex min-h-[calc(86dvh-13rem)] flex-col justify-end text-cream-100 lg:min-h-0 lg:pb-6">
           <motion.div {...enter(0.15)} className="flex flex-wrap items-center gap-3">
             <StatusChip project="vinedos" label={t.hero.status} tone="dark" />

@@ -172,7 +172,7 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
                     <p className="display mt-1 text-[2.6rem] leading-none md:text-5xl">{usd}</p>
                     <p className="mt-2 text-sm text-cream-100/60">{t.hero.priceNote.replace("{mxn}", mxn).replace("{usd}", usdApprox)}</p>
                   </div>
-                  <ul className="grid flex-1 grid-cols-2 gap-x-5 gap-y-2.5 text-[0.95rem] text-cream-100/85 sm:min-w-[19rem]">
+                  <ul className="grid flex-1 grid-cols-2 gap-x-5 gap-y-2.5 text-[0.95rem] text-cream-100/85 min-w-[min(100%,19rem)]">
                     {t.hero.specs.map((s) => (
                       <li key={s.label} className="flex items-center gap-2.5">
                         <span className="text-gold-400">

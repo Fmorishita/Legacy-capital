@@ -99,8 +99,10 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
   const dict = lang === "es" ? es : en;
   const privacyHref = href("privacy", lang);
   const locale = lang === "es" ? "es-MX" : "en-US";
-  const usd = `$${d.priceUsd.toLocaleString("en-US")} USD`;
   const mxn = `$${(Math.round((d.priceUsd * USD_RATE) / 1000) * 1000).toLocaleString("es-MX")}`;
+  // Precio principal: en pesos si la propiedad se publica en MXN, si no en dólares
+  const usd = d.priceMxn ? `$${d.priceMxn.toLocaleString("en-US")} MXN` : `$${d.priceUsd.toLocaleString("en-US")} USD`;
+  const usdApprox = `$${(Math.round(d.priceUsd / 1000) * 1000).toLocaleString("en-US")}`;
   const visitTitle = t.visit.title.replace(/\*/g, "");
   const mapsQuery = `${d.lat},${d.lng}`;
   const mapsEmbed = `https://www.google.com/maps?q=${mapsQuery}&z=14&hl=${lang}&output=embed`;
@@ -167,7 +169,7 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">{t.hero.priceLabel}</p>
                     <p className="display mt-1 text-[2.6rem] leading-none md:text-5xl">{usd}</p>
-                    <p className="mt-2 text-sm text-cream-100/60">{t.hero.priceNote.replace("{mxn}", mxn)}</p>
+                    <p className="mt-2 text-sm text-cream-100/60">{t.hero.priceNote.replace("{mxn}", mxn).replace("{usd}", usdApprox)}</p>
                   </div>
                   <ul className="grid flex-1 grid-cols-2 gap-x-5 gap-y-2.5 text-[0.95rem] text-cream-100/85 sm:min-w-[19rem]">
                     {t.hero.specs.map((s) => (
@@ -359,6 +361,67 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
           </div>
         </section>
 
+        )}
+
+        {/* ——— Plano y precios por tipo de lote ——— */}
+        {t.lots && (
+          <section id="lotes" className="bg-bg py-20 md:py-28" aria-labelledby="lots-title">
+            <div className="container-x">
+              <Reveal>
+                <Eyebrow>{t.lots.eyebrow}</Eyebrow>
+                <h2 id="lots-title" className="display mt-5 max-w-[22ch] text-[2.6rem] md:text-6xl">
+                  <Em text={t.lots.title} />
+                </h2>
+                <p className="lead mt-6 max-w-[62ch]">{t.lots.body}</p>
+              </Reveal>
+              <Reveal className="mt-10">
+                <a href={img("plano")} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-[22px] border border-line bg-surface">
+                  <span className="relative block aspect-[8/3]">
+                    <Image src={img("plano")} alt={t.lots.planAlt} fill quality={85} sizes="(min-width: 1280px) 1200px, 100vw" className="object-contain" />
+                  </span>
+                </a>
+                <p className="mt-3 text-sm text-ink-soft">{t.lots.planHint}</p>
+              </Reveal>
+              <div className="mt-12 grid gap-8 xl:grid-cols-[1.35fr_1fr]">
+                {t.lots.zones.map((z) => (
+                  <Reveal key={z.name} className="min-w-0">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">{z.name}</h3>
+                    <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+                      <table className="w-full min-w-[40rem] text-left text-sm">
+                        <thead className="bg-navy-900 text-cream-100">
+                          <tr>
+                            {[t.lots!.head.type, t.lots!.head.m2, t.lots!.head.price, t.lots!.head.down, t.lots!.head.p12, t.lots!.head.p24].map((h) => (
+                              <th key={h} scope="col" className="px-4 py-3 font-medium">
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-line">
+                          {z.rows.map((r) => (
+                            <tr key={r.type}>
+                              <th scope="row" className="px-4 py-3 font-semibold">
+                                <span className="flex items-center gap-2">
+                                  <span className="size-3 shrink-0 rounded-full" style={{ background: r.color }} aria-hidden />
+                                  {r.type}
+                                </span>
+                              </th>
+                              <td className="whitespace-nowrap px-4 py-3">{r.m2}</td>
+                              <td className="whitespace-nowrap px-4 py-3 font-semibold">{r.price}</td>
+                              <td className="whitespace-nowrap px-4 py-3">{r.down}</td>
+                              <td className="whitespace-nowrap px-4 py-3">{r.p12}</td>
+                              <td className="whitespace-nowrap px-4 py-3">{r.p24}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+              <p className="mt-6 max-w-[90ch] text-xs leading-relaxed text-ink-soft">{t.lots.footnote}</p>
+            </div>
+          </section>
         )}
 
         {/* ——— Características (propiedades sin casa) ——— */}

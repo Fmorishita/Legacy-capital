@@ -92,8 +92,10 @@ export function Indice({ lang }: { lang: Lang }) {
                       <span className="mt-2 text-ink-soft">{t.card.specs}</span>
                       <span className="mt-auto flex items-end justify-between gap-4 pt-6">
                         <span>
-                          <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">{c.priceLabel}</span>
-                          <span className="display mt-1 block text-3xl">${o.data.priceUsd.toLocaleString("en-US")} USD</span>
+                          <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">{t.hero.priceLabel}</span>
+                          <span className="display mt-1 block text-3xl">
+                            {o.data.priceMxn ? `$${o.data.priceMxn.toLocaleString("en-US")} MXN` : `$${o.data.priceUsd.toLocaleString("en-US")} USD`}
+                          </span>
                         </span>
                         <span className="inline-flex items-center gap-2 font-medium text-ink">
                           {c.cta}

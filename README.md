@@ -66,9 +66,10 @@ Landings para propiedades de otro presupuesto, que no se enlazan desde la portad
 | Índice de todas | — | `/oportunidades` · `/en/opportunities` |
 | Casa en San Carlos, Privada Monarca | `/sancarlos` · `/en/sancarlos` | `/oportunidades/casa-san-carlos` · `/en/opportunities/san-carlos-home` |
 | Terreno en Valle de Guadalupe (San Antonio de las Minas) | `/valle` · `/en/valle` | `/oportunidades/lote-valle-de-guadalupe` · `/en/opportunities/valle-de-guadalupe-lot` |
+| Terrenos con vista al mar (Zona Playitas, Ensenada) | `/vistamar` · `/en/vistamar` | `/oportunidades/terrenos-vista-al-mar` · `/en/opportunities/ocean-view-lots` |
 
 - Cada propiedad es un archivo en `lib/oportunidades/` (datos, fotos y textos ES/EN) que usa la plantilla `components/oportunidad/Oportunidad.tsx`. Las secciones de casa, barra de construcción y plusvalía solo aparecen si el archivo las trae. Fotos en `public/img/oportunidades/<slug>/`.
-- Los leads entran con `proyecto = general`, el `interes` de cada propiedad (`casa` o `inversion`) y un `origen` que empieza con el de la propiedad (`casa-san-carlos-…`, `lote-valle-…`).
+- Los leads entran con `proyecto = general`, el `interes` de cada propiedad (`casa` o `inversion`) y un `origen` que empieza con el de la propiedad (`casa-san-carlos-…`, `lote-valle-…`, `terrenos-vista-mar-…`).
 - Para agregar otra: copia un archivo de `lib/oportunidades/`, regístralo en `lib/oportunidades/index.ts`, crea sus dos rutas bajo `app/(es)/oportunidades/` y `app/(en)/en/opportunities/` (con su `opengraph-image.jpg`) y agrega su link corto en `OPPORTUNITY_LINKS` de `next.config.ts`.
 
 ## Variables de entorno

@@ -1,5 +1,6 @@
 import { casaSanCarlos } from "./casaSanCarlos";
 import { loteValle } from "./loteValle";
+import { terrenosVistaMar } from "./terrenosVistaMar";
 import type { Opportunity } from "./types";
 
 /**
@@ -7,6 +8,6 @@ import type { Opportunity } from "./types";
  * Para agregar una: copia un archivo de esta carpeta, cambia datos, textos y fotos, regístrala aquí,
  * crea sus dos rutas (app/(es)/oportunidades/… y app/(en)/en/opportunities/…) y su link corto en next.config.ts.
  */
-export const OPORTUNIDADES: Opportunity[] = [loteValle, casaSanCarlos];
+export const OPORTUNIDADES: Opportunity[] = [terrenosVistaMar, loteValle, casaSanCarlos];
 
-export { casaSanCarlos, loteValle };
+export { casaSanCarlos, loteValle, terrenosVistaMar };

@@ -42,6 +42,8 @@ export type OppData = {
   /** Carpeta de fotos en /public/img/oportunidades/<slug> */
   slug: string;
   priceUsd: number;
+  /** Si el precio se publica en pesos: precio "desde" en MXN (manda sobre priceUsd en pantalla) */
+  priceMxn?: number;
   lotM2: number;
   /** Solo si hay construcción: dibuja la barra construido / libre */
   builtM2?: number;
@@ -97,6 +99,17 @@ export type OppCopy = {
     body: string;
     features: { icon: IconKey; label: string }[];
     tiles: Photo[];
+  };
+  /** Plano de lotes con tabla de precios por zona */
+  lots?: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    planAlt: string;
+    planHint: string;
+    head: { type: string; m2: string; price: string; down: string; p12: string; p24: string };
+    zones: { name: string; rows: { type: string; color: string; m2: string; price: string; down: string; p12: string; p24: string }[] }[];
+    footnote: string;
   };
   /** Lista de características cuando no hay sección de casa */
   features?: { title: string; items: { icon: IconKey; label: string }[] };

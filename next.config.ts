@@ -14,6 +14,8 @@ const OPPORTUNITY_LINKS: [string, string][] = [
   ["/en/sancarlos", "/en/opportunities/san-carlos-home"],
   ["/valle", "/oportunidades/lote-valle-de-guadalupe"],
   ["/en/valle", "/en/opportunities/valle-de-guadalupe-lot"],
+  ["/vistamar", "/oportunidades/terrenos-vista-al-mar"],
+  ["/en/vistamar", "/en/opportunities/ocean-view-lots"],
 ];
 
 const nextConfig: NextConfig = {

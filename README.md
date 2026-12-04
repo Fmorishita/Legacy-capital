@@ -57,6 +57,14 @@ Plataforma privada del Curso de Ventas Inmobiliarias: 14 módulos (0 a 13) más 
 - **Seguridad.** Todo pasa por `public.cap_rpc`, que exige `CAP_RPC_SECRET` (solo en el servidor) y resuelve la sesión antes de leer o escribir datos de un asesor. Las respuestas correctas nunca llegan al navegador antes de tiempo.
 - Migraciones: `supabase/migrations/20260926010000_capacitacion.sql` y `20260926020000_capacitacion_admin.sql`. El valor del secreto se guarda en `private.settings` (clave `cap_secret`) y debe coincidir con `CAP_RPC_SECRET`.
 
+## Oportunidades fuera del portafolio (solo con link)
+
+Landings para propiedades de otro presupuesto, que no se enlazan desde la portada, el menú ni el sitemap. Llevan `noindex, nofollow` (metadata y cabecera `X-Robots-Tag` en `next.config.ts`) y no se listan en `robots.txt` para no revelar la ruta: solo las ve quien tiene el link.
+
+- **Casa en San Carlos, Privada Monarca:** `/oportunidades/casa-san-carlos` (ES) y `/en/opportunities/san-carlos-home` (EN). Textos en `lib/i18n/casaSanCarlos.ts`, página en `components/oportunidad/`, fotos en `public/img/oportunidades/casa-san-carlos/`.
+- Los leads entran con `proyecto = general`, `interes = casa` y un `origen` que empieza con `casa-san-carlos` (filtra por ese prefijo en Supabase o en el correo).
+- Para otra oportunidad: copia el archivo de textos, cambia las constantes (`precio`, `m²`, coordenadas, fotos) y agrega su ruta bajo `app/(es)/oportunidades/` y `app/(en)/en/opportunities/`.
+
 ## Variables de entorno
 
 Ver `.env.example`. En Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `LEADS_RPC_SECRET`, `CAP_RPC_SECRET`, y opcionales `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_TOKEN` (API de conversiones; opcional `META_CAPI_TEST_CODE`), `NEXT_PUBLIC_GA_ID`, `PERMITIR_INDEXACION` (poner `1` al conectar el dominio definitivo).

@@ -62,6 +62,12 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        // Oportunidades fuera del portafolio: solo para quien tiene el link (no van en robots.txt
+        // para no revelar la ruta; el noindex basta)
+        source: "/(oportunidades|en/opportunities)/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+      {
         source: "/(img|video|brand|media)/(.*)",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },

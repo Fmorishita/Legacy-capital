@@ -34,3 +34,28 @@ export function pageMetadata(t: MetaCopy, key: RouteKey, lang: Lang): Metadata {
     formatDetection: { telephone: false },
   };
 }
+
+/**
+ * Oportunidades fuera del portafolio (páginas sin listar): siempre noindex, sin alternos hacia el
+ * resto del sitio. La vista previa al compartir el link (WhatsApp, Facebook) sí se conserva.
+ */
+export function opportunityMetadata(t: MetaCopy, path: string, lang: Lang): Metadata {
+  return {
+    metadataBase: new URL(site.url),
+    title: t.meta.title,
+    description: t.meta.description,
+    applicationName: site.name,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title: t.meta.title,
+      description: t.meta.description,
+      url: path,
+      locale: lang === "en" ? "en_US" : "es_MX",
+    },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+    formatDetection: { telephone: false },
+  };
+}

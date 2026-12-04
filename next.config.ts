@@ -8,6 +8,23 @@ const SHORT_LINKS: [string, string, string, string][] = [
   ["/wa", "whatsapp", "perfil", "fran_personal"],
 ];
 
+/** [link corto, página] de cada oportunidad; deben coincidir con `short` y `path` en lib/oportunidades. */
+const OPPORTUNITY_LINKS: [string, string][] = [
+  ["/sancarlos", "/oportunidades/casa-san-carlos"],
+  ["/en/sancarlos", "/en/opportunities/san-carlos-home"],
+  ["/valle", "/oportunidades/lote-valle-de-guadalupe"],
+  ["/en/valle", "/en/opportunities/valle-de-guadalupe-lot"],
+  ["/vistamar", "/oportunidades/terrenos-vista-al-mar"],
+  ["/en/vistamar", "/en/opportunities/ocean-view-lots"],
+  // Índice de todas las oportunidades
+  ["/indice-propiedades", "/oportunidades"],
+  ["/%C3%ADndice-propiedades", "/oportunidades"],
+  ["/en/properties-index", "/en/opportunities"],
+  // Casas y departamentos con entrega inmediata (página del sitio, también en el índice)
+  ["/estrena", "/entrega-inmediata"],
+  ["/en/estrena", "/en/move-in-ready"],
+];
+
 const nextConfig: NextConfig = {
   experimental: {
     // 404 con marca para rutas inexistentes (el sitio tiene dos layouts raíz: es / en)
@@ -39,7 +56,10 @@ const nextConfig: NextConfig = {
       destination: "https://legacycapitalmx.com/:path*",
       permanent: true,
     }));
-    return [...official, ...short];
+    // Links cortos de las oportunidades fuera del portafolio (lib/oportunidades). Temporales para poder
+    // reasignar el link si la propiedad se vende.
+    const opportunities = OPPORTUNITY_LINKS.map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [...official, ...short, ...opportunities];
   },
   async headers() {
     return [
@@ -60,6 +80,12 @@ const nextConfig: NextConfig = {
       {
         source: "/capacitacion",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        // Oportunidades fuera del portafolio: solo para quien tiene el link (no van en robots.txt
+        // para no revelar la ruta; el noindex basta)
+        source: "/(oportunidades|en/opportunities)/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
       {
         source: "/(img|video|brand|media)/(.*)",

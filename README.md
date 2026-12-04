@@ -57,6 +57,24 @@ Plataforma privada del Curso de Ventas Inmobiliarias: 14 módulos (0 a 13) más 
 - **Seguridad.** Todo pasa por `public.cap_rpc`, que exige `CAP_RPC_SECRET` (solo en el servidor) y resuelve la sesión antes de leer o escribir datos de un asesor. Las respuestas correctas nunca llegan al navegador antes de tiempo.
 - Migraciones: `supabase/migrations/20260926010000_capacitacion.sql` y `20260926020000_capacitacion_admin.sql`. El valor del secreto se guarda en `private.settings` (clave `cap_secret`) y debe coincidir con `CAP_RPC_SECRET`.
 
+## Oportunidades fuera del portafolio (solo con link)
+
+Índice: `legacycapitalmx.com/indice-propiedades` (también `/índice-propiedades`; EN `/en/properties-index`). Orden de las tarjetas en `ORDER` de `components/oportunidad/Indice.tsx`; al final de cada landing aparecen las demás (`OtherOpportunities`).
+
+Landings para propiedades de otro presupuesto, que no se enlazan desde la portada, el menú ni el sitemap. Llevan `noindex, nofollow` (metadata y cabecera `X-Robots-Tag` en `next.config.ts`) y no se listan en `robots.txt` para no revelar la ruta: solo las ve quien tiene el link.
+
+| Propiedad | Link corto | Página (ES / EN) |
+| --- | --- | --- |
+| Índice de todas | — | `/oportunidades` · `/en/opportunities` |
+| Casa en San Carlos, Privada Monarca | `/sancarlos` · `/en/sancarlos` | `/oportunidades/casa-san-carlos` · `/en/opportunities/san-carlos-home` |
+| Terreno en Valle de Guadalupe (San Antonio de las Minas) | `/valle` · `/en/valle` | `/oportunidades/lote-valle-de-guadalupe` · `/en/opportunities/valle-de-guadalupe-lot` |
+| Terrenos con vista al mar (Zona Playitas, Ensenada) | `/vistamar` · `/en/vistamar` | `/oportunidades/terrenos-vista-al-mar` · `/en/opportunities/ocean-view-lots` |
+| Casas y departamentos con entrega inmediata (página del sitio; tarjeta extra en el índice, `EXTRA` en `components/oportunidad/Indice.tsx`) | `/estrena` · `/en/estrena` | `/entrega-inmediata` · `/en/move-in-ready` |
+
+- Cada propiedad es un archivo en `lib/oportunidades/` (datos, fotos y textos ES/EN) que usa la plantilla `components/oportunidad/Oportunidad.tsx`. Las secciones de casa, barra de construcción y plusvalía solo aparecen si el archivo las trae. Fotos en `public/img/oportunidades/<slug>/`.
+- Los leads entran con `proyecto = general`, el `interes` de cada propiedad (`casa` o `inversion`) y un `origen` que empieza con el de la propiedad (`casa-san-carlos-…`, `lote-valle-…`, `terrenos-vista-mar-…`).
+- Para agregar otra: copia un archivo de `lib/oportunidades/`, regístralo en `lib/oportunidades/index.ts`, crea sus dos rutas bajo `app/(es)/oportunidades/` y `app/(en)/en/opportunities/` (con su `opengraph-image.jpg`) y agrega su link corto en `OPPORTUNITY_LINKS` de `next.config.ts`.
+
 ## Variables de entorno
 
 Ver `.env.example`. En Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `LEADS_RPC_SECRET`, `CAP_RPC_SECRET`, y opcionales `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_TOKEN` (API de conversiones; opcional `META_CAPI_TEST_CODE`), `NEXT_PUBLIC_GA_ID`, `PERMITIR_INDEXACION` (poner `1` al conectar el dominio definitivo).

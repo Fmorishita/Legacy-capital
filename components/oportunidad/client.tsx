@@ -1,17 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowsOut, CalendarCheck, CaretLeft, CaretRight, WhatsappLogo, X } from "@phosphor-icons/react";
-import type { CasaCopy } from "@/lib/i18n/casaSanCarlos";
-import { CASA_SC } from "@/lib/i18n/casaSanCarlos";
+import type { OppCopy } from "@/lib/oportunidades/types";
 import { waLink } from "@/lib/site";
 import { trackEvent } from "@/lib/track";
 import { useLead } from "@/components/lead/LeadProvider";
 import { CountUp } from "@/components/showcase/primitives";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+
+type Opp = { origin: string; interes: "casa" | "inversion"; dir: string; lotM2: number; builtM2?: number };
+const OppCtx = createContext<Opp>({ origin: "oportunidad", interes: "casa", dir: "", lotM2: 0 });
+const useOpp = () => useContext(OppCtx);
+
+/** Datos de la propiedad para los componentes interactivos (origen de leads, fotos, superficies). */
+export function OppProvider({ value, children }: { value: Opp; children: React.ReactNode }) {
+  return <OppCtx.Provider value={value}>{children}</OppCtx.Provider>;
+}
 
 /** Abre el formulario de visita (modal) con el interés y el origen de esta casa. */
 export function VisitButton({
@@ -26,11 +34,12 @@ export function VisitButton({
   className?: string;
 }) {
   const { openLead } = useLead();
+  const opp = useOpp();
   return (
     <button
       type="button"
       className={className}
-      onClick={() => openLead({ kind: "visit", origin: `${CASA_SC.origin}-${origin}`, interes: "casa", proyecto: "general", title })}
+      onClick={() => openLead({ kind: "visit", origin: `${opp.origin}-${origin}`, interes: opp.interes, proyecto: "general", title })}
     >
       <CalendarCheck className="size-5" weight="duotone" aria-hidden />
       {label}
@@ -39,13 +48,14 @@ export function VisitButton({
 }
 
 export function WaButton({ label, message, origin, className = "btn btn-glass" }: { label: string; message: string; origin: string; className?: string }) {
+  const opp = useOpp();
   return (
     <a
       href={waLink(message)}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={() => trackEvent("whatsapp_click", { origin: `${CASA_SC.origin}-${origin}` })}
+      onClick={() => trackEvent("whatsapp_click", { origin: `${opp.origin}-${origin}` })}
     >
       <WhatsappLogo className="size-5 wiggle" weight="fill" aria-hidden />
       {label}
@@ -68,7 +78,7 @@ export function Enter({ children, delay = 0, className, y = 26 }: { children: Re
   );
 }
 
-export function Facts({ items, lang }: { items: CasaCopy["facts"]; lang: "es" | "en" }) {
+export function Facts({ items, lang }: { items: OppCopy["facts"]; lang: "es" | "en" }) {
   const locale = lang === "es" ? "es-MX" : "en-US";
   return (
     <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
@@ -77,6 +87,7 @@ export function Facts({ items, lang }: { items: CasaCopy["facts"]; lang: "es" | 
           <dt className="sr-only">{f.label}</dt>
           <dd>
             <span className="display block text-[2.1rem] leading-none md:text-5xl">
+              {f.prefix && <span className="text-[0.55em] text-gold-ink">{f.prefix}</span>}
               <CountUp
                 value={f.value}
                 delay={i * 0.12}
@@ -95,19 +106,21 @@ export function Facts({ items, lang }: { items: CasaCopy["facts"]; lang: "es" | 
 }
 
 /** Barra del terreno: lo construido contra el espacio libre, a escala. */
-export function LandBar({ t }: { t: CasaCopy["land"]["bar"] }) {
+export function LandBar({ t }: { t: NonNullable<OppCopy["land"]["bar"]> }) {
+  const opp = useOpp();
+  const builtM2 = opp.builtM2 ?? 0;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
-  const built = (CASA_SC.builtM2 / CASA_SC.lotM2) * 100;
-  const free = CASA_SC.lotM2 - CASA_SC.builtM2;
+  const built = (builtM2 / opp.lotM2) * 100;
+  const free = opp.lotM2 - builtM2;
   const show = inView || reduce;
   return (
     <figure ref={ref} className="mt-10">
       <div className="flex items-end justify-between gap-4 text-sm">
         <span className="font-medium">{t.total}</span>
       </div>
-      <div className="relative mt-3 flex h-16 overflow-hidden rounded-xl border border-line-strong bg-surface" role="img" aria-label={`${t.built}: ${CASA_SC.builtM2} m². ${t.free}: ${free.toFixed(0)} m².`}>
+      <div className="relative mt-3 flex h-16 overflow-hidden rounded-xl border border-line-strong bg-surface" role="img" aria-label={`${t.built}: ${builtM2} m². ${t.free}: ${free.toFixed(0)} m².`}>
         <motion.div
           className="flex h-full items-center justify-center bg-navy-800 px-2 text-center text-[0.8rem] font-medium leading-tight text-cream-100"
           initial={{ width: reduce ? `${built}%` : "0%" }}
@@ -115,7 +128,7 @@ export function LandBar({ t }: { t: CasaCopy["land"]["bar"] }) {
           transition={{ duration: 1.4, ease }}
         >
           <span>
-            {CASA_SC.builtM2} m²
+            {builtM2} m²
             <span className="hidden font-normal text-cream-100/75 sm:block">{t.built}</span>
           </span>
         </motion.div>
@@ -134,14 +147,17 @@ export function LandBar({ t }: { t: CasaCopy["land"]["bar"] }) {
 type Photo = { name: string; alt: string; caption: string };
 
 /** Cuadrícula de fotos con visor a pantalla completa (teclado, flechas y deslizar). */
-export function Gallery({ photos, a11y, hint }: { photos: Photo[]; a11y: CasaCopy["a11y"]; hint: string }) {
+export function Gallery({ photos, a11y, hint }: { photos: Photo[]; a11y: OppCopy["a11y"]; hint: string }) {
+  const opp = useOpp();
+  // La primera ocupa 2×2; si queda un número impar de celdas, la última ocupa 2 columnas para cerrar la cuadrícula
+  const wideLast = (photos.length + 3) % 2 === 1;
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
   const show = (i: number) => {
     opener.current = document.activeElement as HTMLElement | null;
     setOpen(i);
-    trackEvent("gallery_open", { origin: CASA_SC.origin, photo: photos[i].name });
+    trackEvent("gallery_open", { origin: opp.origin, photo: photos[i].name });
   };
 
   return (
@@ -149,16 +165,15 @@ export function Gallery({ photos, a11y, hint }: { photos: Photo[]; a11y: CasaCop
       <p className="mt-3 text-sm text-ink-soft">{hint}</p>
       <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 lg:grid-cols-4" aria-label={a11y.gallery}>
         {photos.map((p, i) => (
-          <li key={p.name} className={i === 0 ? "col-span-2 row-span-2" : i === photos.length - 1 ? "col-span-2" : ""}>
+          <li key={p.name} className={i === 0 ? "col-span-2 row-span-2" : wideLast && i === photos.length - 1 ? "col-span-2" : ""}>
             <button
               type="button"
               onClick={() => show(i)}
               className="group relative block h-full w-full overflow-hidden rounded-[14px] bg-bg-alt text-left focus-visible:outline-offset-4"
             >
-              {/* La primera ocupa 2×2 y la última 2 columnas: así la cuadrícula cierra sin huecos en 2, 3 y 4 columnas */}
-              <span className={`relative block ${i === 0 ? "aspect-[3/4] h-full sm:aspect-auto" : i === photos.length - 1 ? "aspect-[3/2] h-full" : "aspect-[3/4]"}`}>
+                            <span className={`relative block ${i === 0 ? "aspect-[3/4] h-full sm:aspect-auto" : wideLast && i === photos.length - 1 ? "aspect-[3/2] h-full" : "aspect-[3/4]"}`}>
                 <Image
-                  src={CASA_SC.img(p.name)}
+                  src={`${opp.dir}/${p.name}.jpg`}
                   alt={p.alt}
                   fill
                   quality={70}
@@ -202,9 +217,10 @@ function Lightbox({
   photos: Photo[];
   index: number;
   setIndex: (i: number) => void;
-  a11y: CasaCopy["a11y"];
+  a11y: OppCopy["a11y"];
   onClose: () => void;
 }) {
+  const opp = useOpp();
   const n = photos.length;
   const go = useCallback((d: number) => setIndex((index + d + n) % n), [index, n, setIndex]);
   const touchX = useRef<number | null>(null);
@@ -269,7 +285,7 @@ function Lightbox({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease }}
           >
-            <Image src={CASA_SC.img(p.name)} alt={p.alt} fill quality={85} sizes="100vw" className="object-contain" priority />
+            <Image src={`${opp.dir}/${p.name}.jpg`} alt={p.alt} fill quality={85} sizes="100vw" className="object-contain" priority />
           </motion.div>
         </AnimatePresence>
         <button
@@ -298,7 +314,7 @@ function Lightbox({
               onClick={() => setIndex(i)}
               className={`relative block h-14 w-11 overflow-hidden rounded-md transition ${i === index ? "ring-2 ring-gold-400" : "opacity-50 hover:opacity-90"}`}
             >
-              <Image src={CASA_SC.img(ph.name)} alt="" fill sizes="44px" quality={50} className="object-cover" />
+              <Image src={`${opp.dir}/${ph.name}.jpg`} alt="" fill sizes="44px" quality={50} className="object-cover" />
             </button>
           </li>
         ))}
@@ -308,7 +324,7 @@ function Lightbox({
 }
 
 /** Barra fija en celular: agendar visita y WhatsApp. Se oculta mientras el formulario está a la vista. */
-export function MobileBar({ t, title, waMessage, label }: { t: CasaCopy["mobileBar"]; title: string; waMessage: string; label: string }) {
+export function MobileBar({ t, title, waMessage, label }: { t: OppCopy["mobileBar"]; title: string; waMessage: string; label: string }) {
   const [hidden, setHidden] = useState(true);
   useEffect(() => {
     const onScroll = () => {

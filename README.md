@@ -61,9 +61,15 @@ Plataforma privada del Curso de Ventas Inmobiliarias: 14 módulos (0 a 13) más 
 
 Landings para propiedades de otro presupuesto, que no se enlazan desde la portada, el menú ni el sitemap. Llevan `noindex, nofollow` (metadata y cabecera `X-Robots-Tag` en `next.config.ts`) y no se listan en `robots.txt` para no revelar la ruta: solo las ve quien tiene el link.
 
-- **Casa en San Carlos, Privada Monarca:** `/oportunidades/casa-san-carlos` (ES) y `/en/opportunities/san-carlos-home` (EN). Textos en `lib/i18n/casaSanCarlos.ts`, página en `components/oportunidad/`, fotos en `public/img/oportunidades/casa-san-carlos/`.
-- Los leads entran con `proyecto = general`, `interes = casa` y un `origen` que empieza con `casa-san-carlos` (filtra por ese prefijo en Supabase o en el correo).
-- Para otra oportunidad: copia el archivo de textos, cambia las constantes (`precio`, `m²`, coordenadas, fotos) y agrega su ruta bajo `app/(es)/oportunidades/` y `app/(en)/en/opportunities/`.
+| Propiedad | Link corto | Página (ES / EN) |
+| --- | --- | --- |
+| Índice de todas | — | `/oportunidades` · `/en/opportunities` |
+| Casa en San Carlos, Privada Monarca | `/sancarlos` · `/en/sancarlos` | `/oportunidades/casa-san-carlos` · `/en/opportunities/san-carlos-home` |
+| Terreno en Valle de Guadalupe (San Antonio de las Minas) | `/valle` · `/en/valle` | `/oportunidades/lote-valle-de-guadalupe` · `/en/opportunities/valle-de-guadalupe-lot` |
+
+- Cada propiedad es un archivo en `lib/oportunidades/` (datos, fotos y textos ES/EN) que usa la plantilla `components/oportunidad/Oportunidad.tsx`. Las secciones de casa, barra de construcción y plusvalía solo aparecen si el archivo las trae. Fotos en `public/img/oportunidades/<slug>/`.
+- Los leads entran con `proyecto = general`, el `interes` de cada propiedad (`casa` o `inversion`) y un `origen` que empieza con el de la propiedad (`casa-san-carlos-…`, `lote-valle-…`).
+- Para agregar otra: copia un archivo de `lib/oportunidades/`, regístralo en `lib/oportunidades/index.ts`, crea sus dos rutas bajo `app/(es)/oportunidades/` y `app/(en)/en/opportunities/` (con su `opengraph-image.jpg`) y agrega su link corto en `OPPORTUNITY_LINKS` de `next.config.ts`.
 
 ## Variables de entorno
 

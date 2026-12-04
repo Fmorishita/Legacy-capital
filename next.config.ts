@@ -8,6 +8,14 @@ const SHORT_LINKS: [string, string, string, string][] = [
   ["/wa", "whatsapp", "perfil", "fran_personal"],
 ];
 
+/** [link corto, página] de cada oportunidad; deben coincidir con `short` y `path` en lib/oportunidades. */
+const OPPORTUNITY_LINKS: [string, string][] = [
+  ["/sancarlos", "/oportunidades/casa-san-carlos"],
+  ["/en/sancarlos", "/en/opportunities/san-carlos-home"],
+  ["/valle", "/oportunidades/lote-valle-de-guadalupe"],
+  ["/en/valle", "/en/opportunities/valle-de-guadalupe-lot"],
+];
+
 const nextConfig: NextConfig = {
   experimental: {
     // 404 con marca para rutas inexistentes (el sitio tiene dos layouts raíz: es / en)
@@ -39,7 +47,10 @@ const nextConfig: NextConfig = {
       destination: "https://legacycapitalmx.com/:path*",
       permanent: true,
     }));
-    return [...official, ...short];
+    // Links cortos de las oportunidades fuera del portafolio (lib/oportunidades). Temporales para poder
+    // reasignar el link si la propiedad se vende.
+    const opportunities = OPPORTUNITY_LINKS.map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [...official, ...short, ...opportunities];
   },
   async headers() {
     return [

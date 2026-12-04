@@ -24,9 +24,16 @@ import {
   Van,
   Waves,
   BoundingBox,
+  Wine,
+  Tree,
+  RoadHorizon,
+  Bank,
+  Tent,
+  Mountains,
+  Coins,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
-import { CASA_SC, type CasaCopy, type IconKey } from "@/lib/i18n/casaSanCarlos";
+import type { IconKey, Opportunity } from "@/lib/oportunidades/types";
 import { es } from "@/lib/i18n/es";
 import { en } from "@/lib/i18n/en";
 import { USD_RATE } from "@/lib/money";
@@ -39,7 +46,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Reveal, HorizonLine } from "@/components/ui/Reveal";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { Em } from "@/components/showcase/primitives";
-import { Enter, Facts, Gallery, LandBar, MobileBar, VisitButton, WaButton } from "./client";
+import { Enter, Facts, Gallery, LandBar, MobileBar, OppProvider, VisitButton, WaButton } from "./client";
 
 const ICONS: Record<IconKey, Icon> = {
   bed: Bed,
@@ -63,6 +70,13 @@ const ICONS: Record<IconKey, Icon> = {
   key: Key,
   users: Users,
   trend: TrendUp,
+  wine: Wine,
+  tree: Tree,
+  road: RoadHorizon,
+  bank: Bank,
+  tent: Tent,
+  mountain: Mountains,
+  coins: Coins,
 };
 
 function Ico({ k, className = "size-5" }: { k: IconKey; className?: string }) {
@@ -74,15 +88,21 @@ function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?:
   return <p className={`eyebrow ${dark ? "text-[#ddbb84]" : ""}`}>{children}</p>;
 }
 
-/** Oportunidad fuera del portafolio: casa en San Carlos. Página aislada, sin menú del sitio. */
-export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
+/** Oportunidad fuera del portafolio. Página aislada, sin menú del sitio. */
+export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
+  const t = opp.copy[lang];
+  const d = opp.data;
+  const dir = `/img/oportunidades/${d.slug}`;
+  const img = (name: string) => `${dir}/${name}.jpg`;
+  const alt = (name: string) => t.gallery.photos.find((p) => p.name === name)?.alt ?? "";
+  const [heroMain, heroA, heroB] = d.pics.hero;
   const dict = lang === "es" ? es : en;
   const privacyHref = href("privacy", lang);
   const locale = lang === "es" ? "es-MX" : "en-US";
-  const usd = `$${CASA_SC.priceUsd.toLocaleString("en-US")} USD`;
-  const mxn = `$${(Math.round((CASA_SC.priceUsd * USD_RATE) / 1000) * 1000).toLocaleString("es-MX")}`;
+  const usd = `$${d.priceUsd.toLocaleString("en-US")} USD`;
+  const mxn = `$${(Math.round((d.priceUsd * USD_RATE) / 1000) * 1000).toLocaleString("es-MX")}`;
   const visitTitle = t.visit.title.replace(/\*/g, "");
-  const mapsQuery = `${CASA_SC.lat},${CASA_SC.lng}`;
+  const mapsQuery = `${d.lat},${d.lng}`;
   const mapsEmbed = `https://www.google.com/maps?q=${mapsQuery}&z=14&hl=${lang}&output=embed`;
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 
@@ -93,6 +113,7 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
       privacyHref={privacyHref}
       project="general"
     >
+      <OppProvider value={{ origin: d.origin, interes: d.interes, dir, lotM2: d.lotM2, builtM2: d.builtM2 }}>
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-bg"
@@ -174,8 +195,8 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
                 <a href="#galeria" className="group relative row-span-2 block overflow-hidden rounded-[22px] bg-navy-900 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
                   <span className="relative block aspect-[9/14]">
                     <Image
-                      src={CASA_SC.img("aerea-casa")}
-                      alt={t.gallery.photos[0].alt}
+                      src={img(heroMain)}
+                      alt={alt(heroMain)}
                       fill
                       priority
                       quality={78}
@@ -185,22 +206,22 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
                   </span>
                   <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-navy-950/75 px-3.5 py-2 text-xs font-medium text-cream-100 ring-1 ring-white/15 backdrop-blur">
                     <MapPin className="size-4 text-gold-400" weight="fill" aria-hidden />
-                    Privada Monarca
+                    {t.hero.placeTag}
                   </span>
                 </a>
                 <span className="relative block overflow-hidden rounded-[18px] bg-navy-900">
-                  <Image src={CASA_SC.img("sala")} alt={t.house.tiles[0].alt} fill quality={70} sizes="(min-width: 1024px) 20vw, 38vw" className="object-cover" />
+                  <Image src={img(heroA)} alt={alt(heroA)} fill quality={70} sizes="(min-width: 1024px) 20vw, 38vw" className="object-cover" />
                 </span>
                 <a href="#galeria" className="group relative block overflow-hidden rounded-[18px] bg-navy-900">
-                  <Image src={CASA_SC.img("cocina")} alt={t.house.tiles[1].alt} fill quality={70} sizes="(min-width: 1024px) 20vw, 38vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={img(heroB)} alt={alt(heroB)} fill quality={70} sizes="(min-width: 1024px) 20vw, 38vw" className="object-cover transition duration-700 group-hover:scale-105" />
                   <span className="absolute inset-0 grid place-items-center bg-navy-950/45 text-sm font-semibold tracking-wide text-cream-100 transition group-hover:bg-navy-950/30">
                     + {t.hero.photosBadge}
                   </span>
                 </a>
               </div>
               <div aria-hidden className="bob absolute -left-5 top-10 hidden rounded-2xl border border-gold-400/30 bg-navy-950/85 px-5 py-4 shadow-2xl backdrop-blur md:block">
-                <p className="display text-4xl leading-none text-gold-300">400 m²</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-cream-100/70">{t.facts[0].label}</p>
+                <p className="display text-4xl leading-none text-gold-300">{t.hero.badge.value}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-cream-100/70">{t.hero.badge.label}</p>
               </div>
             </Enter>
           </div>
@@ -228,7 +249,25 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
                   </p>
                 ))}
               </Reveal>
-              <LandBar t={t.land.bar} />
+              {t.land.bar && <LandBar t={t.land.bar} />}
+              {t.land.equity && (
+                <Reveal className="mt-10">
+                  <aside className="relative overflow-hidden rounded-2xl bg-navy-900 p-6 text-cream-100 md:p-8">
+                    <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-gold-400/15 blur-2xl" />
+                    <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+                      <div className="shrink-0">
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">{t.land.equity.eyebrow}</p>
+                        <p className="display mt-1 whitespace-nowrap text-5xl leading-none text-gold-300 md:text-6xl">{t.land.equity.value}</p>
+                      </div>
+                      <div>
+                        <p className="font-display text-2xl leading-tight">{t.land.equity.title}</p>
+                        <p className="mt-2 leading-relaxed text-cream-100/80">{t.land.equity.text}</p>
+                      </div>
+                    </div>
+                    <p className="relative mt-5 border-t border-cream-100/10 pt-4 text-xs leading-relaxed text-cream-100/55">{t.land.equity.note}</p>
+                  </aside>
+                </Reveal>
+              )}
               <Reveal className="mt-14">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">{t.land.ideasTitle}</h3>
                 <ul className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2">
@@ -251,8 +290,8 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
               <figure className="relative overflow-hidden rounded-[22px] bg-bg-alt shadow-[0_40px_80px_-50px_rgb(var(--shadow)/0.6)]">
                 <span className="relative block aspect-[9/14] max-h-[86vh]">
                   <Image
-                    src={CASA_SC.img("aerea-terreno")}
-                    alt={t.gallery.photos[12].alt}
+                    src={img(d.pics.land)}
+                    alt={alt(d.pics.land)}
                     fill
                     quality={75}
                     sizes="(min-width: 1024px) 38vw, 100vw"
@@ -267,7 +306,8 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
           </div>
         </section>
 
-        {/* ——— 02 · La casa ——— */}
+        {/* ——— 02 · La casa (solo con construcción) ——— */}
+        {t.house && (
         <section className="section-sand py-20 md:py-32" aria-labelledby="house-title">
           <div className="container-x">
             <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
@@ -301,7 +341,7 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
                   <figure className="group relative h-full overflow-hidden rounded-[18px] bg-bg">
                     <span className={`relative block ${i === 0 ? "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[36rem]" : "aspect-[4/3] md:aspect-[5/4]"}`}>
                       <Image
-                        src={CASA_SC.img(tile.name)}
+                        src={img(tile.name)}
                         alt={tile.alt}
                         fill
                         quality={72}
@@ -318,6 +358,31 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
             </div>
           </div>
         </section>
+
+        )}
+
+        {/* ——— Características (propiedades sin casa) ——— */}
+        {!t.house && t.features && (
+          <section className="section-sand py-16 md:py-24" aria-labelledby="features-title">
+            <div className="container-x">
+              <Reveal>
+                <h2 id="features-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
+                  {t.features.title}
+                </h2>
+                <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+                  {t.features.items.map((f) => (
+                    <li key={f.label} className="flex items-center gap-3 bg-surface px-4 py-5 text-[0.95rem] md:px-5">
+                      <span className="text-gold-ink">
+                        <Ico k={f.icon} className="size-6" />
+                      </span>
+                      {f.label}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+          </section>
+        )}
 
         {/* ——— Galería ——— */}
         <section id="galeria" className="bg-bg py-20 md:py-28" aria-labelledby="gallery-title">
@@ -388,11 +453,12 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
                 {t.location.openMaps}
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
+              {d.pics.location && (
               <figure className="relative mt-6 hidden overflow-hidden rounded-[22px] lg:block">
                 <span className="relative block aspect-[16/7]">
                   <Image
-                    src={CASA_SC.img("aerea-zona")}
-                    alt={t.gallery.photos[19].alt}
+                    src={img(d.pics.location)}
+                    alt={alt(d.pics.location)}
                     fill
                     quality={70}
                     sizes="40vw"
@@ -400,6 +466,7 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
                   />
                 </span>
               </figure>
+              )}
             </Reveal>
           </div>
         </section>
@@ -448,7 +515,7 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
               <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-cream-100/80">{t.process.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <WaButton label={t.topbar.whatsapp} message={t.form.waGeneric} origin="fran" className="btn btn-wa btn-glow" />
-                <TrackedLink href={site.advisor.phoneHref} event="phone_click" origin={`${CASA_SC.origin}-fran`} className="btn btn-glass">
+                <TrackedLink href={site.advisor.phoneHref} event="phone_click" origin={`${d.origin}-fran`} className="btn btn-glass">
                   <Phone className="size-5" weight="duotone" aria-hidden />
                   {site.advisor.phoneDisplay}
                 </TrackedLink>
@@ -473,7 +540,7 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
           <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_27rem] lg:gap-16">
             <Reveal className="relative overflow-hidden rounded-[22px]">
               <span className="relative block aspect-[4/5] sm:aspect-[16/11] lg:aspect-[5/4]">
-                <Image src={CASA_SC.img("fachada")} alt={t.gallery.photos[1].alt} fill quality={75} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-[50%_70%]" />
+                <Image src={img(d.pics.visit)} alt={alt(d.pics.visit)} fill quality={75} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-[50%_70%]" />
               </span>
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent" />
               <div className="on-dark absolute inset-x-0 bottom-0 p-6 text-cream-100 md:p-10">
@@ -505,9 +572,9 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
               <LeadForm
                 t={t.form}
                 lang={lang}
-                origin={`${CASA_SC.origin}-visita`}
+                origin={`${d.origin}-visita`}
                 submitLabel={t.form.submitVisit}
-                defaults={{ proyecto: "general", interes: "casa" }}
+                defaults={{ proyecto: "general", interes: d.interes }}
                 fields={{ visit: true, message: true }}
                 privacyHref={privacyHref}
               />
@@ -522,7 +589,7 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
             <Logo tone="light" />
             <div className="flex flex-wrap gap-3">
               <WaButton label={t.topbar.whatsapp} message={t.form.waGeneric} origin="footer" className="btn btn-wa px-5 py-3 text-sm" />
-              <TrackedLink href={site.advisor.phoneHref} event="phone_click" origin={`${CASA_SC.origin}-footer`} className="btn btn-glass px-5 py-3 text-sm">
+              <TrackedLink href={site.advisor.phoneHref} event="phone_click" origin={`${d.origin}-footer`} className="btn btn-glass px-5 py-3 text-sm">
                 <Phone className="size-4" weight="duotone" aria-hidden />
                 {site.advisor.phoneDisplay}
               </TrackedLink>
@@ -541,6 +608,7 @@ export function CasaSanCarlos({ t, lang }: { t: CasaCopy; lang: Lang }) {
       </footer>
 
       <MobileBar t={t.mobileBar} title={visitTitle} waMessage={t.form.waGeneric} label={t.a11y.quick} />
+      </OppProvider>
     </LeadProvider>
   );
 }

@@ -1,10 +1,10 @@
-import { CasaSanCarlos } from "@/components/oportunidad/CasaSanCarlos";
-import { casaSanCarlos } from "@/lib/i18n/casaSanCarlos";
+import { Oportunidad } from "@/components/oportunidad/Oportunidad";
+import { casaSanCarlos } from "@/lib/oportunidades";
 import { opportunityMetadata } from "@/lib/metadata";
 
-// Unlisted page: not linked from the site or the sitemap. Only people with the link can see it.
-export const metadata = opportunityMetadata(casaSanCarlos.en, "/en/opportunities/san-carlos-home", "en");
+// Página sin enlaces desde el sitio ni sitemap: solo la ve quien tiene el link.
+export const metadata = opportunityMetadata(casaSanCarlos.copy.en, casaSanCarlos.path.en, "en");
 
 export default function Page() {
-  return <CasaSanCarlos t={casaSanCarlos.en} lang="en" />;
+  return <Oportunidad opp={casaSanCarlos} lang="en" />;
 }

@@ -1,0 +1,57 @@
+{
+ "aereo": [
+  "aereo-marina.mp4",
+  0.0,
+  0.54
+ ],
+ "fachv": [
+  "fachada.mp4",
+  0.0,
+  0.715
+ ],
+ "roofc": [
+  "ai-roofcena-cut.mp4",
+  0.0,
+  1.0
+ ],
+ "rec": [
+  "ai-recamara-cut.mp4",
+  0.0,
+  1.0
+ ],
+ "sala": [
+  "ai-sala-cut.mp4",
+  0.0,
+  1.0
+ ],
+ "renta": [
+  "ai-renta-cut.mp4",
+  0.0,
+  0.681
+ ],
+ "alberca": [
+  "ai-alberca-cut.mp4",
+  0.0,
+  1.0
+ ],
+ "asador": [
+  "ai-asador-cut.mp4",
+  0.0,
+  1.0
+ ],
+ "plus": [
+  "mg3.mp4",
+  1.6,
+  0.968
+ ],
+ "cena": [
+  "ai-cena-v2-cut.mp4",
+  0.0,
+  0.963
+ ],
+ "brindis": [
+  "avatar-brindis.mp4",
+  0.0,
+  0.989
+ ]
+}

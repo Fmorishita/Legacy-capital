@@ -82,6 +82,15 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        // Portal del cliente y panel de obra: privados, fuera de buscadores
+        source: "/(mi-inversion|obra)/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+      {
+        source: "/obra",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+      {
         // Oportunidades fuera del portafolio: solo para quien tiene el link (no van en robots.txt
         // para no revelar la ruta; el noindex basta)
         source: "/(oportunidades|en/opportunities)/:path*",

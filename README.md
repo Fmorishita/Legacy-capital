@@ -75,6 +75,13 @@ Landings para propiedades de otro presupuesto, que no se enlazan desde la portad
 - Los leads entran con `proyecto = general`, el `interes` de cada propiedad (`casa` o `inversion`) y un `origen` que empieza con el de la propiedad (`casa-san-carlos-…`, `lote-valle-…`, `terrenos-vista-mar-…`).
 - Para agregar otra: copia un archivo de `lib/oportunidades/`, regístralo en `lib/oportunidades/index.ts`, crea sus dos rutas bajo `app/(es)/oportunidades/` y `app/(en)/en/opportunities/` (con su `opengraph-image.jpg`) y agrega su link corto en `OPPORTUNITY_LINKS` de `next.config.ts`.
 
+## Portal del cliente y panel de obra
+
+- **Portal** (`/mi-inversion/<token>`): lo que ve el comprador. Avance total en el dibujo de la casa, camino de etapas, bitácora con fotos y video, medallas por etapa y oportunidades. Un link por proyecto (el token está en el panel); sin `noindex` no se lista en ningún lado.
+- **Panel** (`/obra`): para el gerente de obra o quien sube los avances. Se entra con un código (su hash vive en `private.settings.obra_panel_hash`). Sube fotos (se reducen a 2000 px en el navegador) y videos de hasta 50 MB directo al bucket `obra` de Supabase, elige etapa y fecha, y actualiza la etapa actual y su porcentaje.
+- **Datos:** esquema `obra` (proyectos, etapas con su peso, avances, media), sin acceso por la API. Todo pasa por `public.obra_rpc`, que exige `OBRA_RPC_SECRET`. El navegador solo puede subir archivos dentro de una carpeta con token de subida vigente (3 horas). El avance total se calcula con el peso de cada etapa.
+- Migración: `supabase/migrations/20261208010000_obra.sql`. Proyecto inicial: preventa con vista al mar (El Sauzal). Prototipo de diseño original en `prototipos/portal-cliente/`.
+
 ## Variables de entorno
 
 Ver `.env.example`. En Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `LEADS_RPC_SECRET`, `CAP_RPC_SECRET`, y opcionales `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_TOKEN` (API de conversiones; opcional `META_CAPI_TEST_CODE`), `NEXT_PUBLIC_GA_ID`, `PERMITIR_INDEXACION` (poner `1` al conectar el dominio definitivo).

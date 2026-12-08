@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Inversión Legacy</title>
+<meta name="claude:search" content="Propuesta de diseño de un portal para clientes que ya compraron una casa en preventa: muestra el avance de la obra con un dibujo que se llena de dorado, un camino de hitos tipo videojuego, bitácora con fotos y video, pagos, plusvalía, logros y un catálogo de nuevas oportunidades. Estilo oscuro en azul, dorado y negro. Incluye una vista con ideas para la siguiente fase.">
+<meta name="theme-color" content="#03060D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-crane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 21V4M3 6h18M7 4l-4 2M7 4l14 2M18 6v5M16.5 11h3v2.5h-3zM4 21h8"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7Zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.6 3.4 4.8 5.4 4.8 10.2a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.3 2-4.4.2 1.6.9 2.6 2 3.1-.5-3 .1-6.2.8-8.9Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m15 4.5 4.5 4.5L9 19.5H4.5V15z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m12.5 7 4.5 4.5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m3.5 15.5 12-12 5 5-12 12z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m7.5 11.5 2 2M10.5 8.5l2 2M13.5 5.5l2 2"/></symbol>
+    <symbol id="i-found" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 15h18v5H3zM6 15V9h12v6M9 9V5h6v4"/></symbol>
+    <symbol id="i-cols" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 5h18M3 19h18M6 5v14M12 5v14M18 5v14"/></symbol>
+    <symbol id="i-brick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/></symbol>
+    <symbol id="i-roller" viewBox="0 0 24 24"><rect x="4" y="3.5" width="14" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M18 6h2.5v5H12v3M10.5 14h3v7h-3z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 19c.6-3 2.8-4.6 5.5-4.6S13.4 16 14 19M14.6 14.6c.6-.2 1.2-.3 1.9-.3 2.3 0 4 1.4 4.5 3.9"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M14.5 9c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.9 2.5 2.1-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.3M12 6.2v1.6M12 16.2v1.6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#obra">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#obra" aria-label="Legacy Capital, mi inversión">
+      <img src="img/crest.png" alt="" width="36" height="36">
+      <span>Legacy Capital<small>Mi inversión</small></span>
+    </a>
+    <nav class="top__nav" aria-label="Secciones">
+      <a href="#obra">Mi obra</a>
+      <a href="#bitacora">Bitácora</a>
+      <a href="#pagos">Pagos</a>
+      <a href="#logros">Logros</a>
+      <a href="#oportunidades">Oportunidades</a>
+    </nav>
+    <a class="viewswitch" href="#ideas" data-viewlink>Ideas fase 2</a>
+    <button class="iconbtn" type="button" aria-label="Avisos: 2 nuevos" data-bell>
+      <svg aria-hidden="true"><use href="#i-bell"/></svg><span class="iconbtn__n" data-bell-n>2</span>
+    </button>
+    <span class="avatar" title="Dra. Mariana Ríos" aria-hidden="true">MR</span>
+  </div>
+</header>
+
+<!-- ============ VISTA CLIENTE ============ -->
+<main id="cliente" data-view="cliente">
+
+  <section class="hero" id="obra" aria-labelledby="hero-h">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="prop"><span class="prop__dot" aria-hidden="true"></span>Casa 2R con roof garden · Lote 14 · Preventa vista al mar, El Sauzal</p>
+        <p class="hello">Hola, Mariana. Tu casa va al</p>
+        <h1 class="hero__h" id="hero-h"><span class="foil" data-count="46">46</span><span class="pct">%</span></h1>
+        <p class="hero__lead">Etapa 4 de 7: <b>estructura y losas</b>. El 2 de diciembre se coló la losa del segundo piso; ya se ve la planta alta.</p>
+
+        <dl class="kpis">
+          <div><dt>Llaves en mano</dt><dd><b data-days>372</b> días</dd><span>Entrega estimada dic. 2027</span></div>
+          <div><dt>Avance del mes</dt><dd class="up"><b>+5</b> puntos</dd><span>De 41 % a 46 %</span></div>
+          <div><dt>Siguiente hito</dt><dd>Muros</dd><span>Feb. 2027</span></div>
+        </dl>
+
+        <div class="newup" data-newup>
+          <span class="newup__badge">Nuevo</span>
+          <div class="newup__t"><b>Avance de diciembre</b><span>2 fotos y un video de Fran</span></div>
+          <button class="btn btn--gold" type="button" data-open-update="u1">Ver el avance</button>
+        </div>
+      </div>
+
+      <figure class="build" aria-label="Dibujo de tu casa: la parte construida está en dorado y llega al 46 por ciento">
+        <svg class="build__svg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-foil" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8C6A30"/><stop offset=".3" stop-color="#F4E2B4"/><stop offset=".55" stop-color="#D2AC63"/><stop offset=".8" stop-color="#EAD29C"/><stop offset="1" stop-color="#9A7536"/>
+              <animateTransform class="anim" attributeName="gradientTransform" type="translate" values="-.6 0;.6 0;-.6 0" dur="9s" repeatCount="indefinite"/>
+            </linearGradient>
+            <pattern id="g-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#8C6A30" stroke-width="2"/></pattern>
+            <clipPath id="g-clip"><rect data-clip x="0" y="470" width="600" height="0"/></clipPath>
+            <g id="house">
+              <rect x="120" y="330" width="350" height="140"/>
+              <rect x="120" y="200" width="310" height="130"/>
+              <rect x="300" y="186" width="130" height="14"/>
+              <path d="M290 150h170M300 150v36M340 150v36M380 150v36M420 150v36M450 150v36" fill="none"/>
+              <rect x="120" y="186" width="160" height="14"/>
+            </g>
+            <g id="holes">
+              <rect x="150" y="372" width="64" height="98"/><rect x="250" y="370" width="120" height="66"/><rect x="398" y="370" width="48" height="66"/>
+              <rect x="150" y="236" width="96" height="64"/><rect x="282" y="236" width="120" height="64"/>
+            </g>
+          </defs>
+
+          <g class="bp" stroke-width="1.4" fill="none">
+            <path class="bp__grid" d="M60 470V120M120 470V120M180 470V120M240 470V120M300 470V120M360 470V120M420 470V120M480 470V120M60 470H560M60 400H560M60 330H560M60 265H560M60 200H560M60 150H560"/>
+            <use href="#house"/><use href="#holes"/>
+            <path d="M120 490h350M120 484v12M470 484v12" class="bp__dim"/>
+            <path d="M505 470V60M505 70H592M505 70H330M505 60l-30 10M505 60l60 10M400 70v74M384 144h32v10h-32z M495 470h20"/>
+            <path d="M505 120l12-12M505 160l12-12M505 200l12-12M505 240l12-12M505 280l12-12M505 320l12-12M505 360l12-12M505 400l12-12M505 440l12-12" class="bp__dim"/>
+          </g>
+
+          <g clip-path="url(#g-clip)">
+            <use href="#house" fill="url(#g-foil)" stroke="#F4E2B4" stroke-width="1.2"/>
+            <rect x="120" y="330" width="40" height="140" fill="url(#g-hatch)" opacity=".55"/>
+            <use href="#holes" fill="#071226" stroke="#8C6A30" stroke-width="1.2"/>
+          </g>
+
+          <path d="M40 470h540" stroke="#D8B26A" stroke-width="2"/>
+          <path d="M40 476h540" stroke="#D8B26A" stroke-width="1" opacity=".35"/>
+          <g data-level class="level">
+            <path d="M80 0h440" stroke="#F4E2B4" stroke-width="1.4" stroke-dasharray="6 6"/>
+            <circle cx="80" cy="0" r="5" fill="#F4E2B4"/>
+          </g>
+        </svg>
+        <span class="build__tag" data-tag style="--y:0">46 %</span>
+        <span class="build__floor" style="--y:34%">Roof garden</span>
+        <span class="build__floor" style="--y:51%">Planta alta</span>
+        <span class="build__floor" style="--y:77%">Planta baja</span>
+        <canvas class="burst" data-burst aria-hidden="true"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="camino" aria-labelledby="cm-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="h2" id="cm-h">El camino a tus llaves</h2>
+        <p class="lead">Siete hitos. Cada uno que se completa se desbloquea con fotos en tu bitácora.</p>
+        <div class="arrows">
+          <button class="iconbtn" type="button" aria-label="Hitos anteriores" data-path-prev><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="iconbtn" type="button" aria-label="Hitos siguientes" data-path-next><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <ol class="path" data-path aria-label="Hitos de la obra"></ol>
+    </div>
+  </section>
+
+  <section class="sec sec--deep" id="bitacora" aria-labelledby="bt-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="h2" id="bt-h">Bitácora de obra</h2>
+        <p class="lead">Fotos y videos de tu casa cada vez que hay un avance. Arrastra para comparar hoy con el render.</p>
+      </div>
+      <div class="log">
+        <div class="cmp" data-cmp style="--x:50%">
+          <img src="img/asi-quedara.webp" alt="Render de cómo quedará la calle con las casas terminadas" class="cmp__img">
+          <div class="cmp__top"><img src="img/obra-hoy.webp" alt="Foto de la obra hoy: varillas de columnas y estructura en proceso" class="cmp__img"></div>
+          <span class="cmp__lbl cmp__lbl--a">Hoy, 2 dic.</span>
+          <span class="cmp__lbl cmp__lbl--b">Así quedará</span>
+          <span class="cmp__bar" aria-hidden="true"><span></span></span>
+          <input class="cmp__range" type="range" min="0" max="100" value="50" aria-label="Comparar la obra hoy con el render" data-cmp-range>
+        </div>
+        <ul class="feed" data-feed aria-label="Avances publicados"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pagos" aria-labelledby="pg-h">
+    <div class="wrap duo">
+      <div class="panel pay">
+        <h2 class="h2 h2--sm" id="pg-h">Tus pagos</h2>
+        <p class="pay__big"><b>$1,656,000</b> de $3,450,000 <span>48 %</span></p>
+        <div class="segs" data-segs aria-label="Enganche pagado, 9 de 20 mensualidades pagadas, pago contra entrega pendiente"></div>
+        <div class="segs__key"><span>Enganche</span><span>20 mensualidades</span><span>Al entregar</span></div>
+        <div class="pay__row">
+          <div class="next">
+            <p class="next__k">Próximo pago</p>
+            <p class="next__v"><b>$69,000</b> el 15 de diciembre</p>
+            <p class="next__s">Mensualidad 10 de 20</p>
+          </div>
+          <div class="streak" aria-label="Racha de 9 pagos puntuales">
+            <svg class="streak__f" aria-hidden="true"><use href="#i-flame"/></svg>
+            <p><b>9</b> pagos puntuales seguidos</p>
+            <span class="streak__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></span>
+          </div>
+        </div>
+        <button class="btn btn--ghost" type="button" data-dialog-open="d-pay"><svg aria-hidden="true"><use href="#i-pay"/></svg>Ver datos para pagar</button>
+      </div>
+
+      <div class="panel worth" aria-labelledby="wt-h">
+        <h2 class="h2 h2--sm" id="wt-h">Tu patrimonio</h2>
+        <p class="worth__big"><b>+$340,000</b><span>+9.9 % sobre tu precio de compra</span></p>
+        <div class="fig" data-chart role="img" aria-label="Precio de lista del modelo: 3.45 millones en febrero, 3.56 en mayo, 3.68 en agosto y 3.79 millones en noviembre de 2026"></div>
+        <p class="fine">Comparamos tu precio con el precio de lista vigente del mismo modelo. No es un avalúo ni un rendimiento garantizado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--deep" id="logros" aria-labelledby="lg-h">
+    <div class="wrap duo duo--rank">
+      <div>
+        <h2 class="h2" id="lg-h">Tus logros</h2>
+        <p class="lead">Cada paso de tu inversión deja una medalla. Te faltan 3 para completar la colección.</p>
+        <ul class="badges" data-badges aria-label="Medallas"></ul>
+      </div>
+      <div class="panel rank">
+        <p class="rank__k">Tu rango en el club</p>
+        <p class="rank__now">Member</p>
+        <div class="rank__bar"><span style="width:50%"></span></div>
+        <p class="rank__next">1 de 2 colegas para subir a <b>Fellow</b>: cena de maridaje en Valle de Guadalupe.</p>
+        <ol class="ladder" aria-label="Rangos">
+          <li class="is-on">Member</li><li>Fellow</li><li>Attending</li><li>Embajador</li><li>Chief</li>
+        </ol>
+        <a class="btn btn--gold" data-invite href="https://wa.me/?text=" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-users"/></svg>Invitar a un colega</a>
+        <p class="fine">Recompensas en experiencias, nunca en efectivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="oportunidades" aria-labelledby="op-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="h2" id="op-h">Oportunidades para miembros</h2>
+        <p class="lead">Las ves 48 horas antes que el público, con apartado preferente para quienes ya invirtieron con nosotros.</p>
+      </div>
+      <article class="feat">
+        <img src="img/aerea-render.webp" alt="Render aéreo de la fase 2 con casas de roof garden frente a los cerros">
+        <div class="feat__body">
+          <p class="feat__tag"><svg aria-hidden="true"><use href="#i-gift"/></svg>Solo miembros</p>
+          <h3 class="feat__h">Fase 2 de tu desarrollo: Casa 3R</h3>
+          <p class="feat__p">Mismo desarrollo, la siguiente calle. Tú ya conoces al desarrollador y la obra.</p>
+          <dl class="feat__price">
+            <div><dt>Precio de miembro</dt><dd>$3,890,000</dd></div>
+            <div><dt>Al público</dt><dd><s>$4,050,000</s></dd></div>
+          </dl>
+          <p class="clock">Se abre al público en <b data-clock>2 d 14 h</b> · quedan <b>4 de 12</b> casas</p>
+          <a class="btn btn--gold" data-wa="Hola Fran, quiero apartar una Casa 3R de la fase 2 con precio de miembro." href="https://wa.me/5216462563006" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Apartar con Fran</a>
+        </div>
+      </article>
+      <ul class="opps" data-opps aria-label="Otras oportunidades"></ul>
+      <p class="fine">La fase 2 es un ejemplo para esta propuesta. Las otras tres son oportunidades reales de tu sitio, con su precio de lista.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--deep" id="asesor" aria-labelledby="as-h">
+    <div class="wrap duo">
+      <div class="host">
+        <img src="img/fran.webp" alt="Fran Morishita" width="96" height="96">
+        <div>
+          <h2 class="h2 h2--sm" id="as-h">Fran Morishita, tu asesor</h2>
+          <p class="lead">Respondo el mismo día. Si algo de tu obra o de tus pagos no está claro, escríbeme.</p>
+          <a class="btn btn--ghost" data-wa="Hola Fran, tengo una pregunta sobre mi casa del lote 14." href="https://wa.me/5216462563006" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribirle a Fran</a>
+        </div>
+      </div>
+      <div class="panel visit">
+        <p class="visit__k"><svg aria-hidden="true"><use href="#i-cal"/></svg>Visita a obra en grupo</p>
+        <p class="visit__d">Sábado 16 de enero, 10:00</p>
+        <p class="visit__s">Recorrido con el desarrollador y desayuno con otros compradores. 9 de 15 lugares confirmados.</p>
+        <button class="btn btn--gold" type="button" aria-pressed="false" data-rsvp>Confirmar mi lugar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Legacy Capital Real Estate · Ensenada, Baja California · <a class="link" href="https://legacycapitalmx.com" target="_blank" rel="noopener">legacycapitalmx.com</a></p>
+      <p class="fine">Propuesta de diseño con datos de ejemplo: la clienta, el lote, los pagos, la fase 2 y las fechas son ficticios. Fotos de la obra, renders e interiores tomados del sitio de Legacy Capital. Los avances y precios se muestran como referencia y no garantizan rendimientos.</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Secciones">
+    <a href="#obra"><svg aria-hidden="true"><use href="#i-crane"/></svg>Obra</a>
+    <a href="#bitacora"><svg aria-hidden="true"><use href="#i-cam"/></svg>Bitácora</a>
+    <a href="#pagos"><svg aria-hidden="true"><use href="#i-pay"/></svg>Pagos</a>
+    <a href="#oportunidades"><svg aria-hidden="true"><use href="#i-gift"/></svg>Ofertas</a>
+  </nav>
+</main>
+
+<!-- ============ VISTA IDEAS ============ -->
+<main id="ideas" data-view="ideas" hidden>
+  <section class="sec ideas">
+    <div class="wrap">
+      <a class="back link" href="#obra">Volver al portal del cliente</a>
+      <h1 class="h2 ideas__h">Lo que podemos sumar después</h1>
+      <p class="lead">Quince funciones para que tus clientes vuelvan, vuelvan a invertir y traigan a otros. Marcadas por lo que logran y cuánto cuesta hacerlas.</p>
+      <div data-ideas></div>
+      <div class="panel howto">
+        <h2 class="h2 h2--sm">Cómo lo construiría</h2>
+        <ol class="howto__l">
+          <li><b>Dentro de tu sitio actual.</b> Una sección privada /mi-inversion en el mismo Next.js, con Supabase como ya lo usas para leads y la capacitación de asesores.</li>
+          <li><b>Acceso sin contraseña.</b> El cliente entra con un código que le llega por WhatsApp o correo.</li>
+          <li><b>Panel para ti.</b> Subes fotos y videos de cada avance desde el celular, eliges la propiedad y la etapa, y el cliente recibe el aviso.</li>
+          <li><b>Primera versión:</b> avance con el dibujo, camino de hitos, bitácora, pagos y oportunidades. Después, documentos, acabados y referidos.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="dlg dlg--gal" id="d-gal" aria-labelledby="gal-h">
+  <div class="dlg__head">
+    <div><p class="dlg__k" data-gal-date></p><h2 class="dlg__h" id="gal-h" data-gal-title></h2></div>
+    <button class="iconbtn" type="button" aria-label="Cerrar" data-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="gal" data-gal tabindex="0" aria-label="Fotos del avance"></div>
+  <div class="dlg__foot">
+    <p data-gal-text></p>
+    <div class="arrows">
+      <button class="iconbtn" type="button" aria-label="Foto anterior" data-gal-prev><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button class="iconbtn" type="button" aria-label="Foto siguiente" data-gal-next><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="d-pay" aria-labelledby="pay-h">
+  <div class="dlg__head">
+    <h2 class="dlg__h" id="pay-h">Datos para tu mensualidad</h2>
+    <button class="iconbtn" type="button" aria-label="Cerrar" data-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <dl class="paydl">
+    <div><dt>Monto</dt><dd>$69,000 MXN</dd></div>
+    <div><dt>Fecha límite</dt><dd>15 de diciembre de 2026</dd></div>
+    <div><dt>Beneficiario</dt><dd>Desarrolladora (directo, no Legacy Capital)</dd></div>
+    <div><dt>CLABE</dt><dd><span data-clabe>000 000 0000 0000 0000</span> <button class="chipbtn" type="button" data-copy>Copiar</button></dd></div>
+    <div><dt>Referencia</dt><dd>L14-M10</dd></div>
+  </dl>
+  <p class="fine">CLABE de ejemplo. Al pagar, manda tu comprobante a Fran y la mensualidad se marca en dorado.</p>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

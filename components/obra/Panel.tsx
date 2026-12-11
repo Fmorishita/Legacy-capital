@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import { borrar, crearAvance, entrar, guardarEtapa, publicar, salir, tokenSubida } from "@/app/(obra)/obra/actions";
-import { avanceTotal, fechaCorta, mediaUrl, type DatosObra } from "@/lib/obra/types";
+import { avanceTotal, fechaCorta, mediaUrl, type Acceso, type DatosObra } from "@/lib/obra/types";
 
 const MAX = 50 * 1024 * 1024;
 
@@ -60,7 +60,7 @@ const hoy = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-export function Panel({ data, storage }: { data: (DatosObra & { acceso_token: string }) | null; storage: { url: string; key: string } }) {
+export function Panel({ data, storage }: { data: (DatosObra & { accesos: Acceso[] }) | null; storage: { url: string; key: string } }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const sb = useMemo(() => createClient(storage.url, storage.key, { auth: { persistSession: false } }), [storage.url, storage.key]);
@@ -89,7 +89,6 @@ export function Panel({ data, storage }: { data: (DatosObra & { acceso_token: st
   useEffect(() => () => items.forEach((i) => URL.revokeObjectURL(i.url)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!data || !p) return <main className="pnl"><div className="wrap"><p className="empty">No hay proyectos dados de alta.</p></div></main>;
-  const portalUrl = `${origin}/mi-inversion/${data.acceso_token}`;
   const total = avanceTotal({ ...p, etapa_actual: etapa, pct_etapa: pct }, etapas);
 
   const agregar = (files: FileList | null) => {
@@ -145,7 +144,7 @@ export function Panel({ data, storage }: { data: (DatosObra & { acceso_token: st
       <header className="top">
         <div className="wrap top__in">
           <span className="brand"><img src="/brand/crest-64.png" alt="" width={36} height={36} /><span>Legacy Capital<small>Panel de obra</small></span></span>
-          <a className="viewswitch" href={portalUrl} target="_blank" rel="noopener">Ver portal</a>
+          <a className="viewswitch" href={`/mi-inversion/${data.accesos[0]?.token ?? ""}`} target="_blank" rel="noopener">Ver portal</a>
           <button className="btn btn--ghost" type="button" onClick={() => start(async () => { await salir(); router.refresh(); })}>Salir</button>
         </div>
       </header>
@@ -220,11 +219,19 @@ export function Panel({ data, storage }: { data: (DatosObra & { acceso_token: st
             </form>
 
             <div className="panel">
-              <h2 className="h2 h2--sm">Link para los compradores</h2>
-              <p className="lead">Compártelo por WhatsApp. Quien lo tenga ve el avance de este proyecto.</p>
-              <div className="linkbox"><span>{portalUrl}</span>
-                <button className="chipbtn" type="button" onClick={() => navigator.clipboard.writeText(portalUrl).then(() => setMsgEtapa({ ok: true, t: "Link copiado." }), () => {})}>Copiar</button>
-              </div>
+              <h2 className="h2 h2--sm">Links para los compradores</h2>
+              <p className="lead">Compártelos por WhatsApp. Ambos muestran el mismo avance; cambia la comunicación de cada programa.</p>
+              {data.accesos.map((a) => {
+                const url = `${origin}/mi-inversion/${a.token}`;
+                return (
+                  <div key={a.token}>
+                    <p className="lead"><b>{a.etiqueta}</b></p>
+                    <div className="linkbox"><span>{url}</span>
+                      <button className="chipbtn" type="button" onClick={() => navigator.clipboard.writeText(url).then(() => setMsgEtapa({ ok: true, t: `Link de ${a.etiqueta} copiado.` }), () => {})}>Copiar</button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="panel">

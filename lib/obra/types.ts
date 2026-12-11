@@ -22,7 +22,8 @@ export type Proyecto = {
   pct_etapa: number;
   actualizado_en: string;
 };
-export type DatosObra = { proyecto: Proyecto; etapas: Etapa[]; avances: Avance[] };
+export type DatosObra = { proyecto: Proyecto; etapas: Etapa[]; avances: Avance[]; programa?: "legacy" | "dic" };
+export type Acceso = { token: string; programa: "legacy" | "dic"; etiqueta: string };
 
 /** Avance total (0-100): etapas terminadas más la parte hecha de la etapa en curso, por peso. */
 export function avanceTotal(p: Proyecto, etapas: Etapa[]) {

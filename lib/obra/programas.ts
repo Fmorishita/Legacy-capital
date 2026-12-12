@@ -1,5 +1,5 @@
 // Comunicación por programa. Los datos de obra son los mismos; cambia cómo se cuentan.
-// Textos de Doctors Investment Club: borrador para ajustar con los beneficios reales del club.
+// Beneficios del club: versión general en Legacy Capital y versión para médicos en Doctors Investment Club (aprobadas por Fran).
 
 export type ProgramaId = "legacy" | "dic";
 
@@ -33,6 +33,17 @@ export const PROGRAMAS: Record<ProgramaId, Programa> = {
     invitar: (wa) => `Te recomiendo Legacy Capital: estoy invirtiendo en una casa con vista al mar en Ensenada y veo cada avance de la obra. Escríbele a Fran: ${wa}`,
     oppsH: "Oportunidades para clientes",
     oppsLead: "Como ya invertiste con nosotros, las ves primero y con apartado preferente.",
+    beneficios: {
+      h: "Beneficios del club de inversión",
+      lead: "Pensado para quien tiene un negocio o un portafolio que atender: tú sigues con lo tuyo, nosotros cuidamos tu inversión.",
+      items: [
+        { icon: "cal", h: "Asesoría a tu ritmo", p: "Llamadas y visitas a obra cuando te acomode, entre juntas o en fin de semana." },
+        { icon: "users", h: "Red de inversionistas", p: "Encuentros privados con empresarios e inversionistas que invierten en Baja California." },
+        { icon: "key", h: "Acceso anticipado", p: "Nuevas preventas y terrenos para clientes antes de abrirlas al público." },
+        { icon: "cam", h: "Obra sin perder tiempo", p: "Cada avance con fotos y video aquí, sin tener que pedirlo." },
+      ],
+      cta: "Hola Fran, soy cliente de Legacy Capital y quiero saber más de los beneficios del club.",
+    },
     asesorMsg: "Hola Fran, tengo una pregunta sobre el avance de mi casa en la preventa con vista al mar.",
     pie: "Legacy Capital Real Estate",
   },

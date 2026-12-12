@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SPRITE } from "./sprite";
+import { programa } from "@/lib/obra/programas";
 import { avanceTotal, estadoEtapa, fechaCorta, mediaUrl, type Avance, type DatosObra } from "@/lib/obra/types";
 
 const WA = "https://wa.me/5216462563006";
@@ -41,6 +42,8 @@ function useSeen() {
 
 export function Portal({ data }: { data: DatosObra }) {
   const { proyecto: p, etapas, avances } = data;
+  const pg = programa(data.programa);
+  useEffect(() => { document.documentElement.dataset.programa = pg.id; }, [pg.id]);
   const total = avanceTotal(p, etapas);
   const actual = etapas.find((e) => e.orden === p.etapa_actual);
   const siguiente = etapas.find((e) => e.orden === p.etapa_actual + 1);
@@ -161,12 +164,12 @@ export function Portal({ data }: { data: DatosObra }) {
 
       <header className="top">
         <div className="wrap top__in">
-          <a className="brand" href="#obra" aria-label="Legacy Capital, mi inversión">
+          <a className="brand" href="#obra" aria-label={`${pg.marca}, mi inversión`}>
             <img src="/brand/crest-64.png" alt="" width={36} height={36} />
-            <span>Legacy Capital<small>Mi inversión</small></span>
+            <span>{pg.marca}<small>{pg.sub}</small></span>
           </a>
           <nav className="top__nav" aria-label="Secciones">
-            {[["obra", "Mi obra"], ["bitacora", "Bitácora"], ["logros", "Logros"], ["oportunidades", "Oportunidades"]].map(([id, t]) => (
+            {[["obra", "Mi obra"], ["bitacora", "Bitácora"], ["logros", "Logros"], pg.beneficios ? ["club", "Club"] : ["oportunidades", "Oportunidades"]].map(([id, t]) => (
               <a key={id} href={`#${id}`} className={here === id ? "is-here" : ""}>{t}</a>
             ))}
           </nav>
@@ -353,26 +356,47 @@ export function Portal({ data }: { data: DatosObra }) {
               </ul>
             </div>
             <div className="panel rank">
-              <p className="rank__k">Tu rango en el club</p>
-              <p className="rank__now">Member</p>
+              <p className="rank__k">{pg.rangoK}</p>
+              <p className="rank__now">{pg.rangos[0]}</p>
               <div className="rank__bar"><span style={{ width: "10%" }} /></div>
-              <p className="rank__next">Invita a 2 colegas para subir a <b>Fellow</b>: cena de maridaje en Valle de Guadalupe.</p>
+              <p className="rank__next" dangerouslySetInnerHTML={{ __html: pg.rangoNext }} />
               <ol className="ladder" aria-label="Rangos">
-                {["Member", "Fellow", "Attending", "Embajador", "Chief"].map((r, i) => <li key={r} className={i === 0 ? "is-on" : ""}>{r}</li>)}
+                {pg.rangos.map((r, i) => <li key={r} className={i === 0 ? "is-on" : ""}>{r}</li>)}
               </ol>
-              <a className="btn btn--gold" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(`Te invito a conocer Legacy Capital: estoy invirtiendo en una casa con vista al mar en Ensenada y veo cada avance de la obra. Escríbele a Fran: ${WA}`)}`}>
-                <Icon id="users" />Invitar a un colega
+              <a className="btn btn--gold" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(pg.invitar(WA))}`}>
+                <Icon id="users" />{pg.invitarBtn}
               </a>
               <p className="fine">Recompensas en experiencias, nunca en efectivo.</p>
             </div>
           </div>
         </section>
 
+        {pg.beneficios && (
+          <section className="sec" id="club" aria-labelledby="cl-h">
+            <div className="wrap">
+              <div className="sec__head">
+                <h2 className="h2" id="cl-h">{pg.beneficios.h}</h2>
+                <p className="lead">{pg.beneficios.lead}</p>
+              </div>
+              <ul className="perks" aria-label="Beneficios">
+                {pg.beneficios.items.map((b) => (
+                  <li key={b.h} className="panel perk">
+                    <span className="bdg__coin"><Icon id={b.icon} /></span>
+                    <h3 className="perk__h">{b.h}</h3>
+                    <p className="perk__p">{b.p}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="perks__cta"><a className="btn btn--gold" href={wa(pg.beneficios.cta)} target="_blank" rel="noopener"><Icon id="wa" />Hablar con Fran sobre el club</a></p>
+            </div>
+          </section>
+        )}
+
         <section className="sec sec--deep" id="oportunidades" aria-labelledby="op-h">
           <div className="wrap">
             <div className="sec__head">
-              <h2 className="h2" id="op-h">Oportunidades para clientes</h2>
-              <p className="lead">Como ya invertiste con nosotros, las ves primero y con apartado preferente.</p>
+              <h2 className="h2" id="op-h">{pg.oppsH}</h2>
+              <p className="lead">{pg.oppsLead}</p>
             </div>
             <ul className="opps" aria-label="Oportunidades">
               {opps.map((o) => (
@@ -400,7 +424,7 @@ export function Portal({ data }: { data: DatosObra }) {
               <div>
                 <h2 className="h2 h2--sm" id="as-h">Fran Morishita, tu asesor</h2>
                 <p className="lead">Respondo el mismo día. Si algo de tu obra no está claro, escríbeme.</p>
-                <a className="btn btn--ghost" href={wa("Hola Fran, tengo una pregunta sobre el avance de mi casa en la preventa con vista al mar.")} target="_blank" rel="noopener"><Icon id="wa" />Escribirle a Fran</a>
+                <a className="btn btn--ghost" href={wa(pg.asesorMsg)} target="_blank" rel="noopener"><Icon id="wa" />Escribirle a Fran</a>
               </div>
             </div>
             <div className="panel visit">
@@ -414,7 +438,7 @@ export function Portal({ data }: { data: DatosObra }) {
 
         <footer className="foot">
           <div className="wrap">
-            <p>Legacy Capital Real Estate · Ensenada, Baja California · <a className="link" href="/">legacycapitalmx.com</a></p>
+            <p>{pg.pie} · Ensenada, Baja California · <a className="link" href="/">legacycapitalmx.com</a></p>
             <p className="fine">El avance se calcula con las etapas del programa de obra y lo actualiza el equipo de Legacy Capital. Las fechas son estimadas y pueden cambiar. El render muestra cómo se verán las casas terminadas.</p>
           </div>
         </footer>

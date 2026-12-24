@@ -41,7 +41,7 @@ Cada canal usa su propio link corto; todos llegan a la portada con UTM (definido
 | Página de Facebook | `legacycapitalmx.com/fb` |
 | WhatsApp personal (perfil / estados) | `legacycapitalmx.com/wa` |
 
-**Carta de Navidad:** `legacycapitalmx.com/navidad` abre la carta interactiva en 3D. Con `/navidad/alberto` o `/navidad/maria-jose` el sobre, la carta y la vista previa de WhatsApp llevan ese nombre. Los textos están en `app/navidad/[[...nombre]]/route.ts` y la escena en `public/navidad`.
+**Carta de Navidad:** `legacycapitalmx.com/navidad` abre la carta interactiva en 3D. Con `/navidad/alberto` o `/navidad/maria-jose` el sobre, la carta y la vista previa de WhatsApp llevan ese nombre. Los textos están en `app/navidad/[[...nombre]]/route.ts` y la escena en `public/navidad`. La música y los efectos se sintetizan en `audio.js`; la voz en off (`voz.js`) usa la voz en español de México del teléfono.
 
 La fuente se guarda con el lead (columnas `utm_*` en Supabase) y llega en el correo como **Fuente del tráfico**. Para ver visitas por canal y mapas de calor: Microsoft Clarity (`NEXT_PUBLIC_CLARITY_ID`) y Vercel Analytics.
 

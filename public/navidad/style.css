@@ -50,3 +50,16 @@ article .sign{font:400 clamp(54px,15vw,72px)/.9 'Herr Von Muellerhoff',cursive;m
 
 #play::before{content:'';position:absolute;inset:-70px 0 -60px;background:linear-gradient(#0b153000,#0b1530dd);z-index:-1}
 .opened #intro{opacity:0!important;transition:opacity .25s!important}
+
+/* la carta se desdobla y entra renglón por renglón */
+#letter{perspective:1400px}
+.reading article{animation:desdobla 1.2s .1s cubic-bezier(.2,.85,.25,1) both;transform-origin:50% 0}
+.reading article>*{animation:entra .8s both}
+.reading article>:nth-child(1){animation-delay:.5s}.reading article>:nth-child(2){animation-delay:.65s}.reading article>:nth-child(3){animation-delay:.8s}.reading article>:nth-child(4){animation-delay:.95s}.reading article>:nth-child(n+5){animation-delay:1.1s}
+@keyframes desdobla{from{transform:rotateX(-82deg) scale(.86)}to{transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+article p{transition:background .5s,box-shadow .5s;border-radius:4px}
+article p.va{background:#efdcae;box-shadow:0 0 0 7px #efdcae}
+#voz{display:none;position:sticky;bottom:0;z-index:2;margin:18px auto 0;min-height:44px;padding:0 22px;font-size:18px;background:var(--gold);color:var(--ink);box-shadow:0 4px 16px #1a2b4c40}
+.con-voz #voz{display:block}
+@media(prefers-reduced-motion:reduce){.reading article,.reading article>*{animation:none}}

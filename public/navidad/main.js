@@ -4,19 +4,26 @@ const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ---------- Nombre de quien recibe: /navidad/alberto (también ?para=Alberto o #Alberto) ----------
-const greet = () => { let who = document.body.dataset.para || ''; if (!who) try { who = new URLSearchParams(location.search).get('para') || decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+let NOMBRE = ''; const greet = () => { let who = document.body.dataset.para || ''; if (!who) try { who = new URLSearchParams(location.search).get('para') || decodeURIComponent(location.hash.slice(1)); } catch (e) {}
   who = who.replace(/[-_+]+/g, ' ').replace(/[^\p{L}\p{M}\s.'’]/gu, '').trim().slice(0, 40).replace(/(^|\s)\p{Ll}/gu, m => m.toUpperCase());
-  if (who) { $('hello').textContent = who + ', te llegó una carta'; $('dear').textContent = 'Hola, ' + who + ':'; } };
+  NOMBRE = who; if (who) { $('hello').textContent = who + ', te llegó una carta'; $('dear').textContent = 'Hola, ' + who + ':'; } };
 greet(); addEventListener('hashchange', greet);
 $('shield').src = SHIELD; $('photo').src = PHOTO;
 
-let state = ''; const setState = s => { state = s; body.classList.remove('s-intro', 's-warp', 's-fly', 's-finale', 's-globe'); body.classList.add('s-' + s); };
+let muted = false, state = ''; const setState = s => { state = s; body.classList.remove('s-intro', 's-warp', 's-fly', 's-finale', 's-globe'); body.classList.add('s-' + s); };
 setState('intro');
-const openLetter = () => { body.classList.add('reading'); $('letter').inert = false; $('letter').scrollTop = 0; $('close').focus({ preventScroll: true }); };
-const closeLetter = () => { body.classList.remove('reading'); $('letter').inert = true; };
+// Carta: se abre con transición y la voz la lee, marcando el párrafo que va
+let onLetter = () => {}; const lines = [...document.querySelectorAll('#letter article > p')].filter(p => !p.classList.contains('firm'));
+const mark = i => lines.forEach((p, j) => p.classList.toggle('va', j === i));
+const reading = on => { $('voz').textContent = on ? 'Pausar la voz' : 'Escuchar la carta'; $('voz').setAttribute('aria-pressed', on); if (!on) mark(-1); };
+let at = 0; const readFrom = i => { at = i; Sound.start(); const ok = Voz.say(lines.slice(i).map(p => p.dataset.voz || p.textContent), k => { at = i + k; mark(at); if (at) lines[at].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }, () => { at = 0; reading(false); }); reading(ok); };
+$('voz').onclick = () => { if ($('voz').getAttribute('aria-pressed') === 'true') { Voz.stop(); reading(false); } else readFrom(at); };
+const openLetter = () => { body.classList.add('reading'); $('letter').inert = false; $('letter').scrollTop = 0; $('close').focus({ preventScroll: true }); Sound.start(); Sound.play('papel'); Sound.music('noche'); Sound.wind(.02); onLetter(); if (!muted && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) readFrom(0); };
+const closeLetter = () => { if (!body.classList.contains('reading')) return; body.classList.remove('reading'); $('letter').inert = true; Voz.stop(); reading(false); at = 0; Sound.play('papel'); Sound.music('wish'); };
 $('read').onclick = openLetter; $('close').onclick = closeLetter;
+for (const e of ['touchend', 'click']) addEventListener(e, () => { if (state !== 'intro' || body.classList.contains('opened')) Sound.start(); }, { passive: true });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLetter(); if ((e.key === ' ' || e.key === 'Enter') && e.target === body) tap(innerWidth / 2, innerHeight * .7); });
-let muted = false; $('sound').onclick = () => { muted = !muted; Sound.start(); Sound.mute(muted); $('sound').setAttribute('aria-pressed', muted); };
+$('sound').onclick = () => { muted = !muted; Sound.start(); Sound.mute(muted); Voz.mute(muted); $('sound').setAttribute('aria-pressed', muted); };
 
 // ---------- Escena ----------
 let R; try { R = new THREE.WebGLRenderer({ canvas: $('scene'), antialias: true, powerPreference: 'high-performance' }); } catch (e) {}
@@ -123,13 +130,13 @@ const land = g => {
   const p = world.localToWorld(g.to.clone());
   if (!g.h) { burst(p, 46, 3.2, .3, 1.1); Sound.play('lit', Math.floor(rnd(7))); return; }
   g.h.lit = true; g.h.hit = T; burst(p, 110, 4.4, .36, 1.5); for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; spark(p.x, p.y, p.z, Math.cos(a) * 5, .4, Math.sin(a) * 5, PAL[1], .28, .8, 0, 2.4); }
-  say(WISH[lit]); $('dots').children[lit].className = 'lit'; Sound.play('lit', lit); buzz([18, 30, 40]); lit++; growTo = lit / 7; kick = .22;
+  say(WISH[lit]); $('dots').children[lit].className = 'lit'; Sound.play('lit', lit); Voz.say([WISH[lit]]); buzz([18, 30, 40]); lit++; Sound.layers(lit); growTo = lit / 7; kick = .22;
   $('hint').textContent = lit < 7 ? (lit === 1 ? 'Mira cómo crece el árbol. ¡Otro!' : lit === 6 ? '¡El último!' : 'Sigue, faltan ' + (7 - lit)) : '';
   if (lit === 7) setTimeout2(startFinale, 1.7);
 };
 const later = []; const setTimeout2 = (f, s) => later.push([T + s, f]);
-let kick = 0, fin = -1, nextFw = 0;
-const startFinale = () => { setState('finale'); fin = 0; growTo = 1; base.visible = glass.visible = true; Sound.play('grow'); Sound.music('wish'); sph0(); };
+let kick = 0, pulse = -1, fin = -1, nextFw = 0;
+const startFinale = () => { setState('finale'); fin = 0; growTo = 1; base.visible = glass.visible = true; Sound.play('grow'); Sound.music('wish'); Sound.wind(.04); if (!calm) pulse = 0; flash(.5, 900); sph0(); };
 
 // ---------- Cámara ----------
 let T = 0, yaw = 0, yawV = 0, pitch = 0, yawT = 0; const cp = V(0, 60, 9), ct = V(0, 60, 0), a1 = V(), a2 = V(), tmp = V();
@@ -139,7 +146,7 @@ const flyCam = () => { const k = lerp(1, 1.38, portrait), Tn = a1.set(-Math.sin(
   const ang = lerp(.55, .78, portrait) + yaw * .5, dist = lerp(9.4, 13.2, portrait); cp.copy(ct).addScaledVector(Nn, Math.cos(ang) * dist).addScaledVector(Tn, Math.sin(ang) * dist); cp.y += 2.5 + pitch * 3; };
 
 // ---------- Toques ----------
-const start = () => { if (state !== 'intro' || envT >= 0) return; envT = 0; Sound.start(); Sound.play('crack'); buzz([25, 20, 60]); const p = env.seal.getWorldPosition(V()); env.seal.visible = false; burst(p, 190, 3.4, .13, 1.5, [PAL[0], PAL[1], PAL[0]], 2.6, 1.1); body.classList.add('opened'); flash(.35, 400); setTimeout2(() => { setState('warp'); Sound.play('warp'); }, .75); };
+const start = () => { if (state !== 'intro' || envT >= 0) return; envT = 0; Sound.start(); Sound.wind(.05); Sound.play('crack'); Voz.say([(NOMBRE ? NOMBRE + ', te' : 'Te') + ' hice algo para esta Navidad.']); buzz([25, 20, 60]); const p = env.seal.getWorldPosition(V()); env.seal.visible = false; burst(p, 190, 3.4, .13, 1.5, [PAL[0], PAL[1], PAL[0]], 2.6, 1.1); body.classList.add('opened'); flash(.35, 400); setTimeout2(() => { setState('warp'); Sound.play('warp'); }, .75); };
 const shake = () => { swirl = 1; kick = .8; for (const v of sv) { v.x += rnd(-7, 7); v.y += rnd(1, 9); v.z += rnd(-7, 7); } Sound.play('swirl'); buzz([30, 20, 30, 20, 30]); for (let i = 0; i < 3; i++) setTimeout2(firework, .25 + i * .22); if (T - rollT > 2) rollT = T; };
 const firework = () => { const a = rnd(TAU), r = rnd(1, 6); burst(world.localToWorld(V(Math.cos(a) * r, rnd(8.2, 11.6), Math.sin(a) * r)), 74, 4.3, fin > 3 ? .5 : .34, 1.7, PAL, 1.1, 1.5); Sound.play('boom'); };
 function tap(x, y) {
@@ -154,7 +161,8 @@ let bubble = -9, dn = null; const cv = $('scene');
 cv.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, m: 0 }; Sound.pause(false); });
 addEventListener('pointermove', e => { if (!dn) return; const dx = e.clientX - dn.x, dy = e.clientY - dn.y; dn.m += Math.abs(dx) + Math.abs(dy); dn.x = e.clientX; dn.y = e.clientY; if (dn.m > 9) { yawT -= dx * .007; pitch = clamp(pitch + dy * .003, -.5, .6); } });
 addEventListener('pointerup', e => { if (dn && dn.m < 12) tap(e.clientX, e.clientY); dn = null; }); addEventListener('pointercancel', () => dn = null);
-document.addEventListener('visibilitychange', () => Sound.pause(document.hidden));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { Voz.stop(); reading(false); } Sound.pause(document.hidden); });
+onLetter = () => { flash(.55, 900); swirl = Math.max(swirl, .7); for (let i = 0; i < 2; i++) firework(); };
 
 // ---------- Un paso de la simulación ----------
 function step(dt) {
@@ -169,8 +177,10 @@ function step(dt) {
     cp.set(0, 60, fit - ease(clamp((o - .75) / 1.1)) * (fit - 1)); ct.set(0, 60 + ease(clamp((o - .75) / 1.1)) * 1.1, 0); cp.y += ease(clamp((o - .75) / 1.1)) * 1.1;
     if (envT < 0 && Math.random() < dt * 14) { const a = rnd(TAU), r = rnd(1.5, 3); spark(Math.cos(a) * r, 60 + Math.sin(a) * r * .8, rnd(-1, 1), 0, .22, 0, PAL[i2++ % 2], .09, 2.2, 0, 0); }
     if (state === 'warp') { const w = o - .75, D = calm ? .9 : 2.9; warp.visible = true; warp.material.uniforms.a.value = clamp(w / .7); warp.material.uniforms.t.value = calm ? .4 : w * w * .24 + w * .35; warp.material.uniforms.r.value = W / H;
-      if (w > D) { warp.visible = false; env.g.visible = false; flash(.95, 1300); setState('fly'); swirl = .5; Sound.music('jingle'); idle = 0; } }
+      if (w > D) { warp.visible = false; env.g.visible = false; flash(.95, 1300); setState('fly'); swirl = .5; Sound.play('vuela'); Sound.layers(0); Sound.music('jingle'); Sound.wind(.11); setTimeout2(() => { if (!lit) Voz.say(['Toca la pantalla, y suelta un regalo.']); }, 1.6); idle = 0; } }
   }
+  // el caleidoscopio regresa un instante al pasar del vuelo a la esfera
+  if (pulse >= 0) { pulse += dt; const q = pulse / 1.7; warp.visible = q < 1; warp.material.uniforms.a.value = Math.sin(Math.min(1, q) * Math.PI) * .9; warp.material.uniforms.t.value = 3 + pulse * 1.1; warp.material.uniforms.r.value = W / H; if (q >= 1) pulse = -1; }
   // trineo y renos
   const near = houses.filter(h => !h.taken).some(h => Math.abs(adiff(h.a, th + .1)) < .6), goal = state === 'fly' ? (near || lit >= 7 ? .15 : .42) : .2; omega = damp(omega, goal, 1.6, dt); th += omega * dt;
   { const rp = clamp((T - rollT) / 1.15); roll = ease(rp) * TAU; onPath(th, 0, Math.sin(T * 1.7) * .12 + Math.sin(rp * Math.PI) * .9, sleigh); sleigh.rotation.z = roll + Math.sin(T * 1.1) * .05; sleigh.rotation.x = Math.sin(T * 1.7 + 1) * .05; }
@@ -193,7 +203,7 @@ function step(dt) {
   // final
   if (fin >= 0) { fin += dt; const u = ease(clamp((fin - 1.1) / 4.6)), th2 = Math.tan(cam.fov * Math.PI / 360), D = Math.max(15.4 / (th2 * W / H), 25 / th2) * 1.02, sway = Math.sin(T * .22) * .14;
     const r = lerp(S0.r, D, u * u * .5 + u * .5), a = S0.a * (1 - u) + (yaw + sway) * u, e = lerp(S0.e, .15 + pitch * .5, u); ct.lerpVectors(S0.t, tmp.set(0, 3.6, 0), ease(clamp((fin - .4) / 3.4))); cp.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(r).add(ct); glass.material.uniforms.o.value = clamp((fin - 2.4) / 2); base.position.y = -.95 - (1 - ease(clamp((fin - .9) / 2.2))) * 9;
-    if (fin > 2 && T > nextFw && !body.classList.contains('reading')) { firework(); nextFw = T + (fin < 9 ? rnd(.35, .75) : rnd(1.6, 3.4)); } if (fin > 4.6 && state === 'finale') { setState('globe'); $('wish').className = ''; }; if (fin > 5) pitch = clamp(pitch, -.2, .6); }
+    if (fin > 2 && T > nextFw && !body.classList.contains('reading')) { firework(); nextFw = T + (fin < 9 ? rnd(.35, .75) : rnd(1.6, 3.4)); } if (fin > 4.6 && state === 'finale') { setState('globe'); $('wish').className = ''; if (!body.classList.contains('reading')) Voz.say(['Feliz Navidad' + (NOMBRE ? ', ' + NOMBRE : '') + '.']); }; if (fin > 5) pitch = clamp(pitch, -.2, .6); }
   else if (state === 'fly') flyCam();
   const kk = calm ? 0 : kick; world.rotation.z = fin > 4 ? Math.sin(T * 26) * kk * .07 : 0; world.position.x = fin > 4 ? Math.sin(T * 31) * kk * .5 : 0;
   cam.position.copy(cp); if (fin < 0 && state === 'fly') cam.position.y += Math.sin(T * 40) * kk * .16; cam.lookAt(ct); sky.position.copy(cam.position); moon.position.set(cam.position.x * .9 - 60, cam.position.y * .8 + 34, cam.position.z * .9 - 95); moon.visible = state !== 'intro' && state !== 'warp'; world.visible = state !== 'intro' && state !== 'warp'; sun.target.position.copy(ct); sun.position.copy(ct).add(tmp.copy(cp).sub(ct).normalize().multiplyScalar(8)).add(V(4, 9, 3));

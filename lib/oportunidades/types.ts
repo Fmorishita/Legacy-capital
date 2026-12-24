@@ -56,14 +56,6 @@ export type OppData = {
   interes: "casa" | "inversion";
   /** Fotos fijas de la página (nombres de archivo sin .jpg) */
   pics: { hero: [string, string, string]; land: string; location?: string; visit: string };
-  /** Página independiente: sin bloque "Otras oportunidades" (y sin registrarla en OPORTUNIDADES) */
-  standalone?: boolean;
-  /** Recorrido en video, sin extensión: <ruta>.mp4 y <ruta>-poster.jpg. Requiere copy.tour */
-  video?: string;
-  /** Plano a escala: 4 vértices en metros [este, norte]; el lado del 3.º al 4.º es un arco. Requiere copy.plot */
-  plot?: { points: [number, number][]; radius: number; sides: [string, string, string, string] };
-  /** Modelo 3D (página o visor propio en /public, se muestra en un iframe) junto al plano del lote */
-  model3d?: string;
 };
 
 export type OppCopy = {
@@ -118,26 +110,6 @@ export type OppCopy = {
     head: { type: string; m2: string; price: string; down: string; p12: string; p24: string };
     zones: { name: string; rows: { type: string; color: string; m2: string; price: string; down: string; p12: string; p24: string }[] }[];
     footnote: string;
-  };
-  tour?: { eyebrow: string; title: string; body: string; play: string; pause: string };
-  plot?: {
-    eyebrow: string;
-    title: string;
-    body: string;
-    alt: string;
-    north: string;
-    scale: string;
-    caption: string;
-    model: { title: string; note: string };
-  };
-  /** Ventajas y advertencias, lado a lado */
-  clear?: {
-    eyebrow: string;
-    title: string;
-    body: string;
-    good: { title: string; items: string[] };
-    know: { title: string; items: string[] };
-    note: string;
   };
   /** Lista de características cuando no hay sección de casa */
   features?: { title: string; items: { icon: IconKey; label: string }[] };

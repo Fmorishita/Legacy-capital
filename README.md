@@ -74,7 +74,7 @@ Landings para propiedades de otro presupuesto, que no se enlazan desde la portad
 
 - Cada propiedad es un archivo en `lib/oportunidades/` (datos, fotos y textos ES/EN) que usa la plantilla `components/oportunidad/Oportunidad.tsx`. Las secciones de casa, barra de construcción y plusvalía solo aparecen si el archivo las trae. Fotos en `public/img/oportunidades/<slug>/`.
 - Los leads entran con `proyecto = general`, el `interes` de cada propiedad (`casa` o `inversion`) y un `origen` que empieza con el de la propiedad (`casa-san-carlos-…`, `lote-valle-…`, `terrenos-vista-mar-…`).
-- Secciones opcionales de la plantilla: recorrido en video (`data.video` + `copy.tour`), plano a escala (`data.plot` + `copy.plot`), ventajas y advertencias (`copy.clear`) y modelo 3D (`data.model3d`, ruta de un visor en `/public`; aparece debajo del plano).
+- El terreno de Ejido Chapultepec tiene diseño propio y no usa la plantilla: secciones en `components/terreno/`, datos y textos ES/EN en `lib/terreno/`, fotos en `public/img/terreno/`. Los comparables de precio (`COMPS`) están en `lib/terreno/precio.ts` y llevan mes de consulta: actualízalos juntos. Los renders y modelos GLB se agregan en `CONCEPTS` de `lib/terreno/renders.ts`; sin ellos la sección muestra volúmenes a escala.
 - Para agregar otra: copia un archivo de `lib/oportunidades/`, regístralo en `lib/oportunidades/index.ts`, crea sus dos rutas bajo `app/(es)/oportunidades/` y `app/(en)/en/opportunities/` (con su `opengraph-image.jpg`) y agrega su link corto en `OPPORTUNITY_LINKS` de `next.config.ts`.
 
 ## Portal del cliente y panel de obra

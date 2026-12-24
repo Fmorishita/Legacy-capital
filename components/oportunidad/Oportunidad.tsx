@@ -4,7 +4,6 @@ import {
   Bathtub,
   Bed,
   Buildings,
-  CheckCircle,
   Car,
   CookingPot,
   Fire,
@@ -12,7 +11,6 @@ import {
   Garage,
   Golf,
   House,
-  Info,
   Key,
   MapPin,
   Phone,
@@ -48,8 +46,6 @@ import { Logo } from "@/components/ui/Logo";
 import { Reveal, HorizonLine } from "@/components/ui/Reveal";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { Em } from "@/components/showcase/primitives";
-import { InViewVideo } from "@/components/ui/InViewVideo";
-import { LotPlan } from "./LotPlan";
 import { OtherOpportunities } from "./Indice";
 import { Enter, Facts, Gallery, LandBar, MobileBar, OppProvider, VisitButton, WaButton } from "./client";
 
@@ -295,7 +291,7 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
             </div>
             <Reveal className="lg:sticky lg:top-10 lg:self-start">
               <figure className="relative overflow-hidden rounded-[22px] bg-bg-alt shadow-[0_40px_80px_-50px_rgb(var(--shadow)/0.6)]">
-                <span className="relative block aspect-[9/14] max-h-[86vh] w-full">
+                <span className="relative block aspect-[9/14] max-h-[86vh]">
                   <Image
                     src={img(d.pics.land)}
                     alt={alt(d.pics.land)}
@@ -448,92 +444,6 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
                   ))}
                 </ul>
               </Reveal>
-            </div>
-          </section>
-        )}
-
-        {/* ——— Recorrido en video ——— */}
-        {t.tour && d.video && (
-          <section className="section-dark on-dark py-20 md:py-32" aria-labelledby="tour-title">
-            <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_0.8fr] lg:gap-20">
-              <Reveal>
-                <Eyebrow>{t.tour.eyebrow}</Eyebrow>
-                <h2 id="tour-title" className="display mt-5 text-[2.6rem] md:text-6xl">
-                  <Em text={t.tour.title} />
-                </h2>
-                <p className="lead mt-6 max-w-[50ch]">{t.tour.body}</p>
-                <VisitButton label={t.hero.ctaPrimary} title={visitTitle} origin="video" className="btn btn-gold btn-glow mt-9" />
-              </Reveal>
-              <Reveal delay={0.1}>
-                <InViewVideo
-                  src={`${d.video}.mp4`}
-                  poster={`${d.video}-poster.jpg`}
-                  label={t.tour.play}
-                  pauseLabel={t.tour.pause}
-                  className="mx-auto aspect-[3/4] w-full max-w-[30rem] rounded-[22px] ring-1 ring-white/10"
-                />
-              </Reveal>
-            </div>
-          </section>
-        )}
-
-        {/* ——— Medidas del lote, y modelo 3D cuando exista ——— */}
-        {t.plot && d.plot && (
-          <section id="medidas" className="bg-bg py-20 md:py-32" aria-labelledby="plot-title">
-            <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-              <Reveal>
-                <Eyebrow>{t.plot.eyebrow}</Eyebrow>
-                <h2 id="plot-title" className="display mt-5 text-[2.6rem] md:text-6xl">
-                  <Em text={t.plot.title} />
-                </h2>
-                <p className="lead mt-6 max-w-[50ch]">{t.plot.body}</p>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <figure className="rounded-[22px] border border-line bg-surface p-4 md:p-8">
-                  <LotPlan plot={d.plot} t={t.plot} area={`${d.lotM2} m²`} />
-                  <figcaption className="mt-4 text-xs leading-relaxed text-ink-soft">{t.plot.caption}</figcaption>
-                </figure>
-              </Reveal>
-            </div>
-            {d.model3d && (
-              <Reveal className="container-x mt-12">
-                <iframe title={t.plot.model.title} src={d.model3d} loading="lazy" allowFullScreen className="aspect-[4/5] w-full rounded-[22px] border border-line bg-surface md:aspect-[16/9]" />
-                <p className="mt-3 text-xs text-ink-soft">{t.plot.model.note}</p>
-              </Reveal>
-            )}
-          </section>
-        )}
-
-        {/* ——— Ventajas y advertencias ——— */}
-        {t.clear && (
-          <section className="section-sand py-20 md:py-32" aria-labelledby="clear-title">
-            <div className="container-x">
-              <Reveal>
-                <Eyebrow>{t.clear.eyebrow}</Eyebrow>
-                <h2 id="clear-title" className="display mt-5 max-w-[20ch] text-[2.6rem] md:text-6xl">
-                  <Em text={t.clear.title} />
-                </h2>
-                <p className="lead mt-6 max-w-[56ch]">{t.clear.body}</p>
-              </Reveal>
-              <div className="mt-12 grid gap-4 lg:grid-cols-2">
-                {[
-                  { ...t.clear.good, Mark: CheckCircle },
-                  { ...t.clear.know, Mark: Info },
-                ].map(({ title, items, Mark }) => (
-                  <Reveal key={title} className="rounded-[18px] border border-line bg-surface p-6 md:p-8">
-                    <h3 className="font-display text-[1.7rem] leading-tight">{title}</h3>
-                    <ul className="mt-5 grid gap-4">
-                      {items.map((item) => (
-                        <li key={item} className="flex gap-3 leading-relaxed">
-                          <Mark className="mt-0.5 size-6 shrink-0 text-gold-ink" weight="duotone" aria-hidden />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                ))}
-              </div>
-              <p className="mt-6 max-w-[80ch] text-sm leading-relaxed text-ink-soft">{t.clear.note}</p>
             </div>
           </section>
         )}
@@ -735,7 +645,7 @@ export function Oportunidad({ opp, lang }: { opp: Opportunity; lang: Lang }) {
             </Reveal>
           </div>
         </section>
-        {!d.standalone && <OtherOpportunities lang={lang} exclude={d.slug} />}
+        <OtherOpportunities lang={lang} exclude={d.slug} />
       </main>
 
       <footer className="on-dark bg-navy-950 pb-28 pt-14 text-cream-100 lg:pb-14">

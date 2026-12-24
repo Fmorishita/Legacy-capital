@@ -180,7 +180,7 @@ function Concepts({ t, lang, num }: { t: BuildCopy; lang: Lang; num: string }) {
         <div className={`container-x relative z-20 grid gap-10 lg:gap-16 ${hasPlan ? "lg:grid-cols-[1fr_22rem]" : ""}`}>
           <div className="pt-4 md:pt-6">
             {views.length > 1 && (
-              <div role="group" aria-label={t.a11y.views} className={`grid gap-2.5 md:gap-4 ${views.length > 3 ? "grid-cols-4" : "grid-cols-3"}`}>
+              <div role="group" aria-label={t.a11y.views} className="grid grid-cols-4 gap-2.5 md:gap-4">
                 {views.map((v) => (
                   <button
                     key={v}

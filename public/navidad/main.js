@@ -6,17 +6,25 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- Nombre de quien recibe: /navidad/alberto (también ?para=Alberto o #Alberto) ----------
 const greet = () => { let who = document.body.dataset.para || ''; if (!who) try { who = new URLSearchParams(location.search).get('para') || decodeURIComponent(location.hash.slice(1)); } catch (e) {}
   who = who.replace(/[-_+]+/g, ' ').replace(/[^\p{L}\p{M}\s.'’]/gu, '').trim().slice(0, 40).replace(/(^|\s)\p{Ll}/gu, m => m.toUpperCase());
-  if (who) { $('hello').textContent = who + ', te llegó una carta'; $('dear').textContent = 'Hola, ' + who + ':'; } };
+  if (who) { $('hello').textContent = who + ', te llegó un regalo'; $('dear').textContent = 'Hola, ' + who + ':'; } };
 greet(); addEventListener('hashchange', greet);
 $('shield').src = SHIELD; $('photo').src = PHOTO;
 
-let state = ''; const setState = s => { state = s; body.classList.remove('s-intro', 's-warp', 's-fly', 's-finale', 's-globe'); body.classList.add('s-' + s); };
+let muted = false, state = ''; const setState = s => { state = s; body.classList.remove('s-intro', 's-warp', 's-fly', 's-finale', 's-globe'); body.classList.add('s-' + s); };
 setState('intro');
-const openLetter = () => { body.classList.add('reading'); $('letter').inert = false; $('letter').scrollTop = 0; $('close').focus({ preventScroll: true }); };
-const closeLetter = () => { body.classList.remove('reading'); $('letter').inert = true; };
+// Carta: se abre con transición y la voz la lee, marcando el párrafo que va
+let onLetter = () => {}; const lines = [...document.querySelectorAll('#letter article > p')].filter(p => !p.classList.contains('firm'));
+const mark = i => lines.forEach((p, j) => p.classList.toggle('va', j === i));
+const reading = on => { $('voz').textContent = on ? 'Pausar la voz' : 'Escuchar la carta'; $('voz').setAttribute('aria-pressed', on); if (!on) mark(-1); };
+const readLetter = desde => { Sound.start(); reading(true); if (!Voz.leer(desde, i => { mark(i); if (i > 2) lines[i].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }, () => reading(false))) reading(false); };
+$('voz').onclick = () => { if ($('voz').getAttribute('aria-pressed') === 'true') { Voz.stop(); reading(false); } else { if (muted) $('sound').onclick(); readLetter(null); } };
+let opened = false, dicho = false;   // la primera vez sigue en "Gracias por tu confianza": lo anterior ya se dijo antes de la esfera
+const openLetter = () => { body.classList.add('reading'); $('letter').inert = false; $('letter').scrollTop = 0; $('close').focus({ preventScroll: true }); Sound.start(); Sound.play('papel'); Sound.music('noche'); Sound.wind(.02); onLetter(); if (!muted && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) readLetter(opened || !dicho ? 0 : 2); opened = true; };
+const closeLetter = () => { if (!body.classList.contains('reading')) return; body.classList.remove('reading'); $('letter').inert = true; Voz.stop(); reading(false); Sound.play('papel'); Sound.music('wish'); };
 $('read').onclick = openLetter; $('close').onclick = closeLetter;
+for (const e of ['touchend', 'click']) addEventListener(e, () => { if (state !== 'intro' || body.classList.contains('opened')) Sound.start(); }, { passive: true });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLetter(); if ((e.key === ' ' || e.key === 'Enter') && e.target === body) tap(innerWidth / 2, innerHeight * .7); });
-let muted = false; $('sound').onclick = () => { muted = !muted; Sound.start(); Sound.mute(muted); $('sound').setAttribute('aria-pressed', muted); };
+$('sound').onclick = () => { muted = !muted; Sound.start(); Sound.mute(muted); Voz.mute(muted); $('sound').setAttribute('aria-pressed', muted); };
 
 // ---------- Escena ----------
 let R; try { R = new THREE.WebGLRenderer({ canvas: $('scene'), antialias: true, powerPreference: 'high-performance' }); } catch (e) {}
@@ -50,7 +58,7 @@ const sky = new THREE.Mesh(G.ball(180, 40, 30), new THREE.ShaderMaterial({ side:
 
 const shield = loadTex(SHIELD);
 // ---------- Sobre ----------
-const env = makeEnvelope(shield); env.g.position.set(0, 60, 0); scene.add(env.g); let envT = -1;
+const ABRE = 1.3, env = makeCaja(shield); env.g.position.set(0, 60, 0); scene.add(env.g); let envT = -1;
 
 // ---------- Mundo ----------
 const world = new THREE.Group(); scene.add(world);
@@ -107,13 +115,14 @@ const warp = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
     gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(.7)),a);}` })); warp.frustumCulled = false; warp.renderOrder = 50; warp.visible = false; scene.add(warp);
 
 // ---------- Regalos ----------
-const WISH = ['Salud', 'Familia', 'Risas', 'Amistad', 'Calma', 'Sueños', 'Amor'], gifts = []; let lit = 0, taps = 0, idle = 0;
+const WISH = ['Salud', 'Familia', 'Risas', 'Amistad', 'Amor'], N = WISH.length, gifts = []; let lit = 0, taps = 0, idle = 0;
 $('dots').innerHTML = WISH.map(() => '<i></i>').join('');
 const flash = (o, ms = 700) => { const f = $('flash'); f.style.transition = 'none'; f.style.opacity = o; f.offsetWidth; f.style.transition = `opacity ${ms}ms`; f.style.opacity = 0; };
 const say = w => { const e = $('wish'); e.textContent = w; e.className = ''; e.offsetWidth; e.className = 'pop'; };
 const adiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+const libres = () => { const f = houses.filter(h => !h.taken); return f.length > houses.length - N ? f : []; };   // casas que faltan por encender
 const drop = () => {
-  toss = T; idle = 0; const free = houses.filter(h => !h.taken), h = free.sort((a, b) => Math.abs(adiff(a.a, th + .1)) - Math.abs(adiff(b.a, th + .1)))[0];
+  toss = T; idle = 0; const free = libres(), h = free.sort((a, b) => Math.abs(adiff(a.a, th + .1)) - Math.abs(adiff(b.a, th + .1)))[0];
   const m = makeGift(taps++, .52), from = fran.g.localToWorld(V(.3, 1.6, .2)); world.worldToLocal(from);
   let to; if (h) { h.taken = true; to = h.g.position.clone().add(V(0, h.h + .55, 0)); } else { const a = th + rnd(-.3, .2), r = rnd(2.5, 6.8); to = V(Math.cos(a) * r, .3, Math.sin(a) * r); }
   gifts.push({ m, from, to, t: 0, h, d: h ? .95 + from.distanceTo(to) * .035 : 1.1 }); m.position.copy(from); world.add(m); Sound.play('drop'); buzz(8);
@@ -123,13 +132,17 @@ const land = g => {
   const p = world.localToWorld(g.to.clone());
   if (!g.h) { burst(p, 46, 3.2, .3, 1.1); Sound.play('lit', Math.floor(rnd(7))); return; }
   g.h.lit = true; g.h.hit = T; burst(p, 110, 4.4, .36, 1.5); for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; spark(p.x, p.y, p.z, Math.cos(a) * 5, .4, Math.sin(a) * 5, PAL[1], .28, .8, 0, 2.4); }
-  say(WISH[lit]); $('dots').children[lit].className = 'lit'; Sound.play('lit', lit); buzz([18, 30, 40]); lit++; growTo = lit / 7; kick = .22;
-  $('hint').textContent = lit < 7 ? (lit === 1 ? 'Mira cómo crece el árbol. ¡Otro!' : lit === 6 ? '¡El último!' : 'Sigue, faltan ' + (7 - lit)) : '';
-  if (lit === 7) setTimeout2(startFinale, 1.7);
+  say(WISH[lit]); $('dots').children[lit].className = 'lit'; Sound.play('lit', lit); Voz.frase(WISH[lit]); buzz([18, 30, 40]); lit++; Sound.layers(Math.ceil(lit * 7 / N)); growTo = lit / N; kick = .22;
+  $('hintT').textContent = lit < N ? (lit === N - 1 ? '¡Suelta el último!' : '¡Otro! Faltan ' + (N - lit)) : '¡Listo!'; if (lit === N) $('hint').classList.add('ya');
+  if (lit === N - 1) setTimeout2(() => { if (lit === N - 1 && !gifts.length) Voz.frase('ultimo'); }, 1.1);
+  // con el último regalo se encienden también las casas que sobran
+  if (lit === N) { houses.filter(h => !h.lit).forEach((h, i) => setTimeout2(() => { h.taken = h.lit = true; h.hit = T; burst(world.localToWorld(h.g.position.clone().add(V(0, h.h + .5, 0))), 70, 4, .34, 1.4); Sound.play('boom'); }, .35 + i * .3)); setTimeout2(startFinale, 1.6); }
 };
 const later = []; const setTimeout2 = (f, s) => later.push([T + s, f]);
-let kick = 0, fin = -1, nextFw = 0;
-const startFinale = () => { setState('finale'); fin = 0; growTo = 1; base.visible = glass.visible = true; Sound.play('grow'); Sound.music('wish'); sph0(); };
+let kick = 0, pulse = -1, fin = -1, nextFw = 0;
+const startFinale = () => { setState('finale'); fin = 0; growTo = 1; base.visible = glass.visible = true; Sound.play('grow'); Sound.music('wish'); Sound.wind(.04); if (!calm) pulse = 0; flash(.5, 900); sph0(); $('wish').className = '';
+  const m = (t, s) => setTimeout2(() => { $('mensaje').textContent = s; $('mensaje').className = s ? 'va' : ''; }, t);
+  setTimeout2(() => { Voz.frase('gracias'); dicho = true; }, .8); m(.8, 'Hoy no te escribo de inversiones, ni de planos, ni de números.'); m(4.6, ''); m(4.75, 'Hoy solo quiero darte las gracias.'); m(7, ''); };
 
 // ---------- Cámara ----------
 let T = 0, yaw = 0, yawV = 0, pitch = 0, yawT = 0; const cp = V(0, 60, 9), ct = V(0, 60, 0), a1 = V(), a2 = V(), tmp = V();
@@ -139,9 +152,10 @@ const flyCam = () => { const k = lerp(1, 1.38, portrait), Tn = a1.set(-Math.sin(
   const ang = lerp(.55, .78, portrait) + yaw * .5, dist = lerp(9.4, 13.2, portrait); cp.copy(ct).addScaledVector(Nn, Math.cos(ang) * dist).addScaledVector(Tn, Math.sin(ang) * dist); cp.y += 2.5 + pitch * 3; };
 
 // ---------- Toques ----------
-const start = () => { if (state !== 'intro' || envT >= 0) return; envT = 0; Sound.start(); Sound.play('crack'); buzz([25, 20, 60]); const p = env.seal.getWorldPosition(V()); env.seal.visible = false; burst(p, 190, 3.4, .13, 1.5, [PAL[0], PAL[1], PAL[0]], 2.6, 1.1); body.classList.add('opened'); flash(.35, 400); setTimeout2(() => { setState('warp'); Sound.play('warp'); }, .75); };
-const shake = () => { swirl = 1; kick = .8; for (const v of sv) { v.x += rnd(-7, 7); v.y += rnd(1, 9); v.z += rnd(-7, 7); } Sound.play('swirl'); buzz([30, 20, 30, 20, 30]); for (let i = 0; i < 3; i++) setTimeout2(firework, .25 + i * .22); if (T - rollT > 2) rollT = T; };
+const start = () => { if (state !== 'intro' || envT >= 0) return; envT = 0; Sound.start(); Sound.wind(.05); Sound.play('crack'); Voz.frase('hola'); buzz([25, 20, 60]); body.classList.add('opened'); setTimeout2(() => { const p = env.g.localToWorld(V(0, 1.1, 0)); for (let i = 0; i < 3; i++) burst(p, 110, 3 + i * 1.6, .17, 1.7, i === 1 ? PAL : [PAL[0], PAL[1], PAL[0]], 2.2, 1.1); flash(.45, 500); buzz([40, 20, 80]); }, .34); setTimeout2(() => { setState('warp'); Sound.play('warp'); }, ABRE); };
+let tocada = false; const shake = () => { tocada = true; swirl = 1; kick = .8; for (const v of sv) { v.x += rnd(-7, 7); v.y += rnd(1, 9); v.z += rnd(-7, 7); } Sound.play('swirl'); buzz([30, 20, 30, 20, 30]); for (let i = 0; i < 3; i++) setTimeout2(firework, .25 + i * .22); if (T - rollT > 2) rollT = T; };
 const firework = () => { const a = rnd(TAU), r = rnd(1, 6); burst(world.localToWorld(V(Math.cos(a) * r, rnd(8.2, 11.6), Math.sin(a) * r)), 74, 4.3, fin > 3 ? .5 : .34, 1.7, PAL, 1.1, 1.5); Sound.play('boom'); };
+$('hint').onclick = () => { if (state === 'fly') drop(); };
 function tap(x, y) {
   if (state === 'intro') return start();
   if (state === 'globe') return shake();
@@ -154,7 +168,8 @@ let bubble = -9, dn = null; const cv = $('scene');
 cv.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, m: 0 }; Sound.pause(false); });
 addEventListener('pointermove', e => { if (!dn) return; const dx = e.clientX - dn.x, dy = e.clientY - dn.y; dn.m += Math.abs(dx) + Math.abs(dy); dn.x = e.clientX; dn.y = e.clientY; if (dn.m > 9) { yawT -= dx * .007; pitch = clamp(pitch + dy * .003, -.5, .6); } });
 addEventListener('pointerup', e => { if (dn && dn.m < 12) tap(e.clientX, e.clientY); dn = null; }); addEventListener('pointercancel', () => dn = null);
-document.addEventListener('visibilitychange', () => Sound.pause(document.hidden));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { Voz.stop(); reading(false); } Sound.pause(document.hidden); });
+onLetter = () => { flash(.55, 900); swirl = Math.max(swirl, .7); for (let i = 0; i < 2; i++) firework(); };
 
 // ---------- Un paso de la simulación ----------
 function step(dt) {
@@ -163,16 +178,22 @@ function step(dt) {
   if (state === 'fly') { yawT = damp(yawT, 0, .5, dt); pitch = damp(pitch, 0, .5, dt); }
   // sobre
   if (state === 'intro' || state === 'warp') {
-    if (envT >= 0) envT += dt; const o = envT < 0 ? 0 : envT, op = ease(clamp(o / .55)), up = ease(clamp((o - .4) / .8)), fit = lerp(6.4, 11.6, portrait);
-    env.g.position.y = 60 + Math.sin(T * 1.3) * .07 - .15; env.g.rotation.set(Math.sin(T * .9) * .06 - .06, Math.sin(T * .7) * .2 + yaw * .6, Math.sin(T * 1.1) * .025);
-    const b = 1 + .05 * Math.max(0, Math.sin(T * 4.2)); env.seal.scale.setScalar(b); env.flap.rotation.x = -op * 2.75; env.flap.position.z = lerp(.04, -.045, op); env.card.visible = o > .3; env.card.position.set(0, up * 1.5, .0); env.card.material.emissiveIntensity = up * 1.6;
-    cp.set(0, 60, fit - ease(clamp((o - .75) / 1.1)) * (fit - 1)); ct.set(0, 60 + ease(clamp((o - .75) / 1.1)) * 1.1, 0); cp.y += ease(clamp((o - .75) / 1.1)) * 1.1;
+    if (envT >= 0) envT += dt; const o = envT < 0 ? 0 : envT, fit = lerp(11.2, 13.2, portrait), pop = clamp((o - .32) / .75), dive = ease(clamp((o - ABRE + .25) / 1.1));
+    // espera dando brinquitos; al tocarlo tiembla, se comprime y la tapa sale volando
+    const c = T % 2.1, hop = envT < 0 ? Math.max(0, Math.sin(clamp(c / .5) * Math.PI)) : 0, tiembla = envT < 0 ? (c > .5 && c < .9 ? Math.sin(c * 60) * .035 * (.9 - c) * 2.5 : 0) : o < .34 ? Math.sin(o * 75) * .07 : 0, sq = envT < 0 ? 1 - .07 * Math.sin(clamp((c - .5) / .25) * Math.PI) : o < .34 ? 1 - o * .5 : 1 + .16 * Math.exp(-(o - .34) * 6) * Math.cos((o - .34) * 22);
+    env.g.position.y = 60 - .5 + hop * .32; env.g.rotation.set(.34, .55 + Math.sin(T * .7) * .16 + yaw * .6, tiembla); env.g.scale.set(2 - sq, sq, 2 - sq);
+    env.lid.position.set(0, env.y0 + pop * (5.2 - 2.4 * pop) + (envT < 0 ? hop * .07 : 0), -pop * 2.4); env.lid.rotation.set(-pop * 3.4, pop * 1.2, pop * .9);
+    env.luz.material.opacity = clamp((o - .3) / .2); env.rayo.visible = o > .3; env.rayo.material.uniforms.o.value = clamp((o - .3) / .35) * .75;
+    cp.set(0, 60 + dive * 3.6, lerp(fit, 1.5, dive)); ct.set(0, 60 + lerp(1.05, .1, portrait) * (1 - dive) - dive * .3, 0);
+    if (o > .34 && o < ABRE + .4) for (let i = 0; i < 3; i++) { const a = rnd(TAU); spark(Math.cos(a) * .7, 60.3, Math.sin(a) * .7, rnd(-.9, .9), rnd(2.5, 5), rnd(-.9, .9), PAL[i], rnd(.1, .24), 1.2, 1, .6); }
     if (envT < 0 && Math.random() < dt * 14) { const a = rnd(TAU), r = rnd(1.5, 3); spark(Math.cos(a) * r, 60 + Math.sin(a) * r * .8, rnd(-1, 1), 0, .22, 0, PAL[i2++ % 2], .09, 2.2, 0, 0); }
-    if (state === 'warp') { const w = o - .75, D = calm ? .9 : 2.9; warp.visible = true; warp.material.uniforms.a.value = clamp(w / .7); warp.material.uniforms.t.value = calm ? .4 : w * w * .24 + w * .35; warp.material.uniforms.r.value = W / H;
-      if (w > D) { warp.visible = false; env.g.visible = false; flash(.95, 1300); setState('fly'); swirl = .5; Sound.music('jingle'); idle = 0; } }
+    if (state === 'warp') { const w = o - ABRE, D = calm ? .9 : 2.9; warp.visible = true; warp.material.uniforms.a.value = clamp(w / .7); warp.material.uniforms.t.value = calm ? .4 : w * w * .24 + w * .35; warp.material.uniforms.r.value = W / H;
+      if (w > D) { warp.visible = false; env.g.visible = false; flash(.95, 1300); setState('fly'); swirl = .5; Sound.play('vuela'); Sound.layers(0); Sound.music('jingle'); Sound.wind(.11); setTimeout2(() => { if (!taps) Voz.frase('toca'); }, .9); idle = 0; } }
   }
+  // el caleidoscopio regresa un instante al pasar del vuelo a la esfera
+  if (pulse >= 0) { pulse += dt; const q = pulse / 1.7; warp.visible = q < 1; warp.material.uniforms.a.value = Math.sin(Math.min(1, q) * Math.PI) * .9; warp.material.uniforms.t.value = 3 + pulse * 1.1; warp.material.uniforms.r.value = W / H; if (q >= 1) pulse = -1; }
   // trineo y renos
-  const near = houses.filter(h => !h.taken).some(h => Math.abs(adiff(h.a, th + .1)) < .6), goal = state === 'fly' ? (near || lit >= 7 ? .15 : .42) : .2; omega = damp(omega, goal, 1.6, dt); th += omega * dt;
+  const near = libres().some(h => Math.abs(adiff(h.a, th + .1)) < .6), goal = state === 'fly' ? (near || lit >= N ? .15 : .42) : .2; omega = damp(omega, goal, 1.6, dt); th += omega * dt;
   { const rp = clamp((T - rollT) / 1.15); roll = ease(rp) * TAU; onPath(th, 0, Math.sin(T * 1.7) * .12 + Math.sin(rp * Math.PI) * .9, sleigh); sleigh.rotation.z = roll + Math.sin(T * 1.1) * .05; sleigh.rotation.x = Math.sin(T * 1.7 + 1) * .05; }
   for (const d of deer) { const g = T * 8.5 + d.ph; onPath(th + d.z / RAD, d.x, .12 + Math.sin(T * 1.7 - d.z * .35) * .12 + Math.abs(Math.sin(g * .5)) * .13, d.g); d.g.rotation.x = Math.sin(g) * .06; d.legs.forEach((l, i) => l.rotation.x = Math.sin(g + (i < 2 ? 0 : 2.5) + (i % 2) * .5) * .75); }
   { const A = reinG.attributes.position; let n = 0; const seg = (a, b, sag) => { for (let i = 0; i < 4; i++) for (const f of [i / 4, (i + 1) / 4]) { A.setXYZ(n++, lerp(a.x, b.x, f), lerp(a.y, b.y, f) - Math.sin(f * 3.1416) * sag, lerp(a.z, b.z, f)); } }; sleigh.updateMatrix(); const P = (o, x, y, z) => { o.updateMatrix(); return V(x, y, z).applyMatrix4(o.matrix); };
@@ -181,7 +202,7 @@ function step(dt) {
   { const q = clamp((T - toss) / .55), s = Math.sin(q * Math.PI); fran.r.rotation.set(-.5 - s * 2.3, 0, .55 + s * .5); fran.l.rotation.set(-.3 + Math.sin(T * 3) * .12, 0, -.75 - s * 1.3); fran.g.position.y = .98 + s * .16 + Math.abs(Math.sin(T * 3.3)) * .03; fran.head.rotation.set(-.04, Math.sin(T * .8) * .14, Math.sin(T * 1.7) * .06); }
   if (state === 'fly' || state === 'finale' || state === 'globe') { const n = calm ? 1 : 2; for (let i = 0; i < n; i++) { const p = V(rnd(-.5, .5), .05, -1.4).applyMatrix4(sleigh.matrix); world.localToWorld(p); spark(p.x, p.y, p.z, rnd(-.25, .25), rnd(-.3, .1), rnd(-.25, .25), PAL[i % 2], rnd(.13, .3), rnd(.8, 1.9), .25, .6); } }
   // regalos
-  if (state === 'fly') { idle += dt; $('hint').style.opacity = idle > 1.2 || lit === 0 ? 1 : 0; if (idle > 9 && lit < 7 && houses.some(h => !h.taken)) drop(); }
+  if (state === 'fly') { idle += dt; if (idle > 7 && libres().length) drop(); }
   for (let i = gifts.length; i--;) { const g = gifts[i]; g.t += dt; const f = clamp(g.t / g.d); g.m.position.lerpVectors(g.from, g.to, f); g.m.position.y += Math.sin(f * Math.PI) * 1.25 - f * f * 0; g.m.rotation.set(g.t * 5, g.t * 4, 0); const p = world.localToWorld(g.m.position.clone()); spark(p.x, p.y, p.z, 0, .1, 0, PAL[i % 3], .3, .7, .2, .5); if (f >= 1) { world.remove(g.m); gifts.splice(i, 1); land(g); } }
   houses.forEach((h, i) => { if (h.lit) { h.on = damp(h.on, 1, 5, dt); const j = clamp((T - h.hit) / .7), e = 1 + Math.sin(j * Math.PI * 3) * (1 - j) * .16; h.g.scale.set(1.12 * (2 - e), 1.12 * e, 1.12 * (2 - e)); h.bulbs.visible = true; h.wm.color.setRGB(.9, .4, .08); } h.wm.emissiveIntensity = h.on * (1.5 + Math.sin(T * 3 + i) * .12); h.gl.material.opacity = h.on * .5; });
   // roble
@@ -192,8 +213,8 @@ function step(dt) {
   for (let i = 0; i < PN; i++) { const q = ps[i]; if (q.l > 0) { q.l -= dt; const k = Math.exp(-q.d * dt); q.vx *= k; q.vy = q.vy * k - q.gr * dt; q.vz *= k; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; const f = clamp(q.l / q.L), b = f * f * (3 - 2 * f) * (.8 + .2 * Math.sin(T * 30 + i)); pp.p.set([q.x, q.y, q.z], i * 3); pp.c.set([q.r * b, q.g * b, q.b * b], i * 3); pp.s[i] = q.s * (.5 + .5 * f); } else pp.s[i] = 0; } for (const k in pg.attributes) pg.attributes[k].needsUpdate = true;
   // final
   if (fin >= 0) { fin += dt; const u = ease(clamp((fin - 1.1) / 4.6)), th2 = Math.tan(cam.fov * Math.PI / 360), D = Math.max(15.4 / (th2 * W / H), 25 / th2) * 1.02, sway = Math.sin(T * .22) * .14;
-    const r = lerp(S0.r, D, u * u * .5 + u * .5), a = S0.a * (1 - u) + (yaw + sway) * u, e = lerp(S0.e, .15 + pitch * .5, u); ct.lerpVectors(S0.t, tmp.set(0, 3.6, 0), ease(clamp((fin - .4) / 3.4))); cp.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(r).add(ct); glass.material.uniforms.o.value = clamp((fin - 2.4) / 2); base.position.y = -.95 - (1 - ease(clamp((fin - .9) / 2.2))) * 9;
-    if (fin > 2 && T > nextFw && !body.classList.contains('reading')) { firework(); nextFw = T + (fin < 9 ? rnd(.35, .75) : rnd(1.6, 3.4)); } if (fin > 4.6 && state === 'finale') { setState('globe'); $('wish').className = ''; }; if (fin > 5) pitch = clamp(pitch, -.2, .6); }
+    const r = lerp(S0.r, D, u * u * .5 + u * .5), a = S0.a * (1 - u) + (yaw + sway) * u, e = lerp(S0.e, .15 + pitch * .5, u); ct.lerpVectors(S0.t, tmp.set(0, 3.6 + portrait * 1.2, 0), ease(clamp((fin - .4) / 3.4))); cp.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(r).add(ct); glass.material.uniforms.o.value = clamp((fin - 2.4) / 2); base.position.y = -.95 - (1 - ease(clamp((fin - .9) / 2.2))) * 9;
+    if (fin > 2 && T > nextFw && !body.classList.contains('reading')) { firework(); nextFw = T + (fin < 9 ? rnd(.35, .75) : rnd(1.6, 3.4)); } if (fin > 7.1 && state === 'finale') { setState('globe'); setTimeout2(() => { if (!opened && !tocada) openLetter(); }, 5.5); $('wish').className = ''; if (!body.classList.contains('reading')) Voz.frase('final'); }; if (fin > 5) pitch = clamp(pitch, -.2, .6); }
   else if (state === 'fly') flyCam();
   const kk = calm ? 0 : kick; world.rotation.z = fin > 4 ? Math.sin(T * 26) * kk * .07 : 0; world.position.x = fin > 4 ? Math.sin(T * 31) * kk * .5 : 0;
   cam.position.copy(cp); if (fin < 0 && state === 'fly') cam.position.y += Math.sin(T * 40) * kk * .16; cam.lookAt(ct); sky.position.copy(cam.position); moon.position.set(cam.position.x * .9 - 60, cam.position.y * .8 + 34, cam.position.z * .9 - 95); moon.visible = state !== 'intro' && state !== 'warp'; world.visible = state !== 'intro' && state !== 'warp'; sun.target.position.copy(ct); sun.position.copy(ct).add(tmp.copy(cp).sub(ct).normalize().multiplyScalar(8)).add(V(4, 9, 3));

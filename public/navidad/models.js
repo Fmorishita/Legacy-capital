@@ -179,24 +179,25 @@ function makeSnowman() {
   for (const s of [-1, 1]) k.add(G.ball(.025), C.black, [s * .07, 1.2, .18]).add(G.tube([[s * .22, .85, 0], [s * .42, 1, 0], [s * .55, 1.15, .02]], .02, 6), C.dark);
   k.add(G.ring(.19, .055), C.red, [0, .98, 0], [1.57, 0, 0]).add(G.cyl(.24, .24, .03), C.deep, [0, 1.31, 0]).add(G.cyl(.15, .15, .24), C.deep, [0, 1.43, 0]).metal(G.cyl(.155, .155, .05), [0, 1.36, 0]); return k.build();
 }
-function makeEnvelope(shield) {
-  const g = new THREE.Group(), W = 3, H = 2.05, k = new Kit();
-  const c = document.createElement('canvas'); c.width = 768; c.height = 525; const x = c.getContext('2d');
-  x.fillStyle = '#efe5d0'; x.fillRect(0, 0, 768, 525); for (let i = 0; i < 5000; i++) { x.fillStyle = `rgba(${i % 2 ? '255,255,255' : '150,120,70'},.06)`; x.fillRect(rnd(768), rnd(525), 2, 1); }
-  x.fillStyle = '#e4d6ba'; for (const s of [0, 1]) { x.beginPath(); x.moveTo(s * 768, 0); x.lineTo(384, 290); x.lineTo(s * 768, 525); x.fill(); }
-  x.shadowColor = 'rgba(80,55,20,.4)'; x.shadowBlur = 14; x.fillStyle = '#f3ead7'; x.beginPath(); x.moveTo(0, 525); x.lineTo(384, 235); x.lineTo(768, 525); x.fill(); x.shadowBlur = 0;
-  x.strokeStyle = '#c5a564'; x.lineWidth = 3; x.strokeRect(16, 16, 736, 493);
-  const front = new THREE.CanvasTexture(c); front.colorSpace = THREE.SRGBColorSpace;
-  const paper = new THREE.MeshStandardMaterial({ map: front, roughness: .85 }), plain = new THREE.MeshStandardMaterial({ color: 0xf3ead7, roughness: .85, side: THREE.DoubleSide });
-  g.add(new THREE.Mesh(G.box(W, H, .06), [plain, plain, plain, plain, paper, plain]));
-  const flap = new THREE.Group(); flap.position.set(0, H / 2, .04);
-  const f = new THREE.Mesh(G.slab([[-W / 2, 0], [W / 2, 0], [.12, -1.2], [0, -1.26], [-.12, -1.2]], .02, .012), plain); flap.add(f);
-  const e = new Kit().metal(G.tube([[-W / 2 + .1, -.04, .03], [0, -1.17, .03]], .012, 2)).metal(G.tube([[W / 2 - .1, -.04, .03], [0, -1.17, .03]], .012, 2)).build(); flap.add(e); g.add(flap);
-  const seal = new THREE.Group(), pts = []; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283, r = .43 + Math.sin(a * 5) * .018 + Math.sin(a * 9 + 1) * .014; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
-  seal.add(new Kit().metal(G.slab(pts, .07, .04)).metal(G.ring(.35, .022), [0, 0, .08]).build());
-  const im = new THREE.Mesh(new THREE.PlaneGeometry(.4, .52), new THREE.MeshStandardMaterial({ map: shield, transparent: true, roughness: .45 })); im.position.z = .095; seal.add(im); seal.position.set(0, -.2, .1); g.add(seal);
-  const card = new THREE.Mesh(G.box(W * .9, H * .86, .02), new THREE.MeshStandardMaterial({ color: 0xfff6e2, emissive: 0xffd98c, emissiveIntensity: 0 })); card.position.z = 0; card.visible = false; g.add(card);
-  return { g, flap, seal, card };
+// Caja de regalo del inicio: la tapa va en su propio grupo para poder abrirse
+function makeCaja(shield) {
+  const g = new THREE.Group(), S = 2.3, H = 1.65, t = .07, k = new Kit(), R = 0xc3202c;
+  for (const q of [-1, 1]) { k.add(G.box(S, H, t), R, [0, 0, q * (S - t) / 2]).add(G.box(t, H, S), R, [q * (S - t) / 2, 0, 0]);
+    k.add(G.box(.42, H + .01, .03), 0xf0c566, [0, 0, q * (S / 2 + .005)]).add(G.box(.03, H + .01, .42), 0xf0c566, [q * (S / 2 + .005), 0, 0]); }
+  k.add(G.box(S, t, S), R, [0, -H / 2, 0]);
+  // copitos blancos en el papel
+  for (const [f, q] of [[0, 1], [1, 1], [0, -1], [1, -1]]) for (let i = 0; i < 9; i++) { const a = (i % 3 - 1) * .68 + (i > 5 ? .1 : -.08), u = Math.abs(a) < .3 ? .42 : a, v = (Math.floor(i / 3) - 1) * .5; k.add(G.ball(.05, 8, 6), 0xffe9d2, f ? [q * S / 2, v, u] : [u, v, q * S / 2], [0, 0, 0], f ? [.25, 1, 1] : [1, 1, .25]); }
+  g.add(k.build());
+  const lid = new THREE.Group(), L = new Kit(), T = S + .2; L.add(G.box(T, .4, T), 0xd62a35).add(G.box(.44, .42, T + .03), 0xf0c566).add(G.box(T + .03, .42, .44), 0xf0c566);
+  for (const [a, b] of [[.3, .55], [Math.PI - .3, .55], [Math.PI / 2, .5], [-Math.PI / 2, .5]]) L.metal(G.ring(.36, .085), [Math.cos(a) * .42, .5, Math.sin(a) * .42], [0, -a, b], [1.15, .8, 1.7]);
+  L.metal(G.ball(.2), [0, .4, 0]).metal(G.tube([[.1, .3, .1], [.5, .3, .6], [.62, .24, 1.05]], .06)).metal(G.tube([[-.1, .3, .1], [-.55, .32, .5], [-.8, .24, .98]], .06));
+  lid.add(L.build()); lid.position.y = H / 2 + .12; g.add(lid);
+  const seal = new THREE.Group(), pts = []; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283, r = .47 + Math.sin(a * 5) * .018 + Math.sin(a * 9 + 1) * .014; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  seal.add(new Kit().add(G.slab(pts, .07, .04), C.cream).metal(G.ring(.42, .03), [0, 0, .06]).build());
+  const im = new THREE.Mesh(new THREE.PlaneGeometry(.52, .68), new THREE.MeshStandardMaterial({ map: shield, transparent: true, roughness: .5 })); im.position.z = .09; seal.add(im); seal.position.set(0, -.12, S / 2 + .06); g.add(seal);
+  const luz = new THREE.Mesh(new THREE.PlaneGeometry(S - .1, S - .1), new THREE.MeshBasicMaterial({ color: 0xffe3a0, transparent: true, opacity: 0 })); luz.rotation.x = -Math.PI / 2; luz.position.y = H / 2 - .25; g.add(luz);
+  const rayo = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 1.05, 5, 28, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { o: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform float o;void main(){float f=pow(1.-u.y,1.6)*(.65+.35*sin(u.x*75.));gl_FragColor=vec4(vec3(1.,.82,.45)*f*o,1.);}' })); rayo.position.y = H / 2 + 2.3; rayo.visible = false; g.add(rayo);
+  return { g, lid, y0: lid.position.y, seal, luz, rayo };
 }
 function makeBase() {
   const g = new THREE.Group(), pr = [[0, 0], [11.4, 0], [11.9, -.5], [11.7, -1.1], [12.3, -1.7], [13.2, -4.2], [13.5, -5], [13.5, -5.7], [0, -5.7]].map(p => new THREE.Vector2(...p));

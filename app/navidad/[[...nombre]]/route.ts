@@ -54,7 +54,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ nomb
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Herr+Von+Muellerhoff&display=swap">
-<link rel="stylesheet" href="/navidad/style.css?v=2">
+<link rel="stylesheet" href="/navidad/style.css?v=3">
 </head>
 <body data-para="${nombre}">
 <canvas id="scene" aria-label="Escena navideña en 3D. Toca para soltar regalos."></canvas>
@@ -82,7 +82,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ nomb
     <p>Un abrazo fuerte y feliz Navidad,</p>
     <p class="sign">Fran Morishita</p>
     <p class="firm">Legacy Capital</p>
-    <p class="ps" data-voz="Posdata. Sí, quien iba en el trineo aventando regalos era yo.">P. D. Sí, quien iba en el trineo aventando regalos era yo.</p>
+    <p class="ps">P. D. Sí, quien iba en el trineo aventando regalos era yo.</p>
     <button id="voz" type="button" aria-pressed="false">Escuchar la carta</button>
     <button id="close" type="button">Volver a la esfera</button>
   </article>
@@ -90,10 +90,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ nomb
 
 <script src="/navidad/assets.js?v=1"></script>
 <script src="/navidad/three.min.js?v=1"></script>
-<script src="/navidad/audio.js?v=2"></script>
-<script src="/navidad/voz.js?v=2"></script>
+<script src="/navidad/audio.js?v=3"></script>
+<script src="/navidad/voz.js?v=3"></script>
 <script src="/navidad/models.js?v=1"></script>
-<script src="/navidad/main.js?v=2"></script>
+<script src="/navidad/main.js?v=3"></script>
 </body>
 </html>`;
 

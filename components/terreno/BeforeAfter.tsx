@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import type { BuildCopy } from "@/lib/terreno/renders";
-import { ArtImage, type Shot } from "./ArtImage";
+import type { Shot } from "@/lib/terreno/types";
+import { ArtImage } from "./ArtImage";
 
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
 

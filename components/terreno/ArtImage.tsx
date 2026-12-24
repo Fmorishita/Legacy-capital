@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react";
 import { getImageProps } from "next/image";
-
-export type Shot = { wide: string; tall?: string };
+import type { Shot } from "@/lib/terreno/types";
 
 /** Imagen que llena su marco a todo lo ancho, con otro encuadre (`tall`) en celular. */
 export function ArtImage({

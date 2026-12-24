@@ -68,7 +68,7 @@ export function Viewer3D({ src, alt, t, onClose }: { src: string; alt: string; t
     const mv = ref.current;
     if (!defined || !mv) return;
     const onLoad = () => {
-      // El mar queda al poniente (-X): la etiqueta va a la orilla de ese lado, según el tamaño del modelo
+      // El mar queda al poniente (-X): la etiqueta va a la orilla de ese lado y se esconde al ver el modelo por atrás
       const c = mv.getBoundingBoxCenter();
       const d = mv.getDimensions();
       setSeaAt(`${(c.x - d.x / 2).toFixed(2)} ${(c.y - d.y / 2 + 0.6).toFixed(2)} ${c.z.toFixed(2)}`);
@@ -118,7 +118,8 @@ export function Viewer3D({ src, alt, t, onClose }: { src: string; alt: string; t
           disable-tap
           disable-zoom={env.fine || undefined}
           touch-action="pan-y"
-          camera-orbit={`-48deg 66deg ${env.wide ? 82 : 102}%`}
+          camera-target="auto 1.5m auto"
+          camera-orbit={`-48deg 66deg ${env.wide ? 70 : 88}%`}
           min-camera-orbit="auto 18deg auto"
           max-camera-orbit="auto 86deg auto"
           field-of-view="28deg"
@@ -137,13 +138,13 @@ export function Viewer3D({ src, alt, t, onClose }: { src: string; alt: string; t
           ar={AR || undefined}
           ar-scale={AR ? "fixed" : undefined}
           ar-modes={AR ? "webxr scene-viewer quick-look" : undefined}
-          class="block h-full w-full outline-offset-[-4px] [--poster-color:transparent] [--progress-bar-color:transparent]"
+          class="block h-full w-full outline-offset-[-4px] [--poster-color:transparent] [--min-hotspot-opacity:0] [--progress-bar-color:transparent]"
         >
           {seaAt && (
             <span
               slot="hotspot-mar"
               data-position={seaAt}
-              data-normal="0 1 0"
+              data-normal="-1 0.35 0"
               className="pointer-events-none flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-navy-950/80 px-3 py-1.5 text-xs font-medium text-cream-100"
             >
               <span className="size-1.5 rounded-full bg-gold-400" aria-hidden />

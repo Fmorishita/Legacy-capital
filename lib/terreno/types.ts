@@ -15,6 +15,12 @@ export type Comp = {
   view?: boolean;
 };
 
+/** Imagen con su encuadre 4:5 (`tall`) para celular */
+export type Shot = { wide: string; tall?: string };
+
+/** Desde la terraza o el balcón, exterior con el mar de fondo, exterior con el acceso y desde arriba */
+export type View = "terrace" | "sea" | "hero" | "top";
+
 /** Propuesta de construcción: lo que muestran los renders y el modelo 3D */
 export type Concept = {
   id: "casa" | "departamentos";
@@ -26,20 +32,11 @@ export type Concept = {
   parking?: number;
   /** Huellas sobre el plano, en metros locales */
   footprints?: Pt[][];
-  /** Archivos .jpg, sin extensión, en /public/img/terreno/renders. Los `Tall` son 4:5, para celular */
-  images: {
-    hero: string;
-    heroTall?: string;
-    terrace?: string;
-    terraceTall?: string;
-    /** Foto real con el mismo encuadre que `terrace`: con ella la terraza se compara deslizando */
-    today?: string;
-    todayTall?: string;
-    /** Vista desde arriba: con el mar arriba en `top` y con el norte arriba en `topTall` */
-    top?: string;
-    topTall?: string;
-  };
-  /** GLB en /public/models/terreno */
+  /** Archivos .jpg, sin extensión, en /public/img/terreno/renders */
+  images: Partial<Record<View, Shot>> & { hero: Shot };
+  /** Foto real con el mismo encuadre que `terrace`: con ella se compara deslizando */
+  today?: Shot;
+  /** Archivo .glb, sin extensión, en /public/models/terreno. En metros, con Y hacia arriba y el norte en -Z */
   model?: string;
 };
 

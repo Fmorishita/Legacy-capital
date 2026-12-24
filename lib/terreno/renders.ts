@@ -1,4 +1,4 @@
-import type { Concept } from "./types";
+import type { Concept, View } from "./types";
 
 /**
  * "Lo que puedes construir": propuestas con renders y modelo 3D.
@@ -21,15 +21,13 @@ export const CONCEPTS: Concept[] = [
       ],
     ],
     images: {
-      terrace: "casa-terraza-b2088b",
-      terraceTall: "casa-terraza-vertical-6b9699",
-      today: "hoy-287988",
-      todayTall: "hoy-vertical-12635f",
-      hero: "casa-exterior-e45ca3",
-      heroTall: "casa-exterior-vertical-121364",
-      top: "casa-planta-7bffb3",
-      topTall: "casa-planta-vertical-0ae08c",
+      terrace: { wide: "casa-terraza-b2088b", tall: "casa-terraza-vertical-6b9699" },
+      sea: { wide: "casa-mar-c02552", tall: "casa-mar-vertical-fbecc2" },
+      hero: { wide: "casa-exterior-cb4ae9", tall: "casa-exterior-vertical-e5035c" },
+      top: { wide: "casa-planta-7bffb3", tall: "casa-planta-vertical-0ae08c" },
     },
+    today: { wide: "hoy-terraza-287988", tall: "hoy-terraza-vertical-12635f" },
+    model: "casa-541754",
   },
   {
     id: "departamentos",
@@ -46,7 +44,13 @@ export const CONCEPTS: Concept[] = [
         [4.57, 34.15],
       ],
     ],
-    images: { hero: "departamentos-exterior-319249", heroTall: "departamentos-exterior-vertical-702ca5" },
+    images: {
+      terrace: { wide: "departamentos-balcon-1d37b9", tall: "departamentos-balcon-vertical-edb037" },
+      sea: { wide: "departamentos-mar-484b18", tall: "departamentos-mar-vertical-17d416" },
+      hero: { wide: "departamentos-exterior-9871e1", tall: "departamentos-exterior-vertical-c64b6d" },
+    },
+    today: { wide: "hoy-balcon-e806ad", tall: "hoy-balcon-vertical-64e50c" },
+    model: "departamentos-c98cbd",
   },
 ];
 
@@ -56,12 +60,11 @@ export type BuildCopy = {
   eyebrow: string;
   title: string;
   body: string;
-  /** Etiqueta visible sobre cada render; la de la terraza aclara que la vista es una foto real */
+  /** Etiqueta visible sobre cada render; la segunda es para los que van montados en una foto real */
   illustrative: string;
   illustrativeOnPhoto: string;
-  views: { hero: string; terrace: string; top: string };
   stats: { built: string; footprint: string; levels: Plural; units: Plural; bedrooms: Plural; parking: Plural };
-  concepts: Record<Concept["id"], { tab: string; title: string; text: string; alt: { hero: string; terrace: string; top: string } }>;
+  concepts: Record<Concept["id"], { tab: string; title: string; text: string; views: Record<View, string>; alt: Record<View, string> }>;
   plan: { title: string; alt: string; sea: string; street: string; north: string; scale: string; lot: string; building: string };
   viewer: {
     open: string;
@@ -85,8 +88,7 @@ const es: BuildCopy = {
   title: "Lo que puedes *construir* aquí",
   body: "619 m² dan espacio para una casa con terraza o para un proyecto de rentas. Las propuestas usan las medidas del plano y miran hacia el mar.",
   illustrative: "Render ilustrativo",
-  illustrativeOnPhoto: "Terraza ilustrativa sobre la foto real de la vista",
-  views: { hero: "Exterior", terrace: "Terraza", top: "Desde arriba" },
+  illustrativeOnPhoto: "Render ilustrativo sobre la foto real de la vista",
   stats: {
     built: "m² construidos",
     footprint: "m² de huella",
@@ -100,9 +102,11 @@ const es: BuildCopy = {
       tab: "Casa con terraza",
       title: "Una casa que mira al mar",
       text: "Dos niveles, terraza en la azotea y alberca del lado poniente, donde está la vista. Queda espacio para jardín y estacionamiento.",
+      views: { terrace: "Terraza", sea: "Hacia el mar", hero: "Exterior", top: "Desde arriba" },
       alt: {
-        hero: "Render ilustrativo de una casa con terraza sobre el terreno, orientada al mar",
         terrace: "Render ilustrativo de la vista al mar desde la terraza de la casa",
+        sea: "Render ilustrativo de la casa montado en una foto real, con la ciudad y el mar de fondo",
+        hero: "Render ilustrativo de la casa sobre el terreno, con alberca, jardín y entrada de autos desde la calle",
         top: "Vista ilustrativa desde arriba de la casa sobre el terreno, con alberca del lado del mar y jardín al fondo",
       },
     },
@@ -110,9 +114,11 @@ const es: BuildCopy = {
       tab: "Departamentos",
       title: "Departamentos con vista",
       text: "Seis departamentos de dos recámaras para rentar, con balcones hacia el mar, terraza común en la azotea y estacionamiento del lado de la calle.",
+      views: { terrace: "Balcón", sea: "Hacia el mar", hero: "Exterior", top: "Desde arriba" },
       alt: {
-        hero: "Render ilustrativo de un edificio de departamentos sobre el terreno, orientado al mar",
-        terrace: "Render ilustrativo de la vista al mar desde un departamento",
+        terrace: "Render ilustrativo de la vista al mar desde un balcón del tercer nivel",
+        sea: "Render ilustrativo del edificio montado en una foto real, con la ciudad y el mar de fondo",
+        hero: "Render ilustrativo de un edificio de tres niveles sobre el terreno, con balcones y estacionamiento",
         top: "Vista ilustrativa desde arriba del edificio sobre el terreno",
       },
     },
@@ -154,8 +160,7 @@ const en: BuildCopy = {
   title: "What you could *build* here",
   body: "6,663 sq ft (619 m²) leaves room for a home with a terrace or a rental project. These ideas use the measurements in the survey and face the ocean.",
   illustrative: "Illustrative render",
-  illustrativeOnPhoto: "Illustrative terrace over the actual view",
-  views: { hero: "Exterior", terrace: "Terrace", top: "From above" },
+  illustrativeOnPhoto: "Illustrative render over a real photo of the view",
   stats: {
     built: "m² built",
     footprint: "m² footprint",
@@ -169,9 +174,11 @@ const en: BuildCopy = {
       tab: "Home with terrace",
       title: "A home that faces the ocean",
       text: "Two floors, a rooftop terrace and a pool on the west side, where the view is. There is still room for a garden and parking.",
+      views: { terrace: "Terrace", sea: "Ocean view", hero: "Exterior", top: "From above" },
       alt: {
-        hero: "Illustrative render of a home with a terrace on the lot, facing the ocean",
         terrace: "Illustrative render of the ocean view from the home's terrace",
+        sea: "Illustrative render of the home over a real photo, with the city and the ocean behind it",
+        hero: "Illustrative render of the home on the lot, with a pool, a garden and a driveway from the street",
         top: "Illustrative view from above of the home on the lot, with the pool on the ocean side and the garden at the back",
       },
     },
@@ -179,9 +186,11 @@ const en: BuildCopy = {
       tab: "Apartments",
       title: "Apartments with a view",
       text: "Six two-bedroom apartments to rent out, with balconies toward the ocean, a shared rooftop terrace and parking on the street side.",
+      views: { terrace: "Balcony", sea: "Ocean view", hero: "Exterior", top: "From above" },
       alt: {
-        hero: "Illustrative render of an apartment building on the lot, facing the ocean",
-        terrace: "Illustrative render of the ocean view from an apartment",
+        terrace: "Illustrative render of the ocean view from a third-floor balcony",
+        sea: "Illustrative render of the building over a real photo, with the city and the ocean behind it",
+        hero: "Illustrative render of a three-story building on the lot, with balconies and parking",
         top: "Illustrative view from above of the building on the lot",
       },
     },

@@ -97,6 +97,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
       {
+        // Terreno en Ejido Chapultepec: página independiente, también solo con link
+        source: "/:page(terreno-vista-al-mar|en/ocean-view-lot)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+      {
         source: "/(img|video|brand|media)/(.*)",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },

@@ -1,6 +1,7 @@
 import { casaSanCarlos } from "./casaSanCarlos";
 import { loteValle } from "./loteValle";
 import { terrenosVistaMar } from "./terrenosVistaMar";
+import { terrenoChapultepec } from "./terrenoChapultepec";
 import type { Opportunity } from "./types";
 
 /**
@@ -10,4 +11,5 @@ import type { Opportunity } from "./types";
  */
 export const OPORTUNIDADES: Opportunity[] = [terrenosVistaMar, loteValle, casaSanCarlos];
 
-export { casaSanCarlos, loteValle, terrenosVistaMar };
+/** `terrenoChapultepec` queda fuera de la lista a propósito: solo se llega con su link directo. */
+export { casaSanCarlos, loteValle, terrenoChapultepec, terrenosVistaMar };

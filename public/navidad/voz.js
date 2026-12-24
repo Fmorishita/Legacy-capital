@@ -1,27 +1,24 @@
-// Voz en off: dos grabaciones en <audio>. La voz del sistema (speechSynthesis) no se oía en iPhone.
+// Voz en off: una sola grabación en <audio> con todas las frases, para que el primer toque autorice todo en iPhone.
 const Voz = (() => {
-  const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_3Dkvkb0bWotqkSX5Kg2auKIuJZy/hf_20261224_';
-  const nueva = f => { const a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', ''); a.src = CDN + f + '.mp3'; return a; };
-  const frases = nueva('205113_53b588ce-1d7c-4346-833f-92b5ea6c16e9'), carta = nueva('205000_29660b63-2bb9-47fe-bd8c-4689e161496b');
-  // [inicio, fin] en segundos de cada frase
-  const F = { hola: [0, 2.2], Salud: [2.45, 3.4], Familia: [3.8, 5], Risas: [5.25, 6.3], Amistad: [6.45, 7.5], Calma: [7.78, 8.7], 'Sueños': [8.92, 10], Amor: [10.16, 11], final: [11.2, 12.5] };
+  const a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', '');
+  a.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Dkvkb0bWotqkSX5Kg2auKIuJZy/2d0c8b1c-eda7-4818-b0ae-50f7d2e36e97.mp3';
+  // [inicio, fin] en segundos de cada frase suelta
+  const F = { hola: [0, 1.95], toca: [2.5, 4.45], ultimo: [5, 5.95], Salud: [6.48, 7.4], Familia: [7.9, 9], Risas: [9.5, 10.6], Amistad: [11.08, 12.1], Amor: [12.6, 13.45], final: [13.95, 15.1], gracias: [16.44, 22.5] };
   // segundo en que empieza cada párrafo de la carta
-  const P = [0, 1.4, 10.1, 23.7, 34.6, 41.7];
-  let muted = false, fin = 0, onP = null, onEnd = null, last = -1;
-  const calla = a => { if (!a.paused) a.pause(); };
-  const intenta = (a, falla) => { const p = a.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') { Sound.duck(false); falla && falla(); } }); };
-  const stop = () => { calla(frases); calla(carta); Sound.duck(false); };
+  const P = [15.6, 16.44, 22.7, 32.5, 40.9, 46.65], FIN = 49.1;
+  let muted = false, fin = 0, carta = null, last = -1, pos = 0;
+  const calla = () => { if (!a.paused) a.pause(); if (carta) { pos = a.currentTime; carta = null; } Sound.duck(false); };
+  const suena = (t, falla) => { a.currentTime = t; Sound.duck(true); const p = a.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') { calla(); falla && falla(); } }); };
   setInterval(() => {
-    if (!frases.paused && frases.currentTime >= fin) { calla(frases); Sound.duck(false); }
-    if (!carta.paused && onP) { let i = 0; while (i + 1 < P.length && carta.currentTime >= P[i + 1]) i++; if (i !== last) onP(last = i); }
-  }, 60);
-  frases.addEventListener('ended', () => Sound.duck(false));
-  carta.addEventListener('ended', () => { Sound.duck(false); carta.currentTime = 0; onEnd && onEnd(); });
+    if (a.paused) return; const t = a.currentTime;
+    if (carta) { let i = 0; while (i + 1 < P.length && t >= P[i + 1]) i++; if (i !== last) carta.parrafo(last = i); }
+    if (t >= fin) { const c = carta; calla(); if (c) { pos = 0; c.acaba(); } }
+  }, 50);
   return {
-    stop,
-    // la primera frase debe salir dentro de un toque: eso autoriza las siguientes
-    frase(k) { if (muted) return; stop(); const [a, b] = F[k]; fin = b; frases.currentTime = a; Sound.duck(true); intenta(frases); },
-    leer(desdeCero, parrafo, acaba) { if (muted) return false; stop(); onP = parrafo; onEnd = acaba; last = -1; if (desdeCero) carta.currentTime = 0; Sound.duck(true); intenta(carta, acaba); return true; },
-    mute(m) { muted = m; if (m) stop(); },
+    stop: calla,
+    frase(k) { if (muted) return; calla(); fin = F[k][1]; suena(F[k][0]); },
+    // desde: número de párrafo, o null para seguir donde se pausó
+    leer(desde, parrafo, acaba) { if (muted) return false; calla(); last = -1; carta = { parrafo, acaba }; fin = FIN; suena(desde === null ? pos || P[0] : P[desde], acaba); return true; },
+    mute(m) { muted = m; if (m) calla(); },
   };
 })();

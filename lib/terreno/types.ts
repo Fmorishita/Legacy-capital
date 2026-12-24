@@ -26,8 +26,19 @@ export type Concept = {
   parking?: number;
   /** Huellas sobre el plano, en metros locales */
   footprints?: Pt[][];
-  /** Archivos .jpg, sin extensión, en /public/img/terreno/renders */
-  images: { hero: string; tall?: string; terrace?: string; top?: string };
+  /** Archivos .jpg, sin extensión, en /public/img/terreno/renders. Los `Tall` son 4:5, para celular */
+  images: {
+    hero: string;
+    heroTall?: string;
+    terrace?: string;
+    terraceTall?: string;
+    /** Foto real con el mismo encuadre que `terrace`: con ella la terraza se compara deslizando */
+    today?: string;
+    todayTall?: string;
+    /** Vista desde arriba: con el mar arriba en `top` y con el norte arriba en `topTall` */
+    top?: string;
+    topTall?: string;
+  };
   /** GLB en /public/models/terreno */
   model?: string;
 };

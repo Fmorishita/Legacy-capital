@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bank,
+  Drop,
   GraduationCap,
   HandCoins,
   MapPin,
@@ -37,6 +38,7 @@ import { StickyBar } from "./StickyBar";
 
 const WHY_ICONS: Record<TerrenoCopy["why"]["rows"][number]["icon"], Icon> = {
   ejidal: Scroll,
+  agua: Drop,
   calle: RoadHorizon,
   terreno: Mountains,
   contado: HandCoins,

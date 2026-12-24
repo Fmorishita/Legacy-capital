@@ -4,7 +4,7 @@ import type { FormCopy } from "./types";
 
 /**
  * Textos de la landing del terreno (los del comparador de precio están en precio.ts y los de renders en renders.ts).
- * - Servicios, tiempos y precio: solo lo que dice la descripción publicada por Fran.
+ * - Servicios, tiempos y precio: solo lo que dice la descripción publicada por Fran. No hay agua ni drenaje (dic. 2026).
  * - Régimen ejidal: no prometer escritura ni aumento de valor; la regularización depende del ejido y de las autoridades.
  * - "$4,000 por m²" siempre va junto a "con escritura y servicios": los ejidales de la zona se anuncian en menos.
  */
@@ -32,7 +32,7 @@ export type TerrenoCopy = {
     body: string;
     today: string;
     chance: string;
-    rows: { icon: "ejidal" | "calle" | "terreno" | "contado"; today: string; chance: string }[];
+    rows: { icon: "ejidal" | "agua" | "calle" | "terreno" | "contado"; today: string; chance: string }[];
     note: string;
     cta: string;
     wa: string;
@@ -124,7 +124,7 @@ const es: TerrenoCopy = {
   price: {
     eyebrow: "01 · Lo que ganas al comprar",
     title: "Un millón compra 250\u00a0m² con escritura y servicios. *Aquí compra 619.*",
-    body: "En la zona, los terrenos con escritura y servicios se anuncian en $4,000 por\u00a0m² o más. A ese precio, 619\u00a0m² costarían $2,476,000. Este es ejidal y cuesta $1,000,000. Esa diferencia es tu margen de entrada.",
+    body: "En la zona, los terrenos con escritura y servicios se anuncian en $4,000 por\u00a0m² o más. A ese precio, 619\u00a0m² costarían $2,476,000. Este es ejidal, no tiene agua ni drenaje, y cuesta $1,000,000. Esa diferencia es tu margen para ponerle servicios y, si te conviene, regularizarlo.",
   },
   why: {
     eyebrow: "02 · Por qué cuesta menos",
@@ -139,9 +139,14 @@ const es: TerrenoCopy = {
         chance: "Puedes gestionar, si te conviene, el trámite para convertirlo en propiedad privada. Si se logra, puede aumentar todavía más su valor.",
       },
       {
+        icon: "agua",
+        today: "No tiene agua ni drenaje",
+        chance: "Puedes resolverlo con cisterna y pipas, y con fosa séptica o biodigestor. Ya hay postes de luz para conectar la energía eléctrica.",
+      },
+      {
         icon: "calle",
         today: "La calle no tiene pavimento ni banquetas",
-        chance: "Pagas precio de calle de tierra, y ya hay postes de luz para conectar la energía eléctrica.",
+        chance: "Pagas precio de calle de tierra, no de fraccionamiento urbanizado.",
       },
       {
         icon: "terreno",
@@ -154,7 +159,7 @@ const es: TerrenoCopy = {
         chance: "Pocos compradores pueden hacerlo. Si tienes el dinero listo, compras sin banco, sin intereses y sin mensualidades.",
       },
     ],
-    note: "La regularización depende del ejido y de las autoridades, tiene costos y tiempos propios, y no está garantizada.",
+    note: "La regularización depende del ejido y de las autoridades, tiene costos y tiempos propios, y no está garantizada. El agua, el drenaje y la conexión de luz van por cuenta del comprador.",
     cta: "Hablar de los números con Fran",
     wa: "Hola Fran, vi el terreno con vista al mar en Ejido Chapultepec y quiero revisar los números y el régimen ejidal contigo.",
   },
@@ -223,7 +228,7 @@ const es: TerrenoCopy = {
       { label: "Superficie", value: "619 m², según el plano del 30 de julio de 2025." },
       { label: "Régimen", value: "Ejidal. Se transmite por cesión de derechos, no con escritura pública." },
       { label: "Documentación", value: "Disponible para que la revises con tu notario o abogado agrario." },
-      { label: "Servicios", value: "Postes de luz para conectar la energía eléctrica. Confirma la factibilidad de agua y drenaje antes de comprar." },
+      { label: "Servicios", value: "Hay postes de luz para conectar la energía eléctrica. No hay agua ni drenaje: suma cisterna y fosa séptica o biodigestor a tu presupuesto." },
       { label: "Calle y terreno", value: "Sin pavimento ni banquetas. Es rústico y con pendiente: considera estudio de suelo y nivelación en tu presupuesto." },
       { label: "Regularización", value: "Opcional y por tu cuenta. Puede aumentar el valor; no está garantizada." },
     ],
@@ -269,7 +274,7 @@ const es: TerrenoCopy = {
   },
   footer: {
     legal:
-      "Terreno en régimen ejidal; la operación es una cesión de derechos y no una compraventa con escritura pública. Precio de contado y disponibilidad sujetos a cambio sin previo aviso. Superficie según plano de julio de 2025. Las comparaciones usan precios de anuncios de diciembre de 2026: no son un avalúo ni una promesa de ganancia. El uso de suelo, los permisos, los servicios y cualquier regularización dependen del ejido y de las autoridades. La vista puede cambiar con construcciones futuras de terceros. Las imágenes de proyectos son ilustrativas. Esta página es informativa y no sustituye la asesoría legal.",
+      "Terreno en régimen ejidal, sin servicio de agua ni drenaje; la operación es una cesión de derechos y no una compraventa con escritura pública. Precio de contado y disponibilidad sujetos a cambio sin previo aviso. Superficie según plano de julio de 2025. Las comparaciones usan precios de anuncios de diciembre de 2026: no son un avalúo ni una promesa de ganancia. El uso de suelo, los permisos, los servicios y cualquier regularización dependen del ejido y de las autoridades. La vista puede cambiar con construcciones futuras de terceros. Las imágenes de proyectos son ilustrativas. Esta página es informativa y no sustituye la asesoría legal.",
     privacy: "Aviso de privacidad",
     rights: "Legacy Capital Real Estate · Ensenada, Baja California",
   },
@@ -319,7 +324,7 @@ const en: TerrenoCopy = {
   price: {
     eyebrow: "01 · What you gain going in",
     title: "A million pesos buys 250\u00a0m² with a deed and utilities. *Here it buys 619.*",
-    body: "Nearby lots with a deed and utilities are listed at about US$200 per\u00a0m² or more ($4,000 MXN). At that price, 619\u00a0m² would cost about US$123,800. This one is ejido land and costs about US$50,000. That difference is your margin going in.",
+    body: "Nearby lots with a deed and utilities are listed at about US$200 per\u00a0m² or more ($4,000 MXN). At that price, 619\u00a0m² would cost about US$123,800. This one is ejido land with no water or sewer service, and costs about US$50,000. That difference is your margin to add services and, if it suits you, convert it to private property.",
   },
   why: {
     eyebrow: "02 · Why it costs less",
@@ -334,9 +339,14 @@ const en: TerrenoCopy = {
         chance: "If it suits you, you can apply to convert it to private property. If that goes through, its value may rise further.",
       },
       {
+        icon: "agua",
+        today: "It has no water or sewer service",
+        chance: "You can solve it with a cistern and water deliveries, and a septic tank or biodigester. Power poles are already there to connect electricity.",
+      },
+      {
         icon: "calle",
         today: "The street has no pavement or sidewalks",
-        chance: "You pay a dirt-road price, and there are already power poles to connect electricity.",
+        chance: "You pay a dirt-road price, not the price of a finished development.",
       },
       {
         icon: "terreno",
@@ -349,7 +359,7 @@ const en: TerrenoCopy = {
         chance: "Few buyers can do that. If your money is ready, you buy with no bank, no interest and no monthly payments.",
       },
     ],
-    note: "Conversion depends on the ejido and the authorities, has its own costs and timeline, and is not guaranteed. Foreign nationals face specific restrictions on ejido land: speak to a Mexican agrarian attorney first.",
+    note: "Conversion depends on the ejido and the authorities, has its own costs and timeline, and is not guaranteed. Water, sewage and the electrical hookup are at the buyer's cost. Foreign nationals face specific restrictions on ejido land: speak to a Mexican agrarian attorney first.",
     cta: "Go over the numbers with Fran",
     wa: "Hi Fran, I saw the ocean-view lot in Ejido Chapultepec and would like to go over the numbers and the ejido process with you.",
   },
@@ -418,7 +428,7 @@ const en: TerrenoCopy = {
       { label: "Size", value: "619 m² (6,663 sq ft), per the survey dated July 30, 2025." },
       { label: "Tenure", value: "Ejido land. It changes hands through an assignment of rights, not a public deed." },
       { label: "Documents", value: "Available for your notary or agrarian attorney to review." },
-      { label: "Utilities", value: "Power poles to connect electricity. Confirm water and sewer service before you buy." },
+      { label: "Utilities", value: "There are power poles to connect electricity. There is no water or sewer service: budget for a cistern and a septic tank or biodigester." },
       { label: "Street and land", value: "No pavement or sidewalks. It is raw, sloped land: budget for a soil study and grading." },
       { label: "Conversion", value: "Optional and at your own cost. It may raise the value; it is not guaranteed." },
     ],
@@ -464,7 +474,7 @@ const en: TerrenoCopy = {
   },
   footer: {
     legal:
-      "Ejido land; the transaction is an assignment of rights, not a sale with a public deed. The price is set in Mexican pesos; dollar amounts are approximate, at 20 pesos per dollar. Cash price and availability subject to change without notice. Area per a July 2025 survey. Comparisons use asking prices from December 2026: they are not an appraisal or a promise of profit. Zoning, permits, utilities and any conversion depend on the ejido and the authorities. Future construction by others may change the view. Project images are illustrative. This page is informational and does not replace legal advice.",
+      "Ejido land with no water or sewer service; the transaction is an assignment of rights, not a sale with a public deed. The price is set in Mexican pesos; dollar amounts are approximate, at 20 pesos per dollar. Cash price and availability subject to change without notice. Area per a July 2025 survey. Comparisons use asking prices from December 2026: they are not an appraisal or a promise of profit. Zoning, permits, utilities and any conversion depend on the ejido and the authorities. Future construction by others may change the view. Project images are illustrative. This page is informational and does not replace legal advice.",
     privacy: "Privacy notice",
     rights: "Legacy Capital Real Estate · Ensenada, Baja California",
   },

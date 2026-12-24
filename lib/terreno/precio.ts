@@ -72,7 +72,7 @@ const es: PriceGapCopy = {
     area: "Superficie",
     price: "Precio por\u00a0m²",
   },
-  note: "Son precios de anuncios publicados, consultados en diciembre de 2026. No son un avalúo ni una ganancia asegurada. El régimen, los servicios, la ubicación y la pendiente cambian el valor de cada terreno; este es ejidal. Los anuncios en dólares se convirtieron a 19.96 pesos.",
+  note: "Son precios de anuncios publicados, consultados en diciembre de 2026. No son un avalúo ni una ganancia asegurada. El régimen, los servicios, la ubicación y la pendiente cambian el valor de cada terreno; este es ejidal y no tiene agua ni drenaje. Los anuncios en dólares se convirtieron a 19.96 pesos.",
 };
 
 const en: PriceGapCopy = {
@@ -110,7 +110,7 @@ const en: PriceGapCopy = {
     area: "Size",
     price: "Price per\u00a0m²",
   },
-  note: "The price is set in Mexican pesos; dollar amounts are approximate, at 20 pesos per dollar. These are asking prices from listings checked in December 2026, not an appraisal or a guaranteed gain. Land tenure, utilities, location and slope change what each lot is worth; this one is ejido land.",
+  note: "The price is set in Mexican pesos; dollar amounts are approximate, at 20 pesos per dollar. These are asking prices from listings checked in December 2026, not an appraisal or a guaranteed gain. Land tenure, utilities, location and slope change what each lot is worth; this one is ejido land with no water or sewer service.",
 };
 
 export const precio: { es: PriceGapCopy; en: PriceGapCopy } = { es, en };

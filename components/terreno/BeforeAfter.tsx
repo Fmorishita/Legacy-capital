@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { animate, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import type { BuildCopy } from "@/lib/terreno/renders";
+import { ArtImage, type Shot } from "./ArtImage";
 
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
 
@@ -12,24 +12,7 @@ const clamp = (n: number) => Math.min(100, Math.max(0, n));
  * Foto de hoy y render con el mismo encuadre: se arrastra la línea para comparar. En el celular el gesto
  * vertical sigue moviendo la página, y con teclado se usa como un control deslizante normal.
  */
-export function BeforeAfter({
-  before,
-  after,
-  position = "50% 58%",
-  alt,
-  illustrative,
-  t,
-  className = "",
-}: {
-  before: string;
-  after: string;
-  /** object-position compartido por las dos imágenes */
-  position?: string;
-  alt: string;
-  illustrative: string;
-  t: BuildCopy["compare"];
-  className?: string;
-}) {
+export function BeforeAfter({ before, after, alt, t }: { before: Shot; after: Shot; alt: string; t: BuildCopy["compare"] }) {
   const box = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const demo = useRef<{ stop: () => void } | null>(null);
@@ -53,7 +36,7 @@ export function BeforeAfter({
   return (
     <div
       ref={box}
-      className={`relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[22px] bg-navy-900 ${className}`}
+      className="absolute inset-0 cursor-ew-resize touch-pan-y select-none overflow-hidden bg-navy-900"
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         demo.current?.stop();
@@ -66,17 +49,13 @@ export function BeforeAfter({
       onPointerUp={() => (dragging.current = false)}
       onPointerCancel={() => (dragging.current = false)}
     >
-      <Image src={before} alt="" fill quality={75} sizes="(min-width: 1024px) 52vw, 100vw" draggable={false} className="object-cover" style={{ objectPosition: position }} />
-      <Image
-        src={after}
-        alt={alt}
-        fill
-        quality={75}
-        sizes="(min-width: 1024px) 52vw, 100vw"
-        draggable={false}
-        className="object-cover"
-        style={{ objectPosition: position, clipPath: `inset(0 0 0 ${x}%)` }}
-      />
+      <ArtImage {...before} alt="" draggable={false} className="object-cover" />
+      <Tag className="justify-start" pill="bg-navy-950/80 font-medium text-cream-100" text={t.before} />
+      {/* La etiqueta va dentro del recorte: la línea la descubre junto con su imagen */}
+      <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${x}%)` }}>
+        <ArtImage {...after} alt={alt} draggable={false} className="object-cover" />
+        <Tag className="justify-end" pill="bg-gold-500 font-semibold text-navy-950" text={t.after} />
+      </div>
       <input
         type="range"
         min={0}
@@ -100,13 +79,14 @@ export function BeforeAfter({
         <CaretLeft className="size-5" weight="bold" />
         <CaretRight className="size-5" weight="bold" />
       </span>
-      <span className={`pointer-events-none absolute left-4 top-4 rounded-full bg-navy-950/80 px-3.5 py-1.5 text-sm font-medium text-cream-100 transition-opacity duration-300 ${x < 16 ? "opacity-0" : ""}`}>
-        {t.before}
-      </span>
-      <span className={`pointer-events-none absolute right-4 top-4 rounded-full bg-gold-500 px-3.5 py-1.5 text-sm font-semibold text-navy-950 transition-opacity duration-300 ${x > 80 ? "opacity-0" : ""}`}>
-        {t.after}
-      </span>
-      <span className={`pointer-events-none absolute bottom-4 right-4 rounded-full bg-navy-950/75 px-3 py-1.5 text-xs text-cream-100 transition-opacity duration-300 ${x > 80 ? "opacity-0" : ""}`}>{illustrative}</span>
+    </div>
+  );
+}
+
+function Tag({ className, pill, text }: { className: string; pill: string; text: string }) {
+  return (
+    <div aria-hidden className={`container-x pointer-events-none absolute inset-x-0 top-0 flex py-5 text-sm md:py-8 md:text-base ${className}`}>
+      <span className={`whitespace-nowrap rounded-full px-4 py-1.5 ${pill}`}>{text}</span>
     </div>
   );
 }

@@ -3,10 +3,21 @@ const $ = id => document.getElementById(id), body = document.body, TAU = Math.PI
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t), damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+// ---------- Textos por idioma (los de la página están en lib/carta-navidad.ts) ----------
+const TX = document.documentElement.lang.startsWith('en') ? {
+  regalo: n => n + ', you’ve got a gift', hola: n => 'Dear ' + n + ',', pausar: 'Pause the voice', leer: 'Listen to the letter',
+  deseos: ['Health', 'Family', 'Laughter', 'Friendship', 'Love'], ultimo: 'Drop the last one!', otro: n => 'One more! ' + n + ' to go', listo: 'Done!',
+  mensaje: ['Today I’m not writing about investments, or floor plans, or numbers.', 'Today I just want to say thank you.'],
+} : {
+  regalo: n => n + ', te llegó un regalo', hola: n => 'Hola, ' + n + ':', pausar: 'Pausar la voz', leer: 'Escuchar la carta',
+  deseos: ['Salud', 'Familia', 'Risas', 'Amistad', 'Amor'], ultimo: '¡Suelta el último!', otro: n => '¡Otro! Faltan ' + n, listo: '¡Listo!',
+  mensaje: ['Hoy no te escribo de inversiones, ni de planos, ni de números.', 'Hoy solo quiero darte las gracias.'],
+};
+
 // ---------- Nombre de quien recibe: /navidad/alberto (también ?para=Alberto o #Alberto) ----------
 const greet = () => { let who = document.body.dataset.para || ''; if (!who) try { who = new URLSearchParams(location.search).get('para') || decodeURIComponent(location.hash.slice(1)); } catch (e) {}
   who = who.replace(/[-_+]+/g, ' ').replace(/[^\p{L}\p{M}\s.'’]/gu, '').trim().slice(0, 40).replace(/(^|\s)\p{Ll}/gu, m => m.toUpperCase());
-  if (who) { $('hello').textContent = who + ', te llegó un regalo'; $('dear').textContent = 'Hola, ' + who + ':'; } };
+  if (who) { $('hello').textContent = TX.regalo(who); $('dear').textContent = TX.hola(who); } };
 greet(); addEventListener('hashchange', greet);
 $('shield').src = SHIELD; $('photo').src = PHOTO;
 
@@ -15,7 +26,7 @@ setState('intro');
 // Carta: se abre con transición y la voz la lee, marcando el párrafo que va
 let onLetter = () => {}; const lines = [...document.querySelectorAll('#letter article > p')].filter(p => !p.classList.contains('firm'));
 const mark = i => lines.forEach((p, j) => p.classList.toggle('va', j === i));
-const reading = on => { $('voz').textContent = on ? 'Pausar la voz' : 'Escuchar la carta'; $('voz').setAttribute('aria-pressed', on); if (!on) mark(-1); };
+const reading = on => { $('voz').textContent = on ? TX.pausar : TX.leer; $('voz').setAttribute('aria-pressed', on); if (!on) mark(-1); };
 const readLetter = desde => { Sound.start(); reading(true); if (!Voz.leer(desde, i => { mark(i); if (i > 2) lines[i].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }, () => reading(false))) reading(false); };
 $('voz').onclick = () => { if ($('voz').getAttribute('aria-pressed') === 'true') { Voz.stop(); reading(false); } else { if (muted) $('sound').onclick(); readLetter(null); } };
 let opened = false, dicho = false;   // la primera vez sigue en "Gracias por tu confianza": lo anterior ya se dijo antes de la esfera
@@ -143,8 +154,8 @@ const land = g => {
   const p = world.localToWorld(g.to.clone());
   if (!g.h) { burst(p, 46, 3.2, .3, 1.1); Sound.play('lit', Math.floor(rnd(7))); return; }
   g.h.lit = true; g.h.hit = T; burst(p, 110, 4.4, .36, 1.5); for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; spark(p.x, p.y, p.z, Math.cos(a) * 5, .4, Math.sin(a) * 5, PAL[1], .28, .8, 0, 2.4); }
-  say(WISH[lit]); $('dots').children[lit].className = 'lit'; Sound.play('lit', lit); Voz.frase(WISH[lit]); buzz([18, 30, 40]); lit++; Sound.layers(Math.ceil(lit * 7 / N)); growTo = lit / N; kick = .22;
-  $('hintT').textContent = lit < N ? (lit === N - 1 ? '¡Suelta el último!' : '¡Otro! Faltan ' + (N - lit)) : '¡Listo!'; if (lit === N) $('hint').classList.add('ya');
+  say(TX.deseos[lit]); $('dots').children[lit].className = 'lit'; Sound.play('lit', lit); Voz.frase(WISH[lit]); buzz([18, 30, 40]); lit++; Sound.layers(Math.ceil(lit * 7 / N)); growTo = lit / N; kick = .22;
+  $('hintT').textContent = lit < N ? (lit === N - 1 ? TX.ultimo : TX.otro(N - lit)) : TX.listo; if (lit === N) $('hint').classList.add('ya');
   if (lit === N - 1) setTimeout2(() => { if (lit === N - 1 && !gifts.length) Voz.frase('ultimo'); }, 1.1);
   // con el último regalo se encienden también las casas que sobran
   if (lit === N) { houses.filter(h => !h.lit).forEach((h, i) => setTimeout2(() => { h.taken = h.lit = true; h.hit = T; burst(world.localToWorld(h.g.position.clone().add(V(0, h.h + .5, 0))), 70, 4, .34, 1.4); Sound.play('boom'); }, .35 + i * .3)); setTimeout2(startFinale, 1.6); }
@@ -153,7 +164,7 @@ const later = []; const setTimeout2 = (f, s) => later.push([T + s, f]);
 let kick = 0, pulse = -1, fin = -1, nextFw = 0;
 const startFinale = () => { setState('finale'); fin = 0; growTo = 1; base.visible = glass.visible = true; Sound.play('grow'); Sound.music('wish'); Sound.wind(.04); if (!calm) pulse = 0; flash(.5, 900); sph0(); $('wish').className = '';
   const m = (t, s) => setTimeout2(() => { $('mensaje').textContent = s; $('mensaje').className = s ? 'va' : ''; }, t);
-  setTimeout2(() => { Voz.frase('gracias'); dicho = true; }, .8); m(.8, 'Hoy no te escribo de inversiones, ni de planos, ni de números.'); m(4.6, ''); m(4.75, 'Hoy solo quiero darte las gracias.'); m(7, ''); };
+  setTimeout2(() => { Voz.frase('gracias'); dicho = true; }, .8); m(.8, TX.mensaje[0]); m(.8 + Voz.corte - .15, ''); m(.8 + Voz.corte, TX.mensaje[1]); m(7, ''); };
 
 // ---------- Cámara ----------
 let T = 0, yaw = 0, yawV = 0, pitch = 0, yawT = 0; const cp = V(0, 60, 9), ct = V(0, 60, 0), a1 = V(), a2 = V(), tmp = V();

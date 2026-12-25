@@ -38,7 +38,6 @@ const TEXTOS = {
     posdata: "P. D. Sí, quien iba en el trineo aventando regalos era yo.",
     volver: "Volver a la esfera",
     escuchar: "Escuchar la carta",
-    otro: { ruta: "/en/christmas", lang: "en", texto: "English" },
   },
   en: {
     lang: "en-US",
@@ -69,7 +68,6 @@ const TEXTOS = {
     posdata: "P.S. Yes, that was me on the sleigh, tossing the gifts.",
     volver: "Back to the globe",
     escuchar: "Listen to the letter",
-    otro: { ruta: "/navidad", lang: "es", texto: "Español" },
   },
 } as const;
 
@@ -97,7 +95,6 @@ export function cartaNavidad(req: NextRequest, partes: string[] | undefined, idi
   const origen = /^[\w.-]+(:\d+)?$/.test(host) ? `${host.startsWith("localhost") ? "http" : "https"}://${host}` : "https://legacycapitalmx.com";
   const titulo = t.titulo(nombre);
   const imagen = `${origen}${t.imagen}`;
-  const otra = t.otro.ruta + (nombre ? `/${encodeURIComponent(nombre.toLowerCase().replace(/\s+/g, "-"))}` : "");
 
   const html = `<!DOCTYPE html>
 <html lang="${t.lang}">
@@ -123,7 +120,7 @@ export function cartaNavidad(req: NextRequest, partes: string[] | undefined, idi
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Herr+Von+Muellerhoff&display=swap">
-<link rel="stylesheet" href="/navidad/style.css?v=7">
+<link rel="stylesheet" href="/navidad/style.css?v=8">
 </head>
 <body data-para="${nombre}">
 <canvas id="scene" aria-label="${t.escena}"></canvas>
@@ -133,7 +130,6 @@ export function cartaNavidad(req: NextRequest, partes: string[] | undefined, idi
   <button id="sound" type="button" aria-label="${t.silenciar}" aria-pressed="false">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
   </button>
-  <a id="idioma" href="${otra}" hreflang="${t.otro.lang}" lang="${t.otro.lang}">${t.otro.texto}</a>
   <header id="intro"><h1 id="hello">${t.regalo}</h1><p>${t.volumen}</p></header>
   <div id="wish" aria-live="polite"></div>
   <p id="mensaje" aria-live="polite"></p>
@@ -156,13 +152,13 @@ ${t.parrafos.map((p) => `    <p>${p}</p>`).join("\n")}
 </section>
 <div id="deco" aria-hidden="true"></div>
 
-<script src="/navidad/assets.js?v=7"></script>
-<script src="/navidad/three.min.js?v=7"></script>
-<script src="/navidad/audio.js?v=7"></script>
-<script src="/navidad/voz.js?v=7"></script>
-<script src="/navidad/deco.js?v=7"></script>
-<script src="/navidad/models.js?v=7"></script>
-<script src="/navidad/main.js?v=7"></script>
+<script src="/navidad/assets.js?v=8"></script>
+<script src="/navidad/three.min.js?v=8"></script>
+<script src="/navidad/audio.js?v=8"></script>
+<script src="/navidad/voz.js?v=8"></script>
+<script src="/navidad/deco.js?v=8"></script>
+<script src="/navidad/models.js?v=8"></script>
+<script src="/navidad/main.js?v=8"></script>
 </body>
 </html>`;
 

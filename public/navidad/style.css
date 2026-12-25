@@ -103,3 +103,5 @@ article{border:11px solid;border-image:repeating-linear-gradient(-45deg,#c3202c 
 #dear{color:#a3182a}
 @media(max-height:560px){#end h2{font-size:44px!important}#end{top:78px}}
 @media(prefers-reduced-motion:reduce){#hint,#hint *,#hint::before,#hint::after,#deco i,#end h2 span{animation:none!important}}
+/* con la carta abierta, los botones de la esfera no deben recibir clics: tapaban "Pausar la voz" */
+.reading #end{visibility:hidden}.reading #ui button{pointer-events:none}

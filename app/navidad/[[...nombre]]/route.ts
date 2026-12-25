@@ -54,7 +54,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ nomb
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Herr+Von+Muellerhoff&display=swap">
-<link rel="stylesheet" href="/navidad/style.css?v=4">
+<link rel="stylesheet" href="/navidad/style.css?v=5">
 </head>
 <body data-para="${nombre}">
 <canvas id="scene" aria-label="Escena navideña en 3D. Toca para soltar regalos."></canvas>
@@ -90,13 +90,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ nomb
 </section>
 <div id="deco" aria-hidden="true"></div>
 
-<script src="/navidad/assets.js?v=4"></script>
-<script src="/navidad/three.min.js?v=4"></script>
-<script src="/navidad/audio.js?v=4"></script>
-<script src="/navidad/voz.js?v=4"></script>
-<script src="/navidad/deco.js?v=4"></script>
-<script src="/navidad/models.js?v=4"></script>
-<script src="/navidad/main.js?v=4"></script>
+<script src="/navidad/assets.js?v=5"></script>
+<script src="/navidad/three.min.js?v=5"></script>
+<script src="/navidad/audio.js?v=5"></script>
+<script src="/navidad/voz.js?v=5"></script>
+<script src="/navidad/deco.js?v=5"></script>
+<script src="/navidad/models.js?v=5"></script>
+<script src="/navidad/main.js?v=5"></script>
 </body>
 </html>`;
 

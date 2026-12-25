@@ -27,9 +27,20 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeLetter(); if ((e
 $('sound').onclick = () => { muted = !muted; Sound.start(); Sound.mute(muted); Voz.mute(muted); $('sound').setAttribute('aria-pressed', muted); };
 
 // ---------- Escena ----------
-let R; try { R = new THREE.WebGLRenderer({ canvas: $('scene'), antialias: true, powerPreference: 'high-performance' }); } catch (e) {}
-if (!R) { setState('globe'); $('shake').textContent = ''; openLetter(); }
-else {
+let R; for (const o of [{ antialias: true, powerPreference: 'high-performance' }, {}]) if (!R) try { R = new THREE.WebGLRenderer({ canvas: $('scene'), ...o }); } catch (e) {}
+// Sin gráficos 3D (aceleración apagada en el navegador): la simulación corre igual, con sus clics, música y voz,
+// y la imagen sale de clips grabados de esta misma escena.
+const peli = R ? null : (() => {
+  const v = {}, sigue = { regalo: 'abre', abre: 'suelta1', suelta1: 'suelta2', suelta2: 'suelta3', suelta3: 'suelta4', suelta4: 'suelta5', suelta5: 'esfera', esfera: 'agita' }; let va = null, roto = false;
+  const trae = k => { if (!k || v[k]) return v[k]; const e = v[k] = document.createElement('video'); e.muted = e.playsInline = true; e.setAttribute('muted', ''); e.setAttribute('playsinline', ''); e.preload = 'auto'; e.className = 'peli'; e.loop = k === 'regalo' || k === 'esfera'; e.src = '/navidad/video/' + k + '.mp4';
+    e.onerror = () => { if (roto) return; roto = true; for (const x of Object.values(v)) x.remove(); setState('globe'); $('shake').textContent = ''; openLetter(); };   // ni 3D ni video: queda la carta
+    if (k === 'suelta5' || k === 'agita') e.onended = () => { if (va === e) pon('esfera'); }; $('scene').before(e); return e; };
+  const pon = k => { if (roto) return; const e = trae(k), antes = va; va = e; for (const x of Object.values(v)) x.style.zIndex = x === e ? 1 : 0; if (antes && antes !== e) setTimeout(() => { if (va !== antes) { antes.pause(); antes.classList.remove('va'); } }, 450);
+    e.currentTime = 0; e.classList.add('va'); e.play().catch(() => {}); trae(sigue[k]); };
+  return { pon, get lista() { return !va || va.readyState > 2 || va.ended; }, get roto() { return roto; } };
+})();
+if (peli) R = { domElement: $('scene'), setPixelRatio() {}, getPixelRatio: () => 1, setSize() {}, info: {} };
+{
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 400);
 let W, H, portrait; const resize = () => { W = innerWidth; H = innerHeight; portrait = clamp((1.25 - W / H) / .7); R.setPixelRatio(Math.min(devicePixelRatio, 1.8)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
@@ -38,7 +49,7 @@ addEventListener('resize', resize); resize();
 // reflejos para los dorados
 { const s = new THREE.Scene(), b = (c, i, sx, sy, p) => { const m = new THREE.Mesh(G.box(sx, sy, .1), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: 2 })); m.position.set(...p); m.lookAt(0, 0, 0); s.add(m); };
   s.add(new THREE.Mesh(G.ball(20), new THREE.MeshBasicMaterial({ color: 0x26365f, side: 1 }))); b(0xffdf9f, 5, 9, 5, [2, 5, 13]); b(0xffe2b0, 9, 7, 4, [6, 9, 7]); b(0xa8c4ff, 5, 4, 9, [-11, 3, 2]); b(0xffb870, 5, 9, 2, [3, -6, 9]); b(0xffffff, 6, 3, 3, [0, 11, -7]);
-  const p = new THREE.PMREMGenerator(R); scene.environment = p.fromScene(s, .03).texture; p.dispose(); }
+  if (!peli) { const p = new THREE.PMREMGenerator(R); scene.environment = p.fromScene(s, .03).texture; p.dispose(); } }
 scene.add(new THREE.HemisphereLight(0x7f9cf0, 0x3a3560, .42)); const sun = new THREE.DirectionalLight(0xcfdcff, 1.25); scene.add(sun, sun.target);
 const rim = new THREE.DirectionalLight(0x7fa6ff, 1.1); rim.position.set(-8, 6, -10); scene.add(rim);
 
@@ -123,7 +134,7 @@ const adiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 const libres = () => { const f = houses.filter(h => !h.taken); return f.length > houses.length - N ? f : []; };   // casas que faltan por encender
 const drop = () => {
   toss = T; idle = 0; const free = libres(), h = free.sort((a, b) => Math.abs(adiff(a.a, th + .1)) - Math.abs(adiff(b.a, th + .1)))[0];
-  const m = makeGift(taps++, .52), from = fran.g.localToWorld(V(.3, 1.6, .2)); world.worldToLocal(from);
+  if (peli && taps < N) peli.pon('suelta' + (taps + 1)); const m = makeGift(taps++, .52), from = fran.g.localToWorld(V(.3, 1.6, .2)); world.worldToLocal(from);
   let to; if (h) { h.taken = true; to = h.g.position.clone().add(V(0, h.h + .55, 0)); } else { const a = th + rnd(-.3, .2), r = rnd(2.5, 6.8); to = V(Math.cos(a) * r, .3, Math.sin(a) * r); }
   gifts.push({ m, from, to, t: 0, h, d: h ? .95 + from.distanceTo(to) * .035 : 1.1 }); m.position.copy(from); world.add(m); Sound.play('drop'); buzz(8);
 };
@@ -152,8 +163,8 @@ const flyCam = () => { const k = lerp(1, 1.38, portrait), Tn = a1.set(-Math.sin(
   const ang = lerp(.55, .78, portrait) + yaw * .5, dist = lerp(9.4, 13.2, portrait); cp.copy(ct).addScaledVector(Nn, Math.cos(ang) * dist).addScaledVector(Tn, Math.sin(ang) * dist); cp.y += 2.5 + pitch * 3; };
 
 // ---------- Toques ----------
-const start = () => { if (state !== 'intro' || envT >= 0) return; envT = 0; Sound.start(); Sound.wind(.05); Sound.play('crack'); Voz.frase('hola'); buzz([25, 20, 60]); body.classList.add('opened'); setTimeout2(() => { const p = env.g.localToWorld(V(0, 1.1, 0)); for (let i = 0; i < 3; i++) burst(p, 110, 3 + i * 1.6, .17, 1.7, i === 1 ? PAL : [PAL[0], PAL[1], PAL[0]], 2.2, 1.1); flash(.45, 500); buzz([40, 20, 80]); }, .34); setTimeout2(() => { setState('warp'); Sound.play('warp'); }, ABRE); };
-let tocada = false; const shake = () => { tocada = true; swirl = 1; kick = .8; for (const v of sv) { v.x += rnd(-7, 7); v.y += rnd(1, 9); v.z += rnd(-7, 7); } Sound.play('swirl'); buzz([30, 20, 30, 20, 30]); for (let i = 0; i < 3; i++) setTimeout2(firework, .25 + i * .22); if (T - rollT > 2) rollT = T; };
+const start = () => { if (state !== 'intro' || envT >= 0) return; envT = 0; if (peli) peli.pon('abre'); Sound.start(); Sound.wind(.05); Sound.play('crack'); Voz.frase('hola'); buzz([25, 20, 60]); body.classList.add('opened'); setTimeout2(() => { const p = env.g.localToWorld(V(0, 1.1, 0)); for (let i = 0; i < 3; i++) burst(p, 110, 3 + i * 1.6, .17, 1.7, i === 1 ? PAL : [PAL[0], PAL[1], PAL[0]], 2.2, 1.1); flash(.45, 500); buzz([40, 20, 80]); }, .34); setTimeout2(() => { setState('warp'); Sound.play('warp'); }, ABRE); };
+let tocada = false; const shake = () => { if (peli) peli.pon('agita'); tocada = true; swirl = 1; kick = .8; for (const v of sv) { v.x += rnd(-7, 7); v.y += rnd(1, 9); v.z += rnd(-7, 7); } Sound.play('swirl'); buzz([30, 20, 30, 20, 30]); for (let i = 0; i < 3; i++) setTimeout2(firework, .25 + i * .22); if (T - rollT > 2) rollT = T; };
 const firework = () => { const a = rnd(TAU), r = rnd(1, 6); burst(world.localToWorld(V(Math.cos(a) * r, rnd(8.2, 11.6), Math.sin(a) * r)), 74, 4.3, fin > 3 ? .5 : .34, 1.7, PAL, 1.1, 1.5); Sound.play('boom'); };
 $('hint').onclick = () => { if (state === 'fly') drop(); };
 function tap(x, y) {
@@ -187,7 +198,7 @@ function step(dt) {
     cp.set(0, 60 + dive * 3.6, lerp(fit, 1.5, dive)); ct.set(0, 60 + lerp(1.05, .1, portrait) * (1 - dive) - dive * .3, 0);
     if (o > .34 && o < ABRE + .4) for (let i = 0; i < 3; i++) { const a = rnd(TAU); spark(Math.cos(a) * .7, 60.3, Math.sin(a) * .7, rnd(-.9, .9), rnd(2.5, 5), rnd(-.9, .9), PAL[i], rnd(.1, .24), 1.2, 1, .6); }
     if (envT < 0 && Math.random() < dt * 14) { const a = rnd(TAU), r = rnd(1.5, 3); spark(Math.cos(a) * r, 60 + Math.sin(a) * r * .8, rnd(-1, 1), 0, .22, 0, PAL[i2++ % 2], .09, 2.2, 0, 0); }
-    if (state === 'warp') { const w = o - ABRE, D = calm ? .9 : 2.9; warp.visible = true; warp.material.uniforms.a.value = clamp(w / .7); warp.material.uniforms.t.value = calm ? .4 : w * w * .24 + w * .35; warp.material.uniforms.r.value = W / H;
+    if (state === 'warp') { const w = o - ABRE, D = calm && !peli ? .9 : 2.9; warp.visible = true; warp.material.uniforms.a.value = clamp(w / .7); warp.material.uniforms.t.value = calm ? .4 : w * w * .24 + w * .35; warp.material.uniforms.r.value = W / H;
       if (w > D) { warp.visible = false; env.g.visible = false; flash(.95, 1300); setState('fly'); swirl = .5; Sound.play('vuela'); Sound.layers(0); Sound.music('jingle'); Sound.wind(.11); setTimeout2(() => { if (!taps) Voz.frase('toca'); }, .9); idle = 0; } }
   }
   // el caleidoscopio regresa un instante al pasar del vuelo a la esfera
@@ -221,13 +232,14 @@ function step(dt) {
   { const b = clamp((T - bubble) / 1.5), e = $('bubble'); e.style.opacity = b > 0 && b < .9 ? 1 : 0; if (b < 1) { sleigh.getWorldPosition(tmp); tmp.y += 2.6; tmp.project(cam); e.style.transform = `translate(${clamp((tmp.x * .5 + .5) * W, 10, W - 150)}px,${clamp((-tmp.y * .5 + .5) * H - 50, 60, H)}px) scale(${Math.min(1, b * 9)})`; } }
 }
 let i2 = 0;
-const render = () => { cam.updateMatrixWorld(); const h = R.domElement.height * 1.3; pts.material.uniforms.h.value = snow.material.uniforms.h.value = h; R.render(scene, cam); };
+const render = () => { if (peli) return; cam.updateMatrixWorld(); const h = R.domElement.height * 1.3; pts.material.uniforms.h.value = snow.material.uniforms.h.value = h; R.render(scene, cam); };
 Sound.now = () => T;
 // calidad adaptable: si el teléfono va lento, baja la resolución
 let last = 0, slow = 0, dpr = 0, film = false;
-const loop = t => { if (film) return; requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; if (raw > .5) return; const dt = Math.min(.05, raw); step(dt); if (!body.classList.contains('reading') || Math.floor(t / 33) % 2) render();
-  slow = damp(slow, raw > .026 ? 1 : 0, 1, dt); if (slow > .75 && T > 3 && dpr < 2) { dpr++; slow = 0; R.setPixelRatio(Math.max(.8, R.getPixelRatio() * .75)); R.setSize(W, H, false); } };
+const loop = t => { if (film) return; requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; if (raw > .5 || peli && (peli.roto || !peli.lista)) return; const dt = Math.min(.05, raw); step(dt); if (!body.classList.contains('reading') || Math.floor(t / 33) % 2) render();
+  if (peli) return; slow = damp(slow, raw > .026 ? 1 : 0, 1, dt); if (slow > .75 && T > 3 && dpr < 2) { dpr++; slow = 0; R.setPixelRatio(Math.max(.8, R.getPixelRatio() * .75)); R.setSize(W, H, false); } };
 window.card = { step, render, tap, film() { film = true; }, get state() { return state; }, get lit() { return lit; }, get T() { return T; }, info: () => R.info.render };
+if (peli) peli.pon('regalo');
 step(.001); requestAnimationFrame(t => { last = t; loop(t); });
 }
 }

@@ -105,3 +105,6 @@ article{border:11px solid;border-image:repeating-linear-gradient(-45deg,#c3202c 
 @media(prefers-reduced-motion:reduce){#hint,#hint *,#hint::before,#hint::after,#deco i,#end h2 span{animation:none!important}}
 /* con la carta abierta, los botones de la esfera no deben recibir clics: tapaban "Pausar la voz" */
 .reading #end{visibility:hidden}.reading #ui button{pointer-events:none}
+/* clips para navegadores sin gráficos 3D */
+.peli{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.peli.va{opacity:1;animation:llega .3s}@keyframes llega{from{opacity:0}}
+.peli~canvas,.peli~#flash{z-index:2}.peli~#letter{z-index:3}

@@ -1,0 +1,527 @@
+[
+{
+"text": "Doctor",
+"start": 0.38,
+"end": 0.76
+},
+{
+"text": "o",
+"start": 0.88,
+"end": 0.9
+},
+{
+"text": "médico:",
+"start": 0.96,
+"end": 1.28
+},
+{
+"text": "invierte",
+"start": 1.54,
+"end": 1.88
+},
+{
+"text": "en",
+"start": 1.9,
+"end": 1.94
+},
+{
+"text": "una",
+"start": 1.98,
+"end": 2.08
+},
+{
+"text": "casa",
+"start": 2.12,
+"end": 2.32
+},
+{
+"text": "con",
+"start": 2.36,
+"end": 2.48
+},
+{
+"text": "rooftop",
+"start": 2.54,
+"end": 2.84
+},
+{
+"text": "privado",
+"start": 2.88,
+"end": 3.221
+},
+{
+"text": "y",
+"start": 3.341,
+"end": 3.361
+},
+{
+"text": "vista",
+"start": 3.421,
+"end": 3.641
+},
+{
+"text": "al",
+"start": 3.681,
+"end": 3.741
+},
+{
+"text": "mar,",
+"start": 3.761,
+"end": 3.921
+},
+{
+"text": "en",
+"start": 4.241,
+"end": 4.321
+},
+{
+"text": "Ensenada,",
+"start": 4.361,
+"end": 4.841
+},
+{
+"text": "desde",
+"start": 4.941,
+"end": 5.121
+},
+{
+"text": "$3.9",
+"start": 5.181,
+"end": 5.801
+},
+{
+"text": "hasta",
+"start": 6.061,
+"end": 6.241
+},
+{
+"text": "$4.8",
+"start": 6.301,
+"end": 7.201
+},
+{
+"text": "millones",
+"start": 7.241,
+"end": 7.581
+},
+{
+"text": "de",
+"start": 7.601,
+"end": 7.661
+},
+{
+"text": "pesos.",
+"start": 7.701,
+"end": 8.001
+},
+{
+"text": "Con",
+"start": 8.521,
+"end": 8.641
+},
+{
+"text": "solo",
+"start": 8.701,
+"end": 8.881
+},
+{
+"text": "$400,000",
+"start": 8.921,
+"end": 9.722
+},
+{
+"text": "pesos",
+"start": 9.782,
+"end": 10.062
+},
+{
+"text": "de",
+"start": 10.082,
+"end": 10.142
+},
+{
+"text": "enganche,",
+"start": 10.162,
+"end": 10.562
+},
+{
+"text": "mensualidades",
+"start": 10.802,
+"end": 11.362
+},
+{
+"text": "de",
+"start": 11.402,
+"end": 11.462
+},
+{
+"text": "$20",
+"start": 11.502,
+"end": 11.702
+},
+{
+"text": "mil",
+"start": 11.742,
+"end": 11.862
+},
+{
+"text": "pesos,",
+"start": 11.902,
+"end": 12.222
+},
+{
+"text": "y",
+"start": 12.502,
+"end": 12.522
+},
+{
+"text": "$3",
+"start": 12.602,
+"end": 12.802
+},
+{
+"text": "millones",
+"start": 12.842,
+"end": 13.202
+},
+{
+"text": "contra",
+"start": 13.222,
+"end": 13.442
+},
+{
+"text": "entrega",
+"start": 13.482,
+"end": 13.762
+},
+{
+"text": "en",
+"start": 13.822,
+"end": 13.882
+},
+{
+"text": "diciembre",
+"start": 13.902,
+"end": 14.342
+},
+{
+"text": "de",
+"start": 14.382,
+"end": 14.442
+},
+{
+"text": "2028.",
+"start": 14.502,
+"end": 15.362
+},
+{
+"text": "Ubicado",
+"start": 15.683,
+"end": 16.063
+},
+{
+"text": "en",
+"start": 16.183,
+"end": 16.263
+},
+{
+"text": "El",
+"start": 16.303,
+"end": 16.383
+},
+{
+"text": "Sauzal,",
+"start": 16.443,
+"end": 16.803
+},
+{
+"text": "a",
+"start": 17.103,
+"end": 17.123
+},
+{
+"text": "un",
+"start": 17.183,
+"end": 17.263
+},
+{
+"text": "lado",
+"start": 17.303,
+"end": 17.483
+},
+{
+"text": "del",
+"start": 17.523,
+"end": 17.623
+},
+{
+"text": "CICESE,",
+"start": 17.663,
+"end": 18.043
+},
+{
+"text": "la",
+"start": 18.363,
+"end": 18.443
+},
+{
+"text": "UABC",
+"start": 18.563,
+"end": 19.043
+},
+{
+"text": "y",
+"start": 19.283,
+"end": 19.303
+},
+{
+"text": "CETYS",
+"start": 19.403,
+"end": 19.703
+},
+{
+"text": "Universidad:",
+"start": 19.763,
+"end": 20.283
+},
+{
+"text": "casas",
+"start": 20.543,
+"end": 20.843
+},
+{
+"text": "de",
+"start": 20.843,
+"end": 20.903
+},
+{
+"text": "un",
+"start": 20.943,
+"end": 20.983
+},
+{
+"text": "nivel",
+"start": 21.023,
+"end": 21.223
+},
+{
+"text": "con",
+"start": 21.263,
+"end": 21.383
+},
+{
+"text": "rooftop,",
+"start": 21.443,
+"end": 21.743
+},
+{
+"text": "de",
+"start": 22.024,
+"end": 22.084
+},
+{
+"text": "dos",
+"start": 22.164,
+"end": 22.384
+},
+{
+"text": "o",
+"start": 22.524,
+"end": 22.544
+},
+{
+"text": "tres",
+"start": 22.624,
+"end": 22.824
+},
+{
+"text": "recámaras.",
+"start": 22.884,
+"end": 23.364
+},
+{
+"text": "Ideal",
+"start": 25.164,
+"end": 25.464
+},
+{
+"text": "para",
+"start": 25.504,
+"end": 25.644
+},
+{
+"text": "generar",
+"start": 25.684,
+"end": 25.984
+},
+{
+"text": "flujo",
+"start": 26.044,
+"end": 26.324
+},
+{
+"text": "con",
+"start": 26.384,
+"end": 26.504
+},
+{
+"text": "rentas,",
+"start": 26.604,
+"end": 26.904
+},
+{
+"text": "disfrutarla",
+"start": 27.124,
+"end": 27.604
+},
+{
+"text": "en",
+"start": 27.644,
+"end": 27.684
+},
+{
+"text": "tus",
+"start": 27.724,
+"end": 27.844
+},
+{
+"text": "días",
+"start": 27.864,
+"end": 28.085
+},
+{
+"text": "libres",
+"start": 28.145,
+"end": 28.465
+},
+{
+"text": "y",
+"start": 28.485,
+"end": 28.505
+},
+{
+"text": "crecer",
+"start": 28.545,
+"end": 28.845
+},
+{
+"text": "tu",
+"start": 28.905,
+"end": 28.985
+},
+{
+"text": "patrimonio",
+"start": 29.045,
+"end": 29.565
+},
+{
+"text": "con",
+"start": 29.605,
+"end": 29.705
+},
+{
+"text": "la",
+"start": 29.745,
+"end": 29.805
+},
+{
+"text": "plusvalía.",
+"start": 29.865,
+"end": 30.425
+},
+{
+"text": "Si",
+"start": 30.965,
+"end": 31.025
+},
+{
+"text": "reservas",
+"start": 31.105,
+"end": 31.445
+},
+{
+"text": "este",
+"start": 31.485,
+"end": 31.625
+},
+{
+"text": "mes,",
+"start": 31.665,
+"end": 31.825
+},
+{
+"text": "viene",
+"start": 31.905,
+"end": 32.105
+},
+{
+"text": "con",
+"start": 32.165,
+"end": 32.285
+},
+{
+"text": "equipamiento",
+"start": 32.325,
+"end": 32.825
+},
+{
+"text": "incluido:",
+"start": 32.845,
+"end": 33.265
+},
+{
+"text": "cocina,",
+"start": 33.545,
+"end": 33.945
+},
+{
+"text": "minisplits,",
+"start": 34.145,
+"end": 34.746
+},
+{
+"text": "clósets",
+"start": 34.886,
+"end": 35.306
+},
+{
+"text": "y",
+"start": 35.386,
+"end": 35.406
+},
+{
+"text": "roof",
+"start": 35.526,
+"end": 35.666
+},
+{
+"text": "con",
+"start": 35.726,
+"end": 35.846
+},
+{
+"text": "pérgola:",
+"start": 35.886,
+"end": 36.226
+},
+{
+"text": "ahorras",
+"start": 36.546,
+"end": 36.946
+},
+{
+"text": "hasta",
+"start": 37.046,
+"end": 37.246
+},
+{
+"text": "$450,000",
+"start": 37.326,
+"end": 38.466
+},
+{
+"text": "pesos.",
+"start": 38.526,
+"end": 38.866
+}
+]

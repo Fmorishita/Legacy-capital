@@ -1,0 +1,437 @@
+[
+{
+"text": "Doctor",
+"start": 0.22,
+"end": 0.62
+},
+{
+"text": "o",
+"start": 0.781,
+"end": 0.801
+},
+{
+"text": "médico:",
+"start": 0.881,
+"end": 1.221
+},
+{
+"text": "invierte",
+"start": 1.621,
+"end": 2.121
+},
+{
+"text": "en",
+"start": 2.161,
+"end": 2.221
+},
+{
+"text": "una",
+"start": 2.262,
+"end": 2.382
+},
+{
+"text": "casa",
+"start": 2.462,
+"end": 2.682
+},
+{
+"text": "con",
+"start": 2.722,
+"end": 2.842
+},
+{
+"text": "vista",
+"start": 2.882,
+"end": 3.102
+},
+{
+"text": "al",
+"start": 3.142,
+"end": 3.202
+},
+{
+"text": "mar,",
+"start": 3.242,
+"end": 3.462
+},
+{
+"text": "desde",
+"start": 3.803,
+"end": 4.023
+},
+{
+"text": "$3.9",
+"start": 4.143,
+"end": 5.003
+},
+{
+"text": "millones",
+"start": 5.063,
+"end": 5.424
+},
+{
+"text": "de",
+"start": 5.444,
+"end": 5.504
+},
+{
+"text": "pesos.",
+"start": 5.564,
+"end": 5.904
+},
+{
+"text": "Con",
+"start": 6.244,
+"end": 6.384
+},
+{
+"text": "$400",
+"start": 6.484,
+"end": 7.265
+},
+{
+"text": "mil",
+"start": 7.325,
+"end": 7.465
+},
+{
+"text": "de",
+"start": 7.485,
+"end": 7.545
+},
+{
+"text": "inicial,",
+"start": 7.585,
+"end": 7.985
+},
+{
+"text": "y",
+"start": 8.306,
+"end": 8.326
+},
+{
+"text": "20",
+"start": 8.446,
+"end": 8.726
+},
+{
+"text": "mensualidades",
+"start": 8.746,
+"end": 9.346
+},
+{
+"text": "de",
+"start": 9.386,
+"end": 9.446
+},
+{
+"text": "$20",
+"start": 9.486,
+"end": 9.727
+},
+{
+"text": "mil.",
+"start": 9.787,
+"end": 9.967
+},
+{
+"text": "El",
+"start": 10.307,
+"end": 10.387
+},
+{
+"text": "resto,",
+"start": 10.467,
+"end": 10.767
+},
+{
+"text": "hasta",
+"start": 11.007,
+"end": 11.208
+},
+{
+"text": "que",
+"start": 11.248,
+"end": 11.328
+},
+{
+"text": "la",
+"start": 11.368,
+"end": 11.408
+},
+{
+"text": "recibes",
+"start": 11.488,
+"end": 11.848
+},
+{
+"text": "en",
+"start": 11.908,
+"end": 11.968
+},
+{
+"text": "2028.",
+"start": 12.028,
+"end": 13.049
+},
+{
+"text": "Está",
+"start": 13.669,
+"end": 13.869
+},
+{
+"text": "en",
+"start": 13.969,
+"end": 14.029
+},
+{
+"text": "El",
+"start": 14.23,
+"end": 14.35
+},
+{
+"text": "Sauzal,",
+"start": 14.45,
+"end": 14.99
+},
+{
+"text": "Ensenada:",
+"start": 15.29,
+"end": 15.911
+},
+{
+"text": "casa",
+"start": 16.211,
+"end": 16.471
+},
+{
+"text": "de",
+"start": 16.531,
+"end": 16.571
+},
+{
+"text": "un",
+"start": 16.611,
+"end": 16.671
+},
+{
+"text": "nivel",
+"start": 16.711,
+"end": 16.951
+},
+{
+"text": "con",
+"start": 17.011,
+"end": 17.132
+},
+{
+"text": "roof",
+"start": 17.192,
+"end": 17.332
+},
+{
+"text": "garden",
+"start": 17.392,
+"end": 17.712
+},
+{
+"text": "privado,",
+"start": 17.752,
+"end": 18.132
+},
+{
+"text": "y",
+"start": 18.452,
+"end": 18.472
+},
+{
+"text": "dos",
+"start": 18.553,
+"end": 18.773
+},
+{
+"text": "o",
+"start": 18.913,
+"end": 18.933
+},
+{
+"text": "tres",
+"start": 19.033,
+"end": 19.293
+},
+{
+"text": "recámaras.",
+"start": 19.413,
+"end": 20.013
+},
+{
+"text": "Y",
+"start": 22.055,
+"end": 22.075
+},
+{
+"text": "viene",
+"start": 22.175,
+"end": 22.455
+},
+{
+"text": "con",
+"start": 22.515,
+"end": 22.655
+},
+{
+"text": "equipamiento",
+"start": 22.695,
+"end": 23.236
+},
+{
+"text": "incluido:",
+"start": 23.276,
+"end": 23.696
+},
+{
+"text": "ahorras",
+"start": 24.056,
+"end": 24.477
+},
+{
+"text": "hasta",
+"start": 24.497,
+"end": 24.697
+},
+{
+"text": "$450",
+"start": 24.757,
+"end": 25.777
+},
+{
+"text": "mil",
+"start": 25.857,
+"end": 25.998
+},
+{
+"text": "pesos.",
+"start": 26.078,
+"end": 26.418
+},
+{
+"text": "Ideal",
+"start": 27.018,
+"end": 27.318
+},
+{
+"text": "para",
+"start": 27.358,
+"end": 27.519
+},
+{
+"text": "generar",
+"start": 27.559,
+"end": 27.919
+},
+{
+"text": "flujo",
+"start": 27.979,
+"end": 28.259
+},
+{
+"text": "con",
+"start": 28.319,
+"end": 28.459
+},
+{
+"text": "rentas",
+"start": 28.539,
+"end": 28.879
+},
+{
+"text": "y",
+"start": 29.0,
+"end": 29.02
+},
+{
+"text": "crecer",
+"start": 29.08,
+"end": 29.42
+},
+{
+"text": "tu",
+"start": 29.48,
+"end": 29.56
+},
+{
+"text": "patrimonio",
+"start": 29.64,
+"end": 30.26
+},
+{
+"text": "con",
+"start": 30.32,
+"end": 30.461
+},
+{
+"text": "la",
+"start": 30.501,
+"end": 30.581
+},
+{
+"text": "plusvalía.",
+"start": 30.661,
+"end": 31.241
+},
+{
+"text": "Toca",
+"start": 31.861,
+"end": 32.062
+},
+{
+"text": "el",
+"start": 32.122,
+"end": 32.182
+},
+{
+"text": "botón",
+"start": 32.222,
+"end": 32.562
+},
+{
+"text": "y",
+"start": 32.722,
+"end": 32.742
+},
+{
+"text": "un",
+"start": 32.822,
+"end": 32.882
+},
+{
+"text": "asesor",
+"start": 32.922,
+"end": 33.262
+},
+{
+"text": "de",
+"start": 33.322,
+"end": 33.383
+},
+{
+"text": "Legacy",
+"start": 33.483,
+"end": 33.863
+},
+{
+"text": "Capital",
+"start": 33.943,
+"end": 34.403
+},
+{
+"text": "te",
+"start": 34.583,
+"end": 34.663
+},
+{
+"text": "atiende.",
+"start": 34.763,
+"end": 35.224
+}
+]

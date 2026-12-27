@@ -39,7 +39,7 @@ export type PriceGapCopy = {
 
 const es: PriceGapCopy = {
   gap: "Diferencia, en pesos",
-  less: "Pagas {pct} menos por\u00a0m².",
+  less: "Es lo que te ahorras por los mismos 619\u00a0m².",
   almost: "casi ",
   slider: {
     label: "Precio por\u00a0m² en la zona",
@@ -77,7 +77,7 @@ const es: PriceGapCopy = {
 
 const en: PriceGapCopy = {
   gap: "Difference, approx. in dollars",
-  less: "You pay {pct} less per\u00a0m².",
+  less: "That is what you save on the same 619\u00a0m².",
   almost: "almost ",
   slider: {
     label: "Price per\u00a0m² in the area",
